@@ -59,14 +59,33 @@
 
   const secondary = isFrench
     ? [
-        ['À propos', '/fr/a-propos.html', ''],
         ['Soumettre', '/fr/#submit', 'submit'],
         ['English', '/', 'language']
       ]
     : [
-        ['About', '/about.html', ''],
         ['Submit', '/#submit', 'submit'],
         ['Français', '/fr/', 'language']
+      ];
+
+  const brandGuideUrl = 'https://github.com/rileywallaceriley/Northern-Dial/raw/refs/heads/main/docs/Northern-Dial-Brand-Messaging-Style-Guide-v13.pdf';
+
+  const aboutLinks = isFrench
+    ? [
+        ['À propos de Northern Dial', '/fr/a-propos.html', ''],
+        ['Archives et Atlas', '/fr/archives.html', ''],
+        ['Séances', '/fr/seances.html', ''],
+        ['Droits, sources et corrections', '/fr/droits.html', ''],
+        ['Accessibilité', '/fr/accessibilite.html', ''],
+        ['Guide de marque', brandGuideUrl, 'external']
+      ]
+    : [
+        ['About Northern Dial', '/about.html', ''],
+        ['Archive and Atlas', '/archive.html', ''],
+        ['Sessions', '/sessions.html', ''],
+        ['Rights, Sources and Corrections', '/rights.html', ''],
+        ['Audience Survey', '/survey.html', ''],
+        ['Accessibility', '/accessibility.html', ''],
+        ['Brand Guide', brandGuideUrl, 'external']
       ];
 
   function loadPageEnhancements() {
@@ -110,6 +129,10 @@
     a.className = 'nd-nav-link';
     if (extra === 'submit') a.classList.add('nd-submit-link');
     if (extra === 'language') a.classList.add('nd-language-link');
+    if (extra === 'external') {
+      a.target = '_blank';
+      a.rel = 'noopener';
+    }
     a.href = href;
     a.textContent = label;
     if (isActive(href)) {
@@ -188,18 +211,44 @@
     primary.style.display = 'flex';
     links.forEach(([label, href]) => primary.appendChild(makeLink(label, href)));
 
-    const more = document.createElement('div');
-    more.className = 'nd-more';
-    const moreButton = document.createElement('button');
-    moreButton.className = 'nd-more-button';
-    moreButton.type = 'button';
-    moreButton.setAttribute('aria-expanded', 'false');
-    moreButton.textContent = isFrench ? 'Plus' : 'More';
-    const moreMenu = document.createElement('div');
-    moreMenu.className = 'nd-more-menu';
-    secondary.forEach(([label, href, extra]) => moreMenu.appendChild(makeLink(label, href, extra)));
-    more.appendChild(moreButton);
-    more.appendChild(moreMenu);
+    function closeDropdown(dropdown) {
+      dropdown.classList.remove('open');
+      dropdown.querySelector('.nd-more-button').setAttribute('aria-expanded', 'false');
+    }
+
+    function closeAllDropdowns() {
+      document.querySelectorAll('.nd-more.open').forEach(closeDropdown);
+    }
+
+    function makeDropdown(label, items) {
+      const dropdown = document.createElement('div');
+      dropdown.className = 'nd-more';
+      const button = document.createElement('button');
+      button.className = 'nd-more-button';
+      button.type = 'button';
+      button.setAttribute('aria-expanded', 'false');
+      button.setAttribute('aria-haspopup', 'true');
+      button.textContent = label;
+      const menu = document.createElement('div');
+      menu.className = 'nd-more-menu';
+      items.forEach(([itemLabel, href, extra]) => menu.appendChild(makeLink(itemLabel, href, extra)));
+      dropdown.appendChild(button);
+      dropdown.appendChild(menu);
+      button.addEventListener('click', (event) => {
+        event.stopPropagation();
+        const wasOpen = dropdown.classList.contains('open');
+        closeAllDropdowns();
+        if (!wasOpen) {
+          dropdown.classList.add('open');
+          button.setAttribute('aria-expanded', 'true');
+        }
+      });
+      return dropdown;
+    }
+
+    const about = makeDropdown(isFrench ? 'À propos' : 'About', aboutLinks);
+    const more = makeDropdown(isFrench ? 'Plus' : 'More', secondary);
+    primary.appendChild(about);
     primary.appendChild(more);
 
     primary.appendChild(makeSpotifyLink());
@@ -216,23 +265,15 @@
       mobileToggle.querySelector('.nd-menu-icon').textContent = open ? '✕' : '☰';
     });
 
-    moreButton.addEventListener('click', (event) => {
-      event.stopPropagation();
-      const open = more.classList.toggle('open');
-      moreButton.setAttribute('aria-expanded', String(open));
-    });
-
     document.addEventListener('click', (event) => {
-      if (!more.contains(event.target)) {
-        more.classList.remove('open');
-        moreButton.setAttribute('aria-expanded', 'false');
+      if (!event.target.closest || !event.target.closest('.nd-more')) {
+        closeAllDropdowns();
       }
     });
 
     document.addEventListener('keydown', (event) => {
       if (event.key === 'Escape') {
-        more.classList.remove('open');
-        moreButton.setAttribute('aria-expanded', 'false');
+        closeAllDropdowns();
         nav.classList.remove('open');
         mobileToggle.setAttribute('aria-expanded', 'false');
         mobileToggle.querySelector('.nd-menu-icon').textContent = '☰';
