@@ -76,6 +76,23 @@
       ]
     },
     {
+      "key": "alex sampson",
+      "reason": "missing_translation",
+      "source_bio_sha256": "700550fa6bf4e1a37538e2e6283e0cf2e9cf3f0ff0f7c45a939a24d4d0371697",
+      "display_name": "Alex Sampson",
+      "bio": "Alex Sampson is a Canadian pop singer-songwriter raised in Atikokan, Ontario. He first built an audience online with cover performances, then moved into original songs including “Stay Here,” “All That We Could Have Been” and “Play Pretend.” People named him to its 2023 Emerging Artists list, and his debut EP Blurry Vision arrived in January 2024.\n\nLater in 2024, Sampson reached the semifinals of America's Got Talent season 19 performing original material, including “Pretty Baby.” The song appears on his second EP, Hopeless Romantic, released that September. His third EP, Growing Pains, followed on June 5, 2026, with “Misery” among its singles.",
+      "city": "Atikokan, Ontario",
+      "country": "Canada",
+      "website": "https://www.alexsampsonmusic.com/",
+      "instagram": "https://www.instagram.com/alexsampson/",
+      "sources": [
+        "https://www.alexsampsonmusic.com/",
+        "https://first-avenue.com/performer/alex-sampson/",
+        "https://www.qobuz.com/ca-en/interpreter/alexsampson-10003669059/3669059",
+        "https://en.wikipedia.org/wiki/Alex_Sampson"
+      ]
+    },
+    {
       "key": "alicia moffet",
       "reason": "short_translation_review",
       "source_bio_sha256": "c87aaddb100aeeacb0ed6bd93e7da894701ac3f6fa62282734419d6a1a0ff818",
@@ -753,22 +770,6 @@
       "website": "https://etiennedufresne.com/",
       "instagram": "",
       "sources": []
-    },
-    {
-      "key": "featurette",
-      "reason": "missing_translation",
-      "source_bio_sha256": "f4f0b8ff717d2661bf490526177234a79a70d773d82e92ea5b95682fb20aa2d0",
-      "display_name": "FEATURETTE",
-      "bio": "FEATURETTE is a Toronto alternative electronic-pop group led by vocalist Lexie Jay with keyboardist, guitarist and producer Marc Koecher and drummer Jon Fedorsen. The project began as a duo and grew into a trio. Its songs bring heavy synths, pop hooks and forceful live percussion together, and the band has built a distinct visual world through performance and music videos.\n\nThe group released Crave in 2016, Dream Riot in 2020 and Panic Pills in January 2025. Its October 16, 2026 single “TABLE42,” issued through Division Eleven Music, is now playing on Northern Dial.",
-      "city": "Toronto, Ontario",
-      "country": "Canada",
-      "website": "https://featurettemusic.com/",
-      "instagram": "",
-      "sources": [
-        "https://music-ontario.ca/news/spotlight/read%2Carticle/18231/musicontario-member-spotlight-featurette",
-        "https://torontoguardian.com/2025/03/toronto-music-featurette/",
-        "https://music.apple.com/us/album/table42-single/6815429925"
-      ]
     }
   ]
 }
