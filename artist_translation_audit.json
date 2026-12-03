@@ -116,7 +116,7 @@
   ],
   "translation_records": 1133,
   "generated_pages": 1133,
-  "english_hreflang_updates": 0,
+  "english_hreflang_updates": 1125,
   "missing_source_count": 0,
   "missing_sources": [],
   "paired_pages": 1125,
@@ -313,8 +313,6 @@
       "french_words": 25
     }
   ],
-  "paragraph_gap_count": 1,
-  "paragraph_gaps": [
-    "andreena-mill"
-  ]
+  "paragraph_gap_count": 0,
+  "paragraph_gaps": []
 }
