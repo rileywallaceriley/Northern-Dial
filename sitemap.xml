@@ -189,6 +189,10 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://www.northerndial.ca/artists/alex-sampson.html</loc>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://www.northerndial.ca/artists/alexander-gallant.html</loc>
     <priority>0.7</priority>
   </url>
@@ -4529,6 +4533,10 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://www.northerndial.ca/artists/taz-bentii.html</loc>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://www.northerndial.ca/artists/team-offense.html</loc>
     <priority>0.7</priority>
   </url>
@@ -5057,6 +5065,10 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://www.northerndial.ca/artists/xav.html</loc>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://www.northerndial.ca/artists/xentury.html</loc>
     <priority>0.7</priority>
   </url>
@@ -5358,6 +5370,10 @@
   </url>
   <url>
     <loc>https://www.northerndial.ca/blog/tauro.html</loc>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.northerndial.ca/blog/taz-bentii-realest-tazmas.html</loc>
     <priority>0.7</priority>
   </url>
   <url>
@@ -9975,20 +9991,5 @@
   <url>
     <loc>https://www.northerndial.ca/tv.html</loc>
     <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://www.northerndial.ca/artists/alex-sampson.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.65</priority>
-  </url>
-  <url>
-    <loc>https://www.northerndial.ca/artists/taz-bentii.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.65</priority>
-  </url>
-  <url>
-    <loc>https://www.northerndial.ca/artists/xav.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.65</priority>
   </url>
 </urlset>
