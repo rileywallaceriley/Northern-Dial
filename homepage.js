@@ -201,7 +201,7 @@ const localAudio = document.getElementById('radioStream');
                 <div class="nd-recent-row">
                     ${art ? `<img loading="lazy" decoding="async" src="${art}" alt="" width="50" height="50" class="nd-recent-art">` :
                     '<div class="nd-recent-art nd-recent-art-empty">♪</div>'}
-                    <div class="nd-recent-meta">
+                    <div class="nd-recent-meta" style="flex:1;min-width:0">
                         <div class="nd-recent-title">${title}</div>
                         <div class="nd-recent-artist">${artist}</div>
                     </div>
