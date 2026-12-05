@@ -1218,13 +1218,17 @@ body {
 #recentlyPlayed button{font-family:'Oswald',sans-serif;font-weight:700;border:1.5px solid #C33;color:#111214;background:#F6F1E7;border-radius:999px;cursor:pointer}
 #recentlyPlayed button:hover{background:#C33;color:#fff}
 @media(max-width:420px){.nd-recent-row{padding:8px 16px}.nd-recent-head{padding-left:16px;padding-right:16px}}
-.nd-banner{border:4px solid #C33;border-radius:10px;padding:36px 40px;text-align:left;cursor:pointer;transition:transform .3s ease,box-shadow .3s ease;box-shadow:0 6px 24px rgba(0,0,0,.18);color:#fff}
+.nd-banner-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:stretch;margin-top:70px}
+.nd-banner{border:4px solid #C33;border-radius:10px;padding:32px 36px;text-align:left;cursor:pointer;transition:transform .3s ease,box-shadow .3s ease;box-shadow:0 6px 24px rgba(0,0,0,.18);color:#fff;height:100%;box-sizing:border-box;display:flex;flex-direction:column}
+.nd-banner>p:not(.nd-banner-kicker){flex:1}
+.nd-banner-btn{align-self:flex-start}
+@media(max-width:768px){.nd-banner-grid{grid-template-columns:1fr}}
 .nd-banner:hover{transform:translateY(-5px);box-shadow:0 10px 32px rgba(0,0,0,.28)}
 .nd-banner-submit{background:linear-gradient(135deg,#C33,#8B2323);border-color:#1a1a1a}
 .nd-banner-open{background:linear-gradient(135deg,#1a1a1a 0%,#2a2a2a 100%)}
 .nd-banner .nd-banner-kicker{margin:0 0 6px;font-family:'Oswald',sans-serif;font-weight:700;font-size:.78rem;line-height:normal;letter-spacing:.16em;text-transform:uppercase;color:#fff}
 .nd-banner-open .nd-banner-kicker{color:#C33}
-.nd-banner h2{margin:0 0 12px;font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:clamp(2.4rem,5vw,3rem);line-height:1;letter-spacing:.04em;text-transform:uppercase;color:#fff;border:none;padding:0}
+.nd-banner h2{margin:0 0 12px;font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:clamp(2rem,4vw,2.8rem);line-height:1;letter-spacing:.04em;text-transform:uppercase;color:#fff;border:none;padding:0}
 .nd-banner h2 .nd-banner-accent{color:#C33}
 .nd-banner p{margin:0 0 24px;font-family:'Roboto Condensed',sans-serif;color:rgba(255,255,255,.95);font-size:1.15rem;line-height:1.5;max-width:62ch}
 .nd-banner-btn{background:#fff;color:#C33;border:2px solid #fff;padding:13px 34px;border-radius:6px;font-family:'Oswald',sans-serif;font-weight:700;font-size:.9rem;text-transform:uppercase;letter-spacing:.12em;cursor:pointer;transition:transform .3s ease,box-shadow .3s ease;box-shadow:0 4px 15px rgba(0,0,0,.2)}
@@ -1457,7 +1461,7 @@ body {
     </div>
 </section>
 
-<section id="submit" style="margin-top: 70px;">
+<section id="submit" class="nd-banner-grid">
     <div class="nd-banner nd-banner-submit" onclick="document.getElementById('submitModal').classList.add('show')">
         <p class="nd-banner-kicker">Northern Dial &middot; Artists</p>
         <h2>Submit Your Music</h2>
@@ -1466,9 +1470,6 @@ body {
             Submit Now
         </button>
     </div>
-</section>
-
-<section style="margin-top: 40px;">
     <div class="nd-banner nd-banner-open" onclick="document.getElementById('involvedModal').classList.add('show')">
         <p class="nd-banner-kicker">Northern Dial &middot; Community</p>
         <h2>Open-Source <span class="nd-banner-accent">Community Project</span></h2>
