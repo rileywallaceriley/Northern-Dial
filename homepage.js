@@ -198,18 +198,18 @@ const localAudio = document.getElementById('radioStream');
                 const timeAgo = getTimeAgo(playedAt);
 
                 return `
-                <div style="display:flex; align-items:center; gap:12px; padding:12px; border-bottom:2px solid #e0e0e0; transition:background 0.2s;" onmouseover="this.style.background='#f8f8f8'" onmouseout="this.style.background='transparent'">
-                    ${art ? `<img loading="lazy" decoding="async" src="${art}" alt="" width="50" height="50" style="width:50px; height:50px; border-radius:6px; object-fit:cover; flex-shrink:0; border:2px solid #ddd;">` :
-                    '<div style="width:50px; height:50px; background:#e0e0e0; border-radius:6px; flex-shrink:0; display:flex; align-items:center; justify-content:center; color:#999; font-size:1.3rem; border:2px solid #ddd;">♪</div>'}
-                    <div style="flex:1; min-width:0;">
-                        <div style="color:#1a1a1a; font-weight:700; font-size:0.95rem; margin-bottom:2px;">${title}</div>
-                        <div style="color:#666; font-size:0.85rem;">${artist}</div>
+                <div class="nd-recent-row">
+                    ${art ? `<img loading="lazy" decoding="async" src="${art}" alt="" width="50" height="50" class="nd-recent-art">` :
+                    '<div class="nd-recent-art nd-recent-art-empty">♪</div>'}
+                    <div class="nd-recent-meta">
+                        <div class="nd-recent-title">${title}</div>
+                        <div class="nd-recent-artist">${artist}</div>
                     </div>
-                    <div style="color:#C33; font-size:0.8rem; font-weight:700; white-space:nowrap; text-transform:uppercase; letter-spacing:0.5px;">${timeAgo}</div>
+                    <div class="nd-recent-time">${timeAgo}</div>
                 </div>`;
             }).join('');
         } else {
-            recentlyPlayed.innerHTML = '<div style="color:#999; text-align:center; padding:20px;">No history available</div>';
+            recentlyPlayed.innerHTML = '<div class="nd-recent-empty">No history available</div>';
         }
     }
 
