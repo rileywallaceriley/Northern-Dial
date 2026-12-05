@@ -1138,6 +1138,56 @@ body {
 
   <link rel="stylesheet" href="/nd-shell.css?v=20261008f">
   <link rel="stylesheet" href="/nd-banner.css?v=20261103a">
+<style>
+/* Today on the Dial: footprint locked to the former About box.
+   Desktop: same grid cell, inner box absolutely fills it, rows scroll inside.
+   The row height stays driven by the Recently Played column, as before.
+   Mobile: explicit heights matching the former About box at each breakpoint. */
+.nd-dial-column{padding:0;overflow:hidden;position:relative;min-height:490px;background:#F6F1E7;color:#111214}
+@media(max-width:980px) and (min-width:769px){.nd-dial-column{min-height:580px}}
+@media(max-width:768px){.nd-dial-column{height:445px;min-height:0}}
+@media(max-width:600px){.nd-dial-column{height:498px}}
+@media(max-width:480px){.nd-dial-column{height:528px}}
+@media(max-width:430px){.nd-dial-column{height:618px}}
+@media(max-width:375px){.nd-dial-column{height:678px}}
+@media(max-width:360px){.nd-dial-column{height:708px}}
+.nd-dial-box{position:absolute;inset:0;display:flex;flex-direction:column;background:#F6F1E7}
+.nd-dial-strip{height:8px;flex:none;background:#C7443E;clip-path:polygon(0 30%,3% 65%,6% 25%,10% 60%,14% 30%,18% 70%,22% 35%,27% 62%,31% 28%,36% 66%,40% 32%,45% 60%,49% 26%,54% 64%,58% 34%,63% 68%,67% 30%,72% 58%,76% 28%,81% 66%,85% 36%,90% 62%,94% 30%,97% 60%,100% 35%,100% 100%,0 100%)}
+.nd-dial-head{flex:none;background:#111214;color:#F6F1E7;padding:14px 20px 12px}
+.nd-dial-kicker{margin:0 0 4px;font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:700;font-size:10px;letter-spacing:.18em;text-transform:uppercase;opacity:.75}
+.nd-dial-head h2{margin:0;font-family:'Oswald',sans-serif;font-weight:700;font-size:30px;line-height:1.05;letter-spacing:.01em;text-transform:uppercase;color:#F6F1E7;border:none;padding:0}
+.nd-dial-head h2 .nd-dial-accent{color:#C7443E}
+.nd-dial-dateline{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:7px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase}
+.nd-dial-dateline .nd-dial-tz{opacity:.65}
+.nd-dial-rows{list-style:none;margin:0;padding:4px 0;flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.nd-dial-row{display:grid;grid-template-columns:58px 1fr auto;align-items:center;gap:12px;padding:8px 20px;text-decoration:none;color:#111214;border-bottom:1px solid #D9D0BC}
+.nd-dial-rows li:last-child .nd-dial-row{border-bottom:none}
+.nd-dial-row:hover,.nd-dial-row:focus-visible{background:#EFE7D6}
+.nd-dial-row:focus-visible{outline:2px solid #C7443E;outline-offset:-2px}
+.nd-dial-time{font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:700;font-size:14px;white-space:nowrap}
+.nd-dial-time small{display:block;font-size:9px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#66635F;margin-top:1px}
+.nd-dial-feature{min-width:0}
+.nd-dial-name{font-weight:800;font-size:15.5px;line-height:1.2;display:flex;flex-wrap:wrap;align-items:center;gap:7px}
+.nd-dial-desc{display:block;color:#66635F;font-size:12.5px;line-height:1.3;margin-top:1px}
+.nd-dial-chev{font-size:19px;font-weight:700;color:#66635F}
+.nd-dial-row:hover .nd-dial-chev{color:#C7443E}
+.nd-dial-pill{font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:700;font-size:9px;letter-spacing:.14em;text-transform:uppercase;padding:2px 7px 1px;display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.nd-dial-pill .nd-dial-dot{width:6px;height:6px;border-radius:50%;background:currentColor}
+.nd-dial-pill-on{background:#C7443E;color:#FFF7EA;transform:rotate(-1.2deg)}
+.nd-dial-pill-on .nd-dial-dot{animation:ndDialPulse 1.6s ease-in-out infinite}
+.nd-dial-pill-next{border:1.5px solid #111214;color:#111214}
+.nd-dial-pill-replay{border:1.5px solid #66635F;color:#66635F}
+@keyframes ndDialPulse{0%,100%{opacity:1}50%{opacity:.35}}
+@media(prefers-reduced-motion:reduce){.nd-dial-pill-on .nd-dial-dot{animation:none}}
+.nd-dial-row.is-now{background:#F3E3D3;box-shadow:inset 4px 0 0 #C7443E}
+.nd-dial-row.is-now .nd-dial-time{color:#A83733}
+.nd-dial-row.is-next{background:rgba(17,18,20,.035)}
+.nd-dial-foot{flex:none;border-top:2px solid #111214;padding:9px 20px 11px;display:flex;flex-wrap:wrap;gap:4px 18px;align-items:baseline;justify-content:space-between}
+.nd-dial-foot p{margin:0;font-size:12.5px;line-height:1.35;color:#66635F;max-width:40ch}
+.nd-dial-foot a{font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:700;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#111214;text-decoration:none;border-bottom:2px solid #C7443E;padding:4px 0;white-space:nowrap}
+.nd-dial-foot a:hover,.nd-dial-foot a:focus-visible{color:#A83733}
+@media(max-width:420px){.nd-dial-row{grid-template-columns:54px 1fr auto;gap:9px;padding:8px 14px}.nd-dial-head,.nd-dial-foot{padding-left:14px;padding-right:14px}.nd-dial-name{font-size:15px}.nd-dial-time{font-size:13px}}
+</style>
 </head>
 <body id="top">
     <div class="container">
@@ -1222,12 +1272,29 @@ body {
 </nav>
 
 <div id="about" class="content-columns">
-    <div class="column">
-        <h2>About</h2>
-        <p>Northern Dial is an independent Canadian radio station built for people who actually care about music.</p>
-        <p style="margin-top: 15px;">This station exists because Canadian music deserves space not just in quotas, but in context. We believe the best songs hit differently depending on the hour, the season, and where you are. So we built a station that moves with you.</p>
-        <p style="margin-top: 15px;">We stream 24/7 and add new music into rotation constantly. Interested in having your music  or podcast played? Scroll down and click our submission box.</p>
-        <p style="margin-top: 15px;"><a href="about.html" style="color:#8B2323;font-weight:700;text-decoration:none;">About the Northern Dial project →</a></p>
+    <div class="column nd-dial-column">
+        <section class="nd-dial-box" aria-label="Today on the Dial, daily feature schedule">
+            <div class="nd-dial-strip" aria-hidden="true"></div>
+            <header class="nd-dial-head">
+                <p class="nd-dial-kicker">Northern Dial &middot; Daily Features</p>
+                <h2>Today on the <span class="nd-dial-accent">Dial</span></h2>
+                <div class="nd-dial-dateline"><span id="ndDialDate">Today</span><span class="nd-dial-tz">All times ET</span></div>
+            </header>
+            <ul class="nd-dial-rows">
+          <li><a class="nd-dial-row" href="/features/coast-to-coast-five.html" data-start="9 AM"><span class="nd-dial-time">9 AM</span><span class="nd-dial-feature"><span class="nd-dial-name">Coast to Coast Five</span><span class="nd-dial-desc">Five songs, one region. A new corner of Canada every morning.</span></span><span class="nd-dial-chev" aria-hidden="true">&rsaquo;</span></a></li>
+          <li><a class="nd-dial-row" href="/features/indigenous-five.html" data-start="10 AM"><span class="nd-dial-time">10 AM</span><span class="nd-dial-feature"><span class="nd-dial-name">Indigenous Five</span><span class="nd-dial-desc">Five Indigenous artists. First Nations, Métis and Inuit.</span></span><span class="nd-dial-chev" aria-hidden="true">&rsaquo;</span></a></li>
+          <li><a class="nd-dial-row" href="/features/french-five.html" data-start="11 AM"><span class="nd-dial-time">11 AM</span><span class="nd-dial-feature"><span class="nd-dial-name">French Five</span><span class="nd-dial-desc">Cinq chansons. Five francophone picks, en français.</span></span><span class="nd-dial-chev" aria-hidden="true">&rsaquo;</span></a></li>
+          <li><a class="nd-dial-row" href="/features/new-music-friday.html" data-start="12 PM"><span class="nd-dial-time">12 PM<small>Weekends</small></span><span class="nd-dial-feature"><span class="nd-dial-name">New Music Friday</span><span class="nd-dial-desc">The weekend new-music show. The week&#x27;s best Canadian releases.</span></span><span class="nd-dial-chev" aria-hidden="true">&rsaquo;</span></a></li>
+          <li><a class="nd-dial-row" href="/features/throwback-hour.html" data-start="1 PM"><span class="nd-dial-time">1 PM</span><span class="nd-dial-feature"><span class="nd-dial-name">Throwback Hour</span><span class="nd-dial-desc">A full hour of Canadian classics, deep cuts and sing-alongs.</span></span><span class="nd-dial-chev" aria-hidden="true">&rsaquo;</span></a></li>
+          <li><a class="nd-dial-row" href="/features/whats-popping.html" data-start="4 PM"><span class="nd-dial-time">4 PM</span><span class="nd-dial-feature"><span class="nd-dial-name">Northern Bars: What&#x27;s Popping 5-Pack</span><span class="nd-dial-desc">Five brand-new hip-hop tracks. The freshest bars in the country.</span></span><span class="nd-dial-chev" aria-hidden="true">&rsaquo;</span></a></li>
+          <li><a class="nd-dial-row" href="/features/coast-to-coast-five.html" data-start="6 PM"><span class="nd-dial-time">6 PM</span><span class="nd-dial-feature"><span class="nd-dial-name">Coast to Coast Five <span class="nd-dial-pill nd-dial-pill-replay">Replay</span></span><span class="nd-dial-desc">This morning's five, one more spin for the drive home.</span></span><span class="nd-dial-chev" aria-hidden="true">&rsaquo;</span></a></li>
+          <li><a class="nd-dial-row" href="/features/artist-5-pack.html" data-start="8 PM"><span class="nd-dial-time">8 PM</span><span class="nd-dial-feature"><span class="nd-dial-name">Artist 5-Pack</span><span class="nd-dial-desc">Five essential tracks, one artist. A nightly deep dive.</span></span><span class="nd-dial-chev" aria-hidden="true">&rsaquo;</span></a></li>
+            </ul>
+            <footer class="nd-dial-foot">
+                <p>Every row opens that feature's archive. Each day's picks, newest first.</p>
+                <a href="/blog/">This week on the Dial &rarr;</a>
+            </footer>
+        </section>
     </div>
     <div class="column">
         <h2>Recently Played</h2>
@@ -1236,6 +1303,35 @@ body {
         </div>
     </div>
 </div>
+
+<script>
+(function(){
+  var tz='America/Toronto';
+  var now=new Date();
+  var dateEl=document.getElementById('ndDialDate');
+  if(dateEl){dateEl.textContent=new Intl.DateTimeFormat('en-CA',{timeZone:tz,weekday:'long',month:'long',day:'numeric',year:'numeric'}).format(now);}
+  var parts=new Intl.DateTimeFormat('en-CA',{timeZone:tz,hour:'numeric',minute:'numeric',hour12:false,weekday:'short'}).formatToParts(now);
+  var h=0,m=0,wd='';
+  parts.forEach(function(p){if(p.type==='hour')h=parseInt(p.value,10)%24;if(p.type==='minute')m=parseInt(p.value,10);if(p.type==='weekday')wd=p.value;});
+  var mins=h*60+m, weekend=(wd==='Sat'||wd==='Sun');
+  // [start, end) in Toronto minutes. New Music Friday runs weekends only.
+  var slots=[[540,600],[600,660],[660,weekend?720:780],[720,780],[780,840],[960,1020],[1080,1140],[1200,1260]];
+  var rows=document.querySelectorAll('.nd-dial-row');
+  var nowIdx=-1,nextIdx=-1;
+  for(var i=0;i<rows.length;i++){
+    if(i===3&&!weekend)continue;
+    if(mins>=slots[i][0]&&mins<slots[i][1])nowIdx=i;
+    if(nextIdx<0&&slots[i][0]>mins&&!(i===3&&!weekend))nextIdx=i;
+  }
+  function pill(row,cls,label,dot){
+    var name=row.querySelector('.nd-dial-name');if(!name)return;
+    var s=document.createElement('span');s.className='nd-dial-pill '+cls;
+    s.innerHTML=(dot?'<span class="nd-dial-dot"></span>':'')+label;name.appendChild(s);
+  }
+  if(nowIdx>=0){rows[nowIdx].classList.add('is-now');rows[nowIdx].setAttribute('aria-current','true');pill(rows[nowIdx],'nd-dial-pill-on','On Now',true);}
+  if(nextIdx>=0){rows[nextIdx].classList.add('is-next');pill(rows[nextIdx],'nd-dial-pill-next','Up Next',false);}
+})();
+</script>
 <section class="home-tv-promo" aria-labelledby="home-tv-title">
     <a href="tv.html">
         <div class="home-tv-art" aria-hidden="true"></div>
