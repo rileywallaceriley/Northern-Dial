@@ -573,6 +573,22 @@
       ]
     },
     {
+      "key": "con the artist",
+      "reason": "missing_translation",
+      "source_bio_sha256": "e55f0bced5993a3257471c3d75361991d7ea9309ab2365dbb37a4591951c7bc0",
+      "display_name": "CON THE ARTIST",
+      "bio": "CON THE ARTIST is a South African-born, Toronto-based alt-pop artist, songwriter, producer and multi-instrumentalist. His work pairs big pop hooks with candid storytelling and a cinematic ear shaped by film and television composing, with credits including The Order, Good Trouble and Story of a Girl.\n\nNamed an iHeartRadio Future Star in 2026, he broke through with \"Where's Your Girlfriend,\" a Top 15 radio hit, and toured Canada with LØLØ. His debut album THIS IS A BREAKUP ALBUM arrived October 30, 2026 via Wax Records, a 15-track look at love coming undone, led by focus track \"So Cold.\"",
+      "city": "Toronto, Ontario",
+      "country": "Canada",
+      "website": "https://www.contheartist.com/",
+      "instagram": "https://www.instagram.com/contheartist",
+      "sources": [
+        "https://mailchi.mp/alleycatpr/for-immediate-release-con-the-artist-caps-a-breakout-year-with-candid-debut-this-is-a-breakup-album",
+        "https://www.contheartist.com/",
+        "https://music.apple.com/us/album/this-is-a-breakup-album/6820771402"
+      ]
+    },
+    {
       "key": "concepcion",
       "reason": "missing_translation",
       "source_bio_sha256": "6edab41000fdb2f365c08090846dc5345fe85fb70db8809868f89983538c1c14",
@@ -758,21 +774,6 @@
         "https://www.allmusic.com/artist/dvsn-mn0003488294/biography",
         "https://www.ovosound.com/artist/dvsn",
         "https://en.wikipedia.org/wiki/Dvsn"
-      ]
-    },
-    {
-      "key": "el niño",
-      "reason": "missing_translation",
-      "source_bio_sha256": "ad736fb774683ae377469f629124ad6e181bf70fa4d6f19ef7918ce91026613f",
-      "display_name": "El Niño",
-      "bio": "El Niño is a Toronto MC documented as a member of Team Offense, the crew that fired the first shot in Drake's first official rap beef in 2006. He is also named as a member of The Commitee, alongside Ceaza Leon, Choice and Rev, and he appears with Cali Snipes on \"The Future,\" preserved in Mega City Hip Hop's audio archive. Little else from his catalogue has survived the blog era in the sources available.\n\nThis profile is currently under research — check back later as we piece together the blog-era record.",
-      "city": "Toronto, Ontario",
-      "country": "Canada",
-      "website": "",
-      "instagram": "",
-      "sources": [
-        "https://hiphopcanada.com/back-outside-bishop-fundraiser/",
-        "https://megacityhiphop.com/music/"
       ]
     }
   ]
