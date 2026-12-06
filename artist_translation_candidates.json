@@ -366,6 +366,22 @@
       ]
     },
     {
+      "key": "blinker the star",
+      "reason": "missing_translation",
+      "source_bio_sha256": "f6b012eaac96653602c2f970227ed8a4090b1f70480301bb382e10ce9016ccd2",
+      "display_name": "Blinker the Star",
+      "bio": "Blinker the Star is the long-running recording project of Pembroke, Ontario musician and producer Jordon Zadorozny. It began as a one-person studio project in the early 1990s before expanding into a touring band, with major-label albums including A Bourgeois Kitten and August Everywhere.\n\nZadorozny later revived Blinker the Star as a solo recording project, releasing a steady run of independent albums from We Draw Lines in 2012 through Occult Classic in 2024. All Over Creation followed in 2026.",
+      "city": "Pembroke, Ontario",
+      "country": "Canada",
+      "website": "https://blinkerthestar.bandcamp.com/",
+      "instagram": "https://www.instagram.com/blinkerthestar/",
+      "sources": [
+        "https://blinkerthestar.bandcamp.com/",
+        "https://www.popmatters.com/blinker-the-star-2020-interview-2649478786.html",
+        "https://www.youtube.com/watch?v=ZELgWNYZIM8"
+      ]
+    },
+    {
       "key": "boslen",
       "reason": "short_translation_review",
       "source_bio_sha256": "8df02730abb138ac6e7dc66c88c16ac92d345332e183ebf30a02450914ac45f8",
@@ -758,18 +774,6 @@
         "https://hiphopcanada.com/back-outside-bishop-fundraiser/",
         "https://megacityhiphop.com/music/"
       ]
-    },
-    {
-      "key": "etienne dufresne",
-      "reason": "missing_translation",
-      "source_bio_sha256": "1297433fc803b1930244856cedb633716a19d298865e766e472464b2d4a4b15f",
-      "display_name": "Etienne Dufresne",
-      "bio": "Etienne Dufresne is a French-language singer and songwriter recording for Duprince Records. His single “pauvre pomme” was written and produced with Benoit Parent, with additional vocals from Lysandre Menard. Hear it on Northern Dial.",
-      "city": "",
-      "country": "Canada",
-      "website": "https://etiennedufresne.com/",
-      "instagram": "",
-      "sources": []
     }
   ]
 }
