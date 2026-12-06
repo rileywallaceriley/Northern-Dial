@@ -1,0 +1,187 @@
+{
+  "the_jerry_cans": {
+    "display_name": "The Jerry Cans",
+    "bio": "The Jerry Cans is based in Iqaluit, Nunavut. Northern Dial carries \"Northern Lights\" in its library and Coast to Coast North rotation.",
+    "directory_summary": "The Jerry Cans, based in Iqaluit, Nunavut, is in Northern Dial rotation with \"Northern Lights\".",
+    "city": "Iqaluit, Nunavut",
+    "country": "Canada",
+    "sources": [
+      "https://junoawards.ca/blog/sounds-like-home-songs-that-celebrate-canadas-provinces-and-places/",
+      "http://exclaim.ca/music/article/the_jerry_cans_reveal_new_album"
+    ],
+    "reviewed": true,
+    "reviewed_at": "2026-12-06"
+  },
+  "aasiva": {
+    "display_name": "Aasiva",
+    "bio": "Aasiva is based in Iqaluit, Nunavut. Northern Dial carries \"Ungalirakki\" in its library and Coast to Coast North rotation.",
+    "directory_summary": "Aasiva, based in Iqaluit, Nunavut, is in Northern Dial rotation with \"Ungalirakki\".",
+    "city": "Iqaluit, Nunavut",
+    "country": "Canada",
+    "sources": [
+      "https://www.inuitartfoundation.org/profiles/artist/Aasiva-",
+      "https://www.killbeatmusic.com/media-releases/2021/7/9/inuk-artist-aasiva-new-lp-niriunniq-out-today-for-nunavut-day"
+    ],
+    "reviewed": true,
+    "reviewed_at": "2026-12-06"
+  },
+  "terry_uyarak": {
+    "display_name": "Terry Uyarak",
+    "bio": "Terry Uyarak is based in Igloolik, Nunavut. Northern Dial carries \"Inuit Nunangat\" in its library and Coast to Coast North rotation.",
+    "directory_summary": "Terry Uyarak, based in Igloolik, Nunavut, is in Northern Dial rotation with \"Inuit Nunangat\".",
+    "city": "Igloolik, Nunavut",
+    "country": "Canada",
+    "sources": [
+      "https://www.killbeatmusic.com/media-releases/2020/9/18/nunavut-artist-terry-uyarak-announces-upcoming-album-shares-new-single-feat-riit"
+    ],
+    "reviewed": true,
+    "reviewed_at": "2026-12-06"
+  },
+  "northern_haze": {
+    "display_name": "Northern Haze",
+    "bio": "Northern Haze is based in Igloolik, Nunavut. Northern Dial carries \"Inuk\" in its library and Coast to Coast North rotation.",
+    "directory_summary": "Northern Haze, based in Igloolik, Nunavut, is in Northern Dial rotation with \"Inuk\".",
+    "city": "Igloolik, Nunavut",
+    "country": "Canada",
+    "sources": [
+      "https://adakafestival.ca/artists/northern_haze"
+    ],
+    "reviewed": true,
+    "reviewed_at": "2026-12-06"
+  },
+  "quantum_tangle": {
+    "display_name": "Quantum Tangle",
+    "bio": "Quantum Tangle is based in Yellowknife, Northwest Territories. Northern Dial carries \"Tiny Hands\" in its library and Coast to Coast North rotation.",
+    "directory_summary": "Quantum Tangle, based in Yellowknife, Northwest Territories, is in Northern Dial rotation with \"Tiny Hands\".",
+    "city": "Yellowknife, Northwest Territories",
+    "country": "Canada",
+    "sources": [
+      "https://development.thecanadianencyclopedia.ca/index.php/en/article/quantum-tangle"
+    ],
+    "reviewed": true,
+    "reviewed_at": "2026-12-06"
+  },
+  "leela_gilday": {
+    "display_name": "Leela Gilday",
+    "bio": "Leela Gilday is based in Yellowknife, Northwest Territories. Northern Dial carries \"North Star Calling\" in its library and Coast to Coast North rotation.",
+    "directory_summary": "Leela Gilday, based in Yellowknife, Northwest Territories, is in Northern Dial rotation with \"North Star Calling\".",
+    "city": "Yellowknife, Northwest Territories",
+    "country": "Canada",
+    "sources": [
+      "https://junoawards.ca/blog/sounds-like-home-songs-that-celebrate-canadas-provinces-and-places/",
+      "https://www.leelagilday.com/video"
+    ],
+    "reviewed": true,
+    "reviewed_at": "2026-12-06"
+  },
+  "diyet": {
+    "display_name": "Diyet",
+    "bio": "Diyet is based in Kluane, Yukon. Northern Dial carries \"Like a Drum\" in its library and Coast to Coast North rotation.",
+    "directory_summary": "Diyet, based in Kluane, Yukon, is in Northern Dial rotation with \"Like a Drum\".",
+    "city": "Kluane, Yukon",
+    "country": "Canada",
+    "sources": [
+      "https://musicyukon.com/yukon-music-on-the-fringe/",
+      "https://diyet.bandcamp.com/album/seeds-of-dreaming"
+    ],
+    "reviewed": true,
+    "reviewed_at": "2026-12-06"
+  },
+  "sarah_macdougall": {
+    "display_name": "Sarah MacDougall",
+    "bio": "Sarah MacDougall is based in Whitehorse, Yukon. Northern Dial carries \"Empire\" in its library and Coast to Coast North rotation.",
+    "directory_summary": "Sarah MacDougall, based in Whitehorse, Yukon, is in Northern Dial rotation with \"Empire\".",
+    "city": "Whitehorse, Yukon",
+    "country": "Canada",
+    "sources": [
+      "https://guitargirlmag.com/news/music-news/sarah-macdougall-has-released-the-first-single-empire-from-her-upcoming-album-all-the-hours-i-have-left-to-tell-you-anything-2/"
+    ],
+    "reviewed": true,
+    "reviewed_at": "2026-12-06"
+  },
+  "speed_control": {
+    "display_name": "Speed Control",
+    "bio": "Speed Control is based in Whitehorse, Yukon. Northern Dial carries \"Danger Pay\" in its library and Coast to Coast North rotation.",
+    "directory_summary": "Speed Control, based in Whitehorse, Yukon, is in Northern Dial rotation with \"Danger Pay\".",
+    "city": "Whitehorse, Yukon",
+    "country": "Canada",
+    "sources": [
+      "https://whatsupyukon.com/arts-entertainment/yukon-music/danger-pay-uncertain-times-have-not-stopped-whitehorses-speed-control-from-pushing-on-with-a-new-ep-due-this-winter/"
+    ],
+    "reviewed": true,
+    "reviewed_at": "2026-12-06"
+  },
+  "josh_q_and_the_trade_offs": {
+    "display_name": "Josh Q and the Trade-Offs",
+    "bio": "Josh Q and the Trade-Offs is based in Iqaluit, Nunavut. Northern Dial carries \"Ghost\" in its library and Coast to Coast North rotation.",
+    "directory_summary": "Josh Q and the Trade-Offs, based in Iqaluit, Nunavut, is in Northern Dial rotation with \"Ghost\".",
+    "city": "Iqaluit, Nunavut",
+    "country": "Canada",
+    "sources": [
+      "https://www.blundstone.ca/blogs/news/josh-q-and-the-trade-offs-sharing-their-light-in-the-darkness"
+    ],
+    "reviewed": true,
+    "reviewed_at": "2026-12-06"
+  },
+  "kelly_fraser": {
+    "display_name": "Kelly Fraser",
+    "bio": "Kelly Fraser is based in Sanikiluaq, Nunavut. Northern Dial carries \"Sedna\" in its library and Coast to Coast North rotation.",
+    "directory_summary": "Kelly Fraser, based in Sanikiluaq, Nunavut, is in Northern Dial rotation with \"Sedna\".",
+    "city": "Sanikiluaq, Nunavut",
+    "country": "Canada",
+    "sources": [
+      "https://indspire.ca/laureate/kelly-fraser/",
+      "https://www.manitobamusic.com/songoftheweek/view,song/534/sedna"
+    ],
+    "reviewed": true,
+    "reviewed_at": "2026-12-06"
+  },
+  "digawolf": {
+    "display_name": "Digawolf",
+    "bio": "Digawolf is based in Yellowknife, Northwest Territories. Northern Dial carries \"Trapline\" in its library and Coast to Coast North rotation.",
+    "directory_summary": "Digawolf, based in Yellowknife, Northwest Territories, is in Northern Dial rotation with \"Trapline\".",
+    "city": "Yellowknife, Northwest Territories",
+    "country": "Canada",
+    "sources": [
+      "https://www.withguitars.com/tlicho-nationss-digawolf-trapline-out-april-25th/"
+    ],
+    "reviewed": true,
+    "reviewed_at": "2026-12-06"
+  },
+  "shauna_seeteenak": {
+    "display_name": "Shauna Seeteenak",
+    "bio": "Shauna Seeteenak is based in Iqaluit, Nunavut. Northern Dial carries \"Better With You\" in its library and Coast to Coast North rotation.",
+    "directory_summary": "Shauna Seeteenak, based in Iqaluit, Nunavut, is in Northern Dial rotation with \"Better With You\".",
+    "city": "Iqaluit, Nunavut",
+    "country": "Canada",
+    "sources": [
+      "https://www.inuitartfoundation.org/inuit-art-quarterly/iaq-online/your-love-song-playlist-10-amorous-inuit-tunes"
+    ],
+    "reviewed": true,
+    "reviewed_at": "2026-12-06"
+  },
+  "becky_han": {
+    "display_name": "Becky Han",
+    "bio": "Becky Han is based in Arctic Bay, Nunavut. Northern Dial carries \"Naglingnirmik\" in its library and Coast to Coast North rotation.",
+    "directory_summary": "Becky Han, based in Arctic Bay, Nunavut, is in Northern Dial rotation with \"Naglingnirmik\".",
+    "city": "Arctic Bay, Nunavut",
+    "country": "Canada",
+    "sources": [
+      "https://www.inuitartfoundation.org/inuit-art-quarterly/iaq-online/your-love-song-playlist-10-amorous-inuit-tunes"
+    ],
+    "reviewed": true,
+    "reviewed_at": "2026-12-06"
+  },
+  "agaaqtoq": {
+    "display_name": "Agaaqtoq",
+    "bio": "Agaaqtoq is based in Arviat, Nunavut. Northern Dial carries \"Gitaralauq Sulusiaq\" in its library and Coast to Coast North rotation.",
+    "directory_summary": "Agaaqtoq, based in Arviat, Nunavut, is in Northern Dial rotation with \"Gitaralauq Sulusiaq\".",
+    "city": "Arviat, Nunavut",
+    "country": "Canada",
+    "sources": [
+      "https://kexp.fyi/shows/66363"
+    ],
+    "reviewed": true,
+    "reviewed_at": "2026-12-06"
+  }
+}
