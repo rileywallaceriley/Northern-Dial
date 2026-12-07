@@ -1262,6 +1262,48 @@ body#top .custom-player .nd-alexa-listening-command{font-family:'Roboto Condense
 .install-btn,.dismiss-btn{font-family:'Oswald',sans-serif;font-weight:700;font-size:.85rem;letter-spacing:.12em;border-radius:6px}
 .dismiss-btn{border:2px solid rgba(255,255,255,.65)}
 @media(max-width:420px){.nd-dial-row{grid-template-columns:54px 1fr auto;gap:9px;padding:8px 16px}.nd-dial-head,.nd-dial-foot{padding-left:16px;padding-right:16px}.nd-dial-name{font-size:15px}.nd-dial-time{font-size:14px}}
+
+/* On Air Daily Variant C (Riley approved Dec 7, 2026): three block columns. */
+.nd-recent-foot{flex:none;background:#F6F1E7;border-top:2px solid #111214;padding:10px 24px 12px;display:flex;flex-wrap:wrap;gap:4px 18px;align-items:baseline;justify-content:space-between}
+.nd-recent-foot span{font-size:12.5px;line-height:1.35;color:#66635F;font-family:'Roboto Condensed',sans-serif}
+.nd-recent-foot a{font-family:'Oswald',sans-serif;font-weight:700;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:#111214;text-decoration:none;border-bottom:2px solid #C33;padding:4px 0;white-space:nowrap}
+.nd-recent-foot a:hover,.nd-recent-foot a:focus-visible{color:#A83733}
+.nd-request-banner{display:flex;align-items:stretch;gap:0;background:linear-gradient(135deg,#1a1a1a,#2a2a2a);border:5px solid #C33;border-radius:12px;overflow:hidden;box-shadow:0 6px 25px rgba(195,51,51,.3);margin-bottom:60px;text-align:left;width:100%;padding:0;cursor:pointer;color:#fff}
+.nd-request-banner:hover{box-shadow:0 10px 35px rgba(195,51,51,.5)}
+.nd-request-banner img{width:280px;max-width:38%;object-fit:cover;display:block}
+.nd-request-copy{padding:30px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+.nd-request-copy h2{font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:2.5rem;color:#C33;text-transform:uppercase;letter-spacing:5px;margin:0 0 12px;line-height:1}
+.nd-request-copy p{color:rgba(255,255,255,.9);font-size:1.1rem;margin:0 0 20px;line-height:1.5;font-family:'Roboto Condensed',sans-serif}
+.nd-request-btn{background:linear-gradient(135deg,#C33,#8B2323);color:#fff;padding:12px 35px;border-radius:8px;font-weight:700;font-size:1rem;text-transform:uppercase;letter-spacing:2px;font-family:'Oswald',sans-serif}
+@media(max-width:640px){.nd-request-banner{flex-direction:column}.nd-request-banner img{width:100%;max-width:none;max-height:220px}.nd-request-copy{padding:24px}}
+.nd-c-box{border:4px solid #C33;border-radius:12px;overflow:hidden;background:#FFFDF6;box-shadow:0 6px 24px rgba(0,0,0,.18)}
+.nd-c-leadin{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:#EFE7D3;border-bottom:3px solid #111214;padding:11px 16px;font-size:15.5px;font-family:'Roboto Condensed',sans-serif;color:#111214;text-decoration:none}
+.nd-c-leadin:hover{background:#F3E3D3}
+.nd-c-lead-tag{background:#111214;color:#fff;font-family:'Oswald',sans-serif;font-size:11.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;padding:5px 10px;border-radius:3px}
+.nd-c-leadin b{font-family:'Oswald',sans-serif;text-transform:uppercase;letter-spacing:.04em}
+.nd-c-leadin .nd-c-time{font-family:'Oswald',sans-serif;font-weight:700;color:#A83733}
+.nd-c-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.nd-c-col{border-right:2px solid #D9D0BC;display:flex;flex-direction:column;min-width:0;background:#FFFDF6}
+.nd-c-col:last-child{border-right:none}
+.nd-c-img{width:100%;height:auto;display:block;border-bottom:3px solid #C33}
+.nd-c-head{background:#111214;color:#fff;padding:15px 16px 12px}
+.nd-c-tag{font-family:'Oswald',sans-serif;font-size:11px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:#FF7A7A}
+.nd-c-head h3{font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:clamp(26px,3vw,34px);line-height:1;margin:3px 0 0;color:#fff;text-transform:uppercase;letter-spacing:.03em}
+.nd-c-when{font-family:'Oswald',sans-serif;font-weight:600;font-size:14px;text-transform:uppercase;letter-spacing:.08em;margin-top:4px;color:#E8E2D2}
+.nd-c-desc{margin:8px 0 0;font-family:'Roboto Condensed',sans-serif;color:#d8d8d8;font-size:.95rem;line-height:1.45}
+.nd-c-durbar{height:10px;background:#D9D0BC}.nd-c-durbar i{display:block;height:100%;background:#C33}
+.nd-c-durcap{font-family:'Oswald',sans-serif;font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#66635F;padding:7px 16px 0}
+.nd-c-body{padding:12px 14px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.nd-c-label{font-family:'Oswald',sans-serif;font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#66635F;margin:0 0 2px}
+.nd-c-row{display:flex;gap:13px;align-items:flex-start;background:#F6F1E7;border:2px solid #111214;border-left:8px solid #C33;border-radius:6px;padding:10px 12px;text-decoration:none;color:#111214}
+.nd-c-row:hover{background:#F3E3D3}
+.nd-c-row .nd-c-rt{flex:0 0 62px;font-family:'Oswald',sans-serif;font-weight:700;font-size:16px;line-height:1.2}
+.nd-c-row .nd-c-rn{font-weight:700;font-size:17.5px;line-height:1.2;font-family:'Roboto Condensed',sans-serif}
+.nd-c-row .nd-c-rd{color:#3E3B33;font-size:15px;font-family:'Roboto Condensed',sans-serif;line-height:1.35}
+.nd-c-pill{display:inline-block;background:#C33;color:#fff;font-family:'Oswald',sans-serif;font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:2px 8px;border-radius:999px;vertical-align:2px;margin-left:4px}
+.nd-c-note{border:2px dashed #B9AF93;border-radius:6px;padding:10px 14px;color:#5A574E;font-style:italic;font-size:15px;background:#fff;font-family:'Roboto Condensed',sans-serif}
+.nd-c-foot{border-top:2px solid #D9D0BC;padding:10px 16px;font-size:14.5px;color:#3E3B33;font-style:italic;font-family:'Roboto Condensed',sans-serif}
+@media(max-width:820px){.nd-c-cols{grid-template-columns:minmax(0,1fr)}.nd-c-col{border-right:none;border-bottom:2px solid #D9D0BC}.nd-c-col:last-child{border-bottom:none}}
 </style>
 </head>
 <body id="top">
@@ -1381,6 +1423,10 @@ body#top .custom-player .nd-alexa-listening-command{font-family:'Roboto Condense
             <div id="recentlyPlayed" class="nd-recent-rows">
                 <div class="nd-recent-empty">Loading...</div>
             </div>
+            <footer class="nd-recent-foot">
+                <span>Explore Recent Songs</span>
+                <a href="https://www.northerndial.ca/library.html">Browse Now &rarr;</a>
+            </footer>
         </section>
     </div>
 </div>
@@ -1429,60 +1475,53 @@ body#top .custom-player .nd-alexa-listening-command{font-family:'Roboto Condense
     </a>
 </section>
 
-<!-- Explore Recent Songs Banner -->
-<section id="library" style="margin-bottom: 60px;">
-    <a href="https://www.northerndial.ca/library.html" style="text-decoration: none; display: block;">
-        <div style="background:linear-gradient(135deg, #1a1a1a, #2a2a2a); border:5px solid #C33; border-radius:12px; padding:30px; text-align:center; cursor:pointer; transition:all 0.3s ease; box-shadow:0 6px 25px rgba(195,51,51,0.3);"
-            onmouseover="this.style.transform='translateY(-5px)'; this.style.boxShadow='0 10px 35px rgba(195,51,51,0.5)'"
-            onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 6px 25px rgba(195,51,51,0.3)'">
-            <h2 style="font-family:'Bebas Neue',sans-serif; font-size:2.5rem; color:#C33; text-transform:uppercase; letter-spacing:5px; margin-bottom:12px; text-shadow:2px 2px 4px rgba(0,0,0,0.3);">Explore Recent Songs</h2>
-            <p style="color:rgba(255,255,255,0.9); font-size:1.1rem; margin-bottom:20px; line-height:1.5;">Browse recently played tracks and search our catalog</p>
-            <button style="background:linear-gradient(135deg,#C33,#8B2323); color:white; border:none; padding:12px 35px; border-radius:8px; font-weight:700; font-size:1rem; text-transform:uppercase; letter-spacing:2px; cursor:pointer; transition:all 0.3s ease; box-shadow:0 4px 15px rgba(195,51,51,0.3);"
-                onmouseover="this.style.transform='scale(1.05)'; this.style.boxShadow='0 6px 20px rgba(195,51,51,0.5)'"
-                onmouseout="this.style.transform='scale(1)'; this.style.boxShadow='0 4px 15px rgba(195,51,51,0.3)'">
-                Browse Now →
-            </button>
-        </div>
-    </a>
+<!-- Request a Song: opens the existing request overlay -->
+<section id="library">
+    <button type="button" class="nd-request-banner" onclick="document.getElementById('requestModal').classList.add('show')" aria-haspopup="dialog">
+        <img loading="lazy" decoding="async" src="request-card.png" alt="Request A Song">
+        <span class="nd-request-copy">
+            <h2>Request a Song</h2>
+            <p>Got a track in mind? Search the Northern Dial library and send it to the rotation.</p>
+            <span class="nd-request-btn">Submit a Request &rarr;</span>
+        </span>
+    </button>
 </section>
 
 <section id="shows" class="shows-section">
     <h2 class="shows-title">On Air Daily</h2>
-    <div class="shows-grid">
-        <div class="show-card">
-            <img loading="lazy" decoding="async" src="https://i.imgur.com/LJFSC1l.jpeg" alt="Open Roads" class="show-image">
-            <div class="show-content">
-                <h3 class="show-title">Canadian Open Roads</h3>
-                <p class="show-description">A playlist that feels like sunrise and highways - pop, indie, rock, R&B that moves with the morning.</p>
-                <div class="show-time">10:00 AM - 2:00 PM</div>
-            </div>
+    <div class="nd-c-box">
+        <a class="nd-c-leadin" href="/features/coast-to-coast-five.html">
+            <span class="nd-c-lead-tag">Lead-in &middot; Morning block</span>
+            <span><span class="nd-c-time">9:00 AM</span> &nbsp;<b>Coast to Coast Five</b> &mdash; airs in the Morning block (6 AM&ndash;10 AM), ahead of Open Roads.</span>
+        </a>
+        <div class="nd-c-cols">
+            <article class="nd-c-col">
+                <img loading="lazy" decoding="async" src="https://i.imgur.com/LJFSC1l.jpeg" alt="Open Roads" class="nd-c-img">
+                <div class="nd-c-head"><div class="nd-c-tag">Daily Block</div><h3>Canadian Open Roads</h3><div class="nd-c-when">10 AM &ndash; 2 PM</div><p class="nd-c-desc">A playlist that feels like sunrise and highways - pop, indie, rock, R&amp;B that moves with the morning.</p></div>
+                <div class="nd-c-durbar"><i style="width:50%"></i></div><div class="nd-c-durcap">4 hours</div>
+                <div class="nd-c-body"><p class="nd-c-label">Shows inside this block</p>
+                <a class="nd-c-row" href="/features/indigenous-five.html"><span class="nd-c-rt">10 AM</span><span><span class="nd-c-rn">Indigenous Five</span><br><span class="nd-c-rd">First Nations, M&eacute;tis and Inuit picks.</span></span></a><a class="nd-c-row" href="/features/french-five.html"><span class="nd-c-rt">11 AM</span><span><span class="nd-c-rn">French Five</span><br><span class="nd-c-rd">Five francophone picks, en fran&ccedil;ais.</span></span></a><a class="nd-c-row" href="/features/new-music-friday.html"><span class="nd-c-rt">12 PM</span><span><span class="nd-c-rn">New Music Friday <span class="nd-c-pill">Fri&ndash;Sun</span></span><br><span class="nd-c-rd">Weekend new-music show.</span></span></a><a class="nd-c-row" href="/features/throwback-hour.html"><span class="nd-c-rt">1 PM</span><span><span class="nd-c-rn">Throwback Hour</span><br><span class="nd-c-rd">Canadian classics and deep cuts.</span></span></a>
+                </div><div class="nd-c-foot">The daytime drive &mdash; features at the top of every hour.</div>
+            </article>
+            <article class="nd-c-col">
+                <img loading="lazy" decoding="async" src="https://i.imgur.com/38QC8zh.jpeg" alt="Northern Bars" class="nd-c-img">
+                <div class="nd-c-head"><div class="nd-c-tag">Daily Block</div><h3>Northern Bars</h3><div class="nd-c-when">2 PM &ndash; 10 PM</div><p class="nd-c-desc">A hip-hop forward block rooted in Canadian voices - from golden era hits to new rap chemistry.</p></div>
+                <div class="nd-c-durbar"><i style="width:100%"></i></div><div class="nd-c-durcap">8 hours &mdash; the longest block</div>
+                <div class="nd-c-body"><p class="nd-c-label">Shows inside this block</p>
+                <a class="nd-c-row" href="/features/whats-popping.html"><span class="nd-c-rt">4 PM</span><span><span class="nd-c-rn">What&#x27;s Popping 5-Pack</span><br><span class="nd-c-rd">Five brand-new hip-hop tracks.</span></span></a><a class="nd-c-row" href="/features/coast-to-coast-five.html"><span class="nd-c-rt">6 PM</span><span><span class="nd-c-rn">Coast to Coast Five &mdash; Replay <span class="nd-c-pill">Replay</span></span><br><span class="nd-c-rd">The 9 AM feature, one more time.</span></span></a><a class="nd-c-row" href="/features/artist-5-pack.html"><span class="nd-c-rt">8 PM</span><span><span class="nd-c-rn">Artist 5-Pack</span><br><span class="nd-c-rd">Five straight from one artist.</span></span></a>
+                <div class="nd-c-note">Hip-hop all block long &mdash; features punch in at 4, 6 and 8.</div>
+                </div><div class="nd-c-foot">Afternoon drive through prime time, bars the whole way.</div>
+            </article>
+            <article class="nd-c-col">
+                <img loading="lazy" decoding="async" src="https://i.imgur.com/7X7rN10.jpeg" alt="After Hours" class="nd-c-img">
+                <div class="nd-c-head"><div class="nd-c-tag">Daily Block</div><h3>After Hours Up North</h3><div class="nd-c-when">10 PM &ndash; 2 AM</div><p class="nd-c-desc">Late night vibes for deeper listening - mellow beats, smooth grooves, edge-of-town energy.</p></div>
+                <div class="nd-c-durbar"><i style="width:50%"></i></div><div class="nd-c-durcap">4 hours</div>
+                <div class="nd-c-body"><p class="nd-c-label">Shows inside this block</p>
+                <a class="nd-c-row" href="/features/new-music-friday.html"><span class="nd-c-rt">11 PM</span><span><span class="nd-c-rn">New Music Friday <span class="nd-c-pill">Fri&ndash;Sun</span></span><br><span class="nd-c-rd">Late edition, weekends only.</span></span></a>
+                <div class="nd-c-note">Mon&ndash;Thu nights run feature-free inside this block.</div>
+                </div><div class="nd-c-foot">Past midnight, still all Canadian &mdash; wraps at 2 AM.</div>
+            </article>
         </div>
-        <div class="show-card">
-            <img loading="lazy" decoding="async" src="https://i.imgur.com/38QC8zh.jpeg" alt="Northern Bars" class="show-image">
-            <div class="show-content">
-                <h3 class="show-title">Northern Bars</h3>
-                <p class="show-description">A hip-hop forward block rooted in Canadian voices - from golden era hits to new rap chemistry.</p>
-                <div class="show-time">2:00 PM - 10:00 PM</div>
-            </div>
-        </div>
-        <div class="show-card">
-            <img loading="lazy" decoding="async" src="https://i.imgur.com/7X7rN10.jpeg" alt="After Hours" class="show-image">
-            <div class="show-content">
-                <h3 class="show-title">After Hours Up North</h3>
-                <p class="show-description">Late night vibes for deeper listening - mellow beats, smooth grooves, edge-of-town energy.</p>
-                <div class="show-time">10:00 PM - 2:00 AM</div>
-            </div>
-        </div>
-
-        <div class="show-card" style="cursor:pointer;" onclick="document.getElementById('requestModal').classList.add('show')">
-            <img loading="lazy" decoding="async" src="request-card.png" alt="Request A Song" class="show-image">
-            <div class="show-content">
-                <h3 class="show-title">Request A Song</h3>
-                <p class="show-description">Got a track in mind? Submit a request and we'll add it to the rotation.</p>
-                <div class="show-time" style="cursor:pointer;">Submit A Request</div>
-            </div>
-        </div>
-
     </div>
 </section>
 
