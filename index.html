@@ -1394,16 +1394,20 @@ body#top .custom-player .nd-alexa-listening-command{font-family:'Roboto Condense
   var parts=new Intl.DateTimeFormat('en-CA',{timeZone:tz,hour:'numeric',minute:'numeric',hour12:false,weekday:'short'}).formatToParts(now);
   var h=0,m=0,wd='';
   parts.forEach(function(p){if(p.type==='hour')h=parseInt(p.value,10)%24;if(p.type==='minute')m=parseInt(p.value,10);if(p.type==='weekday')wd=p.value;});
-  var mins=h*60+m, weekend=(wd==='Sat'||wd==='Sun');
-  // [start, end) in Toronto minutes. New Music Friday runs weekends only.
-  var slots=[[540,600],[600,660],[660,weekend?720:780],[720,780],[780,840],[960,1020],[1080,1140],[1200,1260]];
+  var mins=h*60+m, nmfDay=(wd==='Fri'||wd==='Sat'||wd==='Sun');
+  // [start, end) in Toronto minutes: five-song features run about 20 minutes,
+  // Throwback Hour runs 60. New Music Friday airs Fri-Sun only (noon and 11 PM).
+  var slots=[[540,560],[600,620],[660,680],[720,740],[780,840],[960,980],[1080,1100],[1200,1220]];
   var rows=document.querySelectorAll('.nd-dial-row');
+  if(!nmfDay&&rows[3]){var li=rows[3].closest('li');if(li)li.style.display='none';}
   var nowIdx=-1,nextIdx=-1;
   for(var i=0;i<rows.length;i++){
-    if(i===3&&!weekend)continue;
+    if(i===3&&!nmfDay)continue;
     if(mins>=slots[i][0]&&mins<slots[i][1])nowIdx=i;
-    if(nextIdx<0&&slots[i][0]>mins&&!(i===3&&!weekend))nextIdx=i;
+    if(i===3&&mins>=1380&&mins<1400)nowIdx=i;
+    if(nextIdx<0&&slots[i][0]>mins)nextIdx=i;
   }
+  if(nextIdx<0&&nmfDay&&mins<1380&&nowIdx!==3)nextIdx=3;
   function pill(row,cls,label,dot){
     var name=row.querySelector('.nd-dial-name');if(!name)return;
     var s=document.createElement('span');s.className='nd-dial-pill '+cls;
