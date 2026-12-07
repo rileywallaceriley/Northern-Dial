@@ -1270,12 +1270,12 @@ body#top .custom-player .nd-alexa-listening-command{font-family:'Roboto Condense
 .nd-recent-foot a:hover,.nd-recent-foot a:focus-visible{color:#A83733}
 .nd-request-banner{display:flex;align-items:stretch;gap:0;background:linear-gradient(135deg,#1a1a1a,#2a2a2a);border:5px solid #C33;border-radius:12px;overflow:hidden;box-shadow:0 6px 25px rgba(195,51,51,.3);margin-bottom:60px;text-align:left;width:100%;padding:0;cursor:pointer;color:#fff}
 .nd-request-banner:hover{box-shadow:0 10px 35px rgba(195,51,51,.5)}
-.nd-request-banner img{width:280px;max-width:38%;object-fit:cover;display:block}
+.nd-request-banner img{width:280px;max-width:38%;height:auto;object-fit:contain;object-position:center;background:#14100e;display:block;align-self:center}
 .nd-request-copy{padding:30px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
 .nd-request-copy h2{font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:2.5rem;color:#C33;text-transform:uppercase;letter-spacing:5px;margin:0 0 12px;line-height:1}
 .nd-request-copy p{color:rgba(255,255,255,.9);font-size:1.1rem;margin:0 0 20px;line-height:1.5;font-family:'Roboto Condensed',sans-serif}
 .nd-request-btn{background:linear-gradient(135deg,#C33,#8B2323);color:#fff;padding:12px 35px;border-radius:8px;font-weight:700;font-size:1rem;text-transform:uppercase;letter-spacing:2px;font-family:'Oswald',sans-serif}
-@media(max-width:640px){.nd-request-banner{flex-direction:column}.nd-request-banner img{width:100%;max-width:none;max-height:220px}.nd-request-copy{padding:24px}}
+@media(max-width:640px){.nd-request-banner{flex-direction:column}.nd-request-banner img{width:100%;max-width:none;height:auto;max-height:none;object-fit:contain}.nd-request-copy{padding:24px}}
 .nd-c-box{border:4px solid #C33;border-radius:12px;overflow:hidden;background:#FFFDF6;box-shadow:0 6px 24px rgba(0,0,0,.18)}
 .nd-c-leadin{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:#EFE7D3;border-bottom:3px solid #111214;padding:11px 16px;font-size:15.5px;font-family:'Roboto Condensed',sans-serif;color:#111214;text-decoration:none}
 .nd-c-leadin:hover{background:#F3E3D3}
@@ -1480,7 +1480,7 @@ body#top .custom-player .nd-alexa-listening-command{font-family:'Roboto Condense
     <button type="button" class="nd-request-banner" onclick="document.getElementById('requestModal').classList.add('show')" aria-haspopup="dialog">
         <img loading="lazy" decoding="async" src="request-card.png" alt="Request A Song">
         <span class="nd-request-copy">
-            <h2>Request a Song</h2>
+            <h2 class="visually-hidden">Request a Song</h2>
             <p>Got a track in mind? Search the Northern Dial library and send it to the rotation.</p>
             <span class="nd-request-btn">Submit a Request &rarr;</span>
         </span>
