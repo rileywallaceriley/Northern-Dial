@@ -31,6 +31,12 @@ h2{font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:2.35rem;letter-
 .picks .song{flex:1;min-width:0}.picks .title{font-weight:700}.picks .artist{color:#66635F}
 .req{font-family:'Oswald',sans-serif;font-weight:700;font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;color:#9f2727;border-bottom:2px solid #C33;white-space:nowrap}
 .req:hover,.req:focus{color:#8B2323}
+.day>summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.day>summary::-webkit-details-marker{display:none}
+.day>summary::after{content:"+";font-family:'Oswald',sans-serif;font-weight:700;font-size:1.4rem;line-height:1;color:#C33;flex:none}
+.day[open]>summary::after{content:"\2013"}
+.day>summary:focus-visible{outline:3px solid #C33;outline-offset:4px;border-radius:4px}
+.day:not([open]) h3{margin-bottom:0}
 .empty{background:#fffdf7;border:1.5px dashed #66635F;border-radius:10px;padding:24px;text-align:center;color:#44413d}
 .more{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
 .more a{text-decoration:none;background:#fff;border:2px solid #1a1a1a;border-radius:7px;padding:11px 16px;font-family:'Oswald',sans-serif;font-weight:700;font-size:.86rem;letter-spacing:.09em;text-transform:uppercase}
@@ -48,9 +54,9 @@ h2{font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:2.35rem;letter-
 </header>
 <p class="lede">Five Indigenous artists every morning at 10 AM ET. First Nations, Métis and Inuit voices from across the country, in one daily set.</p>
 <h2>Daily Picks</h2>
-<!-- Daily entry pattern, newest first. Copy this block above older days:
-<section class="day">
-  <h3>Sunday, December 6, 2026</h3>
+<!-- Daily entry pattern, newest first. Copy this block above older days, keep open only on the newest day, and remove open from the previous newest day:
+<details class="day" open>
+  <summary><h3>Sunday, December 6, 2026</h3></summary>
   <p class="theme">Five songs from Indigenous artists across Canada.</p>
   <ol class="picks">
     <li><span class="n">1</span><span class="song"><span class="title">Love Ain&#x27;t Blind</span> <span class="artist">Jerry Sereda</span></span><a class="req" href="/index.html?request=Jerry%20Sereda%20Love%20Ain%27t%20Blind">Request</a></li>
@@ -66,10 +72,10 @@ h2{font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:2.35rem;letter-
   <ol class="picks">
     <li><span class="n">1</span><span class="song"><span class="title">Song Title</span> <span class="artist">Artist Name</span></span><a class="req" href="/index.html?request=Artist%20Name%20Song%20Title">Request</a></li>
   </ol>
-</section>
+</details>
 Request links use the station search pattern /index.html?request=SEARCH, which opens the request box with results from the live catalogue. -->
-<section class="day">
-  <h3>Monday, December 7, 2026</h3>
+<details class="day" open>
+  <summary><h3>Monday, December 7, 2026</h3></summary>
   <p class="theme">Five songs from Indigenous artists across Canada.</p>
   <ol class="picks">
     <li><span class="n">1</span><span class="song"><span class="title">Follow the Call</span> <span class="artist">Kwiat</span></span><a class="req" href="/index.html?request=Kwiat%20Follow%20the%20Call">Request</a></li>
@@ -78,9 +84,9 @@ Request links use the station search pattern /index.html?request=SEARCH, which o
     <li><span class="n">4</span><span class="song"><span class="title">Brown Man</span> <span class="artist">Sebastian Gaskin</span></span><a class="req" href="/index.html?request=Sebastian%20Gaskin%20Brown%20Man">Request</a></li>
     <li><span class="n">5</span><span class="song"><span class="title">Drive</span> <span class="artist">Julian Taylor</span></span><a class="req" href="/index.html?request=Julian%20Taylor%20Drive">Request</a></li>
   </ol>
-</section>
-<section class="day">
-  <h3>Sunday, December 6, 2026</h3>
+</details>
+<details class="day">
+  <summary><h3>Sunday, December 6, 2026</h3></summary>
   <p class="theme">Five songs from Indigenous artists across Canada.</p>
   <ol class="picks">
     <li><span class="n">1</span><span class="song"><span class="title">Love Ain&#x27;t Blind</span> <span class="artist">Jerry Sereda</span></span><a class="req" href="/index.html?request=Jerry%20Sereda%20Love%20Ain%27t%20Blind">Request</a></li>
@@ -89,9 +95,9 @@ Request links use the station search pattern /index.html?request=SEARCH, which o
     <li><span class="n">4</span><span class="song"><span class="title">Rearview</span> <span class="artist">Kyle McKearney</span></span><a class="req" href="/index.html?request=Kyle%20McKearney%20Rearview">Request</a></li>
     <li><span class="n">5</span><span class="song"><span class="title">The Great Unknown</span> <span class="artist">Kaeley Jade</span></span><a class="req" href="/index.html?request=Kaeley%20Jade%20The%20Great%20Unknown">Request</a></li>
   </ol>
-</section>
-<section class="day">
-  <h3>Saturday, December 5, 2026</h3>
+</details>
+<details class="day">
+  <summary><h3>Saturday, December 5, 2026</h3></summary>
   <p class="theme">Five songs from Indigenous artists across Canada.</p>
   <ol class="picks">
     <li><span class="n">1</span><span class="song"><span class="title">Reconcile</span> <span class="artist">The Resilience</span></span><a class="req" href="/index.html?request=The%20Resilience%20Reconcile">Request</a></li>
@@ -100,7 +106,7 @@ Request links use the station search pattern /index.html?request=SEARCH, which o
     <li><span class="n">4</span><span class="song"><span class="title">Playing With Fire</span> <span class="artist">Mercedes Brown</span></span><a class="req" href="/index.html?request=Mercedes%20Brown%20Playing%20With%20Fire">Request</a></li>
     <li><span class="n">5</span><span class="song"><span class="title">little people</span> <span class="artist">Mike Bern</span></span><a class="req" href="/index.html?request=Mike%20Bern%20little%20people">Request</a></li>
   </ol>
-</section>
+</details>
 <h2>More on the Dial</h2>
 <div class="more"><a href="/features/coast-to-coast-five.html">Coast to Coast Five</a><a href="/features/french-five.html">French Five</a><a href="/features/new-music-friday.html">New Music Friday</a><a href="/features/throwback-hour.html">Throwback Hour</a><a href="/features/whats-popping.html">Northern Bars: What&#x27;s Popping 5-Pack</a><a href="/features/artist-5-pack.html">Artist 5-Pack</a></div>
 <footer class="foot"><p>Northern Dial is independent Canadian music radio, streaming 24/7. <a href="/">Listen live</a> or <a href="/requests.html">request a song</a>.</p></footer>

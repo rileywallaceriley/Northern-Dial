@@ -31,6 +31,12 @@ h2{font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:2.35rem;letter-
 .picks .song{flex:1;min-width:0}.picks .title{font-weight:700}.picks .artist{color:#66635F}
 .req{font-family:'Oswald',sans-serif;font-weight:700;font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;color:#9f2727;border-bottom:2px solid #C33;white-space:nowrap}
 .req:hover,.req:focus{color:#8B2323}
+.day>summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.day>summary::-webkit-details-marker{display:none}
+.day>summary::after{content:"+";font-family:'Oswald',sans-serif;font-weight:700;font-size:1.4rem;line-height:1;color:#C33;flex:none}
+.day[open]>summary::after{content:"\2013"}
+.day>summary:focus-visible{outline:3px solid #C33;outline-offset:4px;border-radius:4px}
+.day:not([open]) h3{margin-bottom:0}
 .empty{background:#fffdf7;border:1.5px dashed #66635F;border-radius:10px;padding:24px;text-align:center;color:#44413d}
 .more{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
 .more a{text-decoration:none;background:#fff;border:2px solid #1a1a1a;border-radius:7px;padding:11px 16px;font-family:'Oswald',sans-serif;font-weight:700;font-size:.86rem;letter-spacing:.09em;text-transform:uppercase}
@@ -48,9 +54,9 @@ h2{font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:2.35rem;letter-
 </header>
 <p class="lede">Five brand-new Canadian hip-hop tracks every day at 4 PM ET. The freshest bars in the country, picked daily.</p>
 <h2>Daily Picks</h2>
-<!-- Daily entry pattern, newest first. Copy this block above older days:
-<section class="day">
-  <h3>Sunday, December 6, 2026</h3>
+<!-- Daily entry pattern, newest first. Copy this block above older days, keep open only on the newest day, and remove open from the previous newest day:
+<details class="day" open>
+  <summary><h3>Sunday, December 6, 2026</h3></summary>
   <p class="theme">Five new hip-hop tracks.</p>
   <ol class="picks">
     <li><span class="n">1</span><span class="song"><span class="title">VOLVO</span> <span class="artist">EverythingOShauN</span></span><a class="req" href="/index.html?request=EverythingOShauN%20VOLVO">Request</a></li>
@@ -66,10 +72,10 @@ h2{font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:2.35rem;letter-
   <ol class="picks">
     <li><span class="n">1</span><span class="song"><span class="title">Song Title</span> <span class="artist">Artist Name</span></span><a class="req" href="/index.html?request=Artist%20Name%20Song%20Title">Request</a></li>
   </ol>
-</section>
+</details>
 Request links use the station search pattern /index.html?request=SEARCH, which opens the request box with results from the live catalogue. -->
-<section class="day">
-  <h3>Monday, December 7, 2026</h3>
+<details class="day" open>
+  <summary><h3>Monday, December 7, 2026</h3></summary>
   <p class="theme">Five new hip-hop tracks.</p>
   <ol class="picks">
     <li><span class="n">1</span><span class="song"><span class="title">LOAFTERS</span> <span class="artist">Devontée, Kalisway</span></span><a class="req" href="/index.html?request=Devont%C3%A9e%2C%20Kalisway%20LOAFTERS">Request</a></li>
@@ -78,9 +84,9 @@ Request links use the station search pattern /index.html?request=SEARCH, which o
     <li><span class="n">4</span><span class="song"><span class="title">Maestro</span> <span class="artist">Evil Ebenezer</span></span><a class="req" href="/index.html?request=Evil%20Ebenezer%20Maestro">Request</a></li>
     <li><span class="n">5</span><span class="song"><span class="title">FLT</span> <span class="artist">Smiley, Roy Woods, Baka Not Nice</span></span><a class="req" href="/index.html?request=Smiley%2C%20Roy%20Woods%2C%20Baka%20Not%20Nice%20FLT">Request</a></li>
   </ol>
-</section>
-<section class="day">
-  <h3>Sunday, December 6, 2026</h3>
+</details>
+<details class="day">
+  <summary><h3>Sunday, December 6, 2026</h3></summary>
   <p class="theme">Five new hip-hop tracks.</p>
   <ol class="picks">
     <li><span class="n">1</span><span class="song"><span class="title">VOLVO</span> <span class="artist">EverythingOShauN</span></span><a class="req" href="/index.html?request=EverythingOShauN%20VOLVO">Request</a></li>
@@ -89,9 +95,9 @@ Request links use the station search pattern /index.html?request=SEARCH, which o
     <li><span class="n">4</span><span class="song"><span class="title">Wrist Remix (feat. Father)</span> <span class="artist">SadBoi, Father</span></span><a class="req" href="/index.html?request=SadBoi%2C%20Father%20Wrist%20Remix%20%28feat.%20Father%29">Request</a></li>
     <li><span class="n">5</span><span class="song"><span class="title">Intrinsic</span> <span class="artist">Quincy Owns</span></span><a class="req" href="/index.html?request=Quincy%20Owns%20Intrinsic">Request</a></li>
   </ol>
-</section>
-<section class="day">
-  <h3>Saturday, December 5, 2026</h3>
+</details>
+<details class="day">
+  <summary><h3>Saturday, December 5, 2026</h3></summary>
   <p class="theme">Five new hip-hop tracks.</p>
   <ol class="picks">
     <li><span class="n">1</span><span class="song"><span class="title">IYKYK</span> <span class="artist">Cotola, Romeo Don&#x27;t Die</span></span><a class="req" href="/index.html?request=Cotola%2C%20Romeo%20Don%27t%20Die%20IYKYK">Request</a></li>
@@ -100,7 +106,7 @@ Request links use the station search pattern /index.html?request=SEARCH, which o
     <li><span class="n">4</span><span class="song"><span class="title">SIMON SAYS</span> <span class="artist">BAMT</span></span><a class="req" href="/index.html?request=BAMT%20SIMON%20SAYS">Request</a></li>
     <li><span class="n">5</span><span class="song"><span class="title">Never Settle</span> <span class="artist">Bijaan, Cadence Weapon</span></span><a class="req" href="/index.html?request=Bijaan%2C%20Cadence%20Weapon%20Never%20Settle">Request</a></li>
   </ol>
-</section>
+</details>
 <h2>More on the Dial</h2>
 <div class="more"><a href="/features/coast-to-coast-five.html">Coast to Coast Five</a><a href="/features/indigenous-five.html">Indigenous Five</a><a href="/features/french-five.html">French Five</a><a href="/features/new-music-friday.html">New Music Friday</a><a href="/features/throwback-hour.html">Throwback Hour</a><a href="/features/artist-5-pack.html">Artist 5-Pack</a></div>
 <footer class="foot"><p>Northern Dial is independent Canadian music radio, streaming 24/7. <a href="/">Listen live</a> or <a href="/requests.html">request a song</a>.</p></footer>

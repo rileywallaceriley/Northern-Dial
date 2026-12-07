@@ -31,6 +31,12 @@ h2{font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:2.35rem;letter-
 .picks .song{flex:1;min-width:0}.picks .title{font-weight:700}.picks .artist{color:#66635F}
 .req{font-family:'Oswald',sans-serif;font-weight:700;font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;color:#9f2727;border-bottom:2px solid #C33;white-space:nowrap}
 .req:hover,.req:focus{color:#8B2323}
+.day>summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.day>summary::-webkit-details-marker{display:none}
+.day>summary::after{content:"+";font-family:'Oswald',sans-serif;font-weight:700;font-size:1.4rem;line-height:1;color:#C33;flex:none}
+.day[open]>summary::after{content:"\2013"}
+.day>summary:focus-visible{outline:3px solid #C33;outline-offset:4px;border-radius:4px}
+.day:not([open]) h3{margin-bottom:0}
 .empty{background:#fffdf7;border:1.5px dashed #66635F;border-radius:10px;padding:24px;text-align:center;color:#44413d}
 .more{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
 .more a{text-decoration:none;background:#fff;border:2px solid #1a1a1a;border-radius:7px;padding:11px 16px;font-family:'Oswald',sans-serif;font-weight:700;font-size:.86rem;letter-spacing:.09em;text-transform:uppercase}
@@ -48,17 +54,17 @@ h2{font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:2.35rem;letter-
 </header>
 <p class="lede">The weekend new-music show, Fridays, Saturdays and Sundays at noon and 11 PM ET. The week&#x27;s best new Canadian releases, gathered in one place.</p>
 <h2>Daily Picks</h2>
-<!-- Daily entry pattern, newest first. Copy this block above older days:
-<section class="day">
-  <h3>Saturday, December 5, 2026</h3>
+<!-- Daily entry pattern, newest first. Copy this block above older days, keep open only on the newest day, and remove open from the previous newest day:
+<details class="day" open>
+  <summary><h3>Saturday, December 5, 2026</h3></summary>
   <p class="theme">Theme or region line for the day.</p>
   <ol class="picks">
     <li><span class="n">1</span><span class="song"><span class="title">Song Title</span> <span class="artist">Artist Name</span></span><a class="req" href="/index.html?request=Artist%20Name%20Song%20Title">Request</a></li>
   </ol>
-</section>
+</details>
 Request links use the station search pattern /index.html?request=SEARCH, which opens the request box with results from the live catalogue. -->
-<section class="day">
-  <h3>Friday, December 4, 2026</h3>
+<details class="day" open>
+  <summary><h3>Friday, December 4, 2026</h3></summary>
   <p class="theme">This weekend&#x27;s five, airing at noon and 11 PM ET Friday through Sunday.</p>
   <ol class="picks">
     <li><span class="n">1</span><span class="song"><span class="title">SHOW LUV</span> <span class="artist">cleopatrick</span></span><a class="req" href="/index.html?request=cleopatrick%20SHOW%20LUV">Request</a></li>
@@ -67,7 +73,7 @@ Request links use the station search pattern /index.html?request=SEARCH, which o
     <li><span class="n">4</span><span class="song"><span class="title">Ma route (avec Loud)</span> <span class="artist">Fléau Dicaprio</span></span><a class="req" href="/index.html?request=Fl%C3%A9au%20Dicaprio%20Ma%20route%20%28avec%20Loud%29">Request</a></li>
     <li><span class="n">5</span><span class="song"><span class="title">All Over Creation</span> <span class="artist">Blinker the Star</span></span><a class="req" href="/index.html?request=Blinker%20the%20Star%20All%20Over%20Creation">Request</a></li>
   </ol>
-</section>
+</details>
 <h2>More on the Dial</h2>
 <div class="more"><a href="/features/coast-to-coast-five.html">Coast to Coast Five</a><a href="/features/indigenous-five.html">Indigenous Five</a><a href="/features/french-five.html">French Five</a><a href="/features/throwback-hour.html">Throwback Hour</a><a href="/features/whats-popping.html">Northern Bars: What&#x27;s Popping 5-Pack</a><a href="/features/artist-5-pack.html">Artist 5-Pack</a></div>
 <footer class="foot"><p>Northern Dial is independent Canadian music radio, streaming 24/7. <a href="/">Listen live</a> or <a href="/requests.html">request a song</a>.</p></footer>
