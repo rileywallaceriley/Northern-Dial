@@ -1,4 +1,4 @@
-const VERSION = 'v17';
+const VERSION = 'v18';
 const STATIC_CACHE = `northern-dial-static-${VERSION}`;
 const PAGE_CACHE = `northern-dial-pages-${VERSION}`;
 const IMAGE_CACHE = `northern-dial-images-${VERSION}`;
@@ -159,11 +159,14 @@ self.addEventListener('fetch', event => {
     return;
   }
 
-  // The blog archive changes with every publication. Never serve a stale
-  // listing just because the network takes more than the 350ms navigation race.
-  // Keep the last successful version for offline reading only.
+  // The blog archive, homepage and daily feature pages change constantly.
+  // Never serve a stale copy just because the network takes more than the
+  // 350ms navigation race: fetch the newest HTML with no-store on every
+  // navigation, keeping the last successful version for offline only.
+  // This is what stops daily feature updates needing a manual hard refresh.
   if (request.mode === 'navigate' && url.origin === self.location.origin &&
-      ['/blog', '/blog/', '/blog/index.html'].includes(url.pathname)) {
+      (['/blog', '/blog/', '/blog/index.html', '/', '/index.html'].includes(url.pathname) ||
+       (url.pathname.startsWith('/features/') && url.pathname.endsWith('.html')))) {
     event.respondWith(networkFirst(request, PAGE_CACHE, {cache: 'no-store'}));
     return;
   }
