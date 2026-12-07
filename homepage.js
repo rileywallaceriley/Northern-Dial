@@ -217,13 +217,49 @@ const localAudio = document.getElementById('radioStream');
         applySharedStationData(event.detail);
     });
 
+    // Current show for the player eyebrow, America/Toronto. Feature windows
+    // match the Today on the Dial grid: five-song features about 20 minutes,
+    // Throwback Hour 60, New Music Friday Fri-Sun noon and 11 PM.
+    function currentShowLabel(now = new Date()) {
+        const parts = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Toronto', hour: 'numeric', minute: 'numeric', hour12: false, weekday: 'short' }).formatToParts(now);
+        let h = 0, m = 0, wd = '';
+        parts.forEach(part => {
+            if (part.type === 'hour') h = parseInt(part.value, 10) % 24;
+            if (part.type === 'minute') m = parseInt(part.value, 10);
+            if (part.type === 'weekday') wd = part.value;
+        });
+        const mins = h * 60 + m;
+        const nmfDay = wd === 'Fri' || wd === 'Sat' || wd === 'Sun';
+        const features = [
+            [540, 560, 'COAST TO COAST FIVE'],
+            [600, 620, 'INDIGENOUS FIVE'],
+            [660, 680, 'FRENCH FIVE'],
+            [780, 840, 'THROWBACK HOUR'],
+            [960, 980, "NORTHERN BARS: WHAT'S POPPING 5-PACK"],
+            [1080, 1100, 'COAST TO COAST FIVE'],
+            [1200, 1220, 'ARTIST 5-PACK']
+        ];
+        if (nmfDay && ((mins >= 720 && mins < 740) || (mins >= 1380 && mins < 1400))) return 'NEW MUSIC FRIDAY';
+        const feature = features.find(([start, end]) => mins >= start && mins < end);
+        if (feature) return feature[2];
+        if (mins >= 360 && mins < 600) return 'MORNING';
+        if (mins >= 600 && mins < 840) return 'OPEN ROADS';
+        if (mins >= 840 && mins < 1320) return 'NORTHERN BARS';
+        if (mins >= 1320 || mins < 120) return 'AFTER HOURS';
+        return '';
+    }
+
     function syncPlaybackUi() {
         const playing = !audio.paused && !audio.ended;
         playPauseBtn.classList.toggle('playing', playing);
         if (!homepagePlayPending) {
-            statusText.textContent = playing ? 'LIVE NOW' : 'PAUSED';
+            const show = currentShowLabel();
+            statusText.textContent = playing ? (show ? `LIVE NOW \u00b7 ${show}` : 'LIVE NOW') : 'PAUSED';
         }
     }
+
+    // Keep the eyebrow current as shows change, no reload needed.
+    setInterval(syncPlaybackUi, 30000);
 
     audio.addEventListener('playing', function() {
         syncPlaybackUi();
