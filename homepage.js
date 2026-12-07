@@ -219,7 +219,8 @@ const localAudio = document.getElementById('radioStream');
 
     // Current show for the player eyebrow, America/Toronto. Feature windows
     // match the Today on the Dial grid: five-song features about 20 minutes,
-    // Throwback Hour 60, New Music Friday Fri-Sun noon and 11 PM.
+    // Throwback Hour 60, New Music Friday Fri-Sun noon and 11 PM,
+    // Block Talk 5-Pack at midnight daily.
     function currentShowLabel(now = new Date()) {
         const parts = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Toronto', hour: 'numeric', minute: 'numeric', hour12: false, weekday: 'short' }).formatToParts(now);
         let h = 0, m = 0, wd = '';
@@ -231,6 +232,7 @@ const localAudio = document.getElementById('radioStream');
         const mins = h * 60 + m;
         const nmfDay = wd === 'Fri' || wd === 'Sat' || wd === 'Sun';
         const features = [
+            [0, 20, 'BLOCK TALK 5-PACK'],
             [540, 560, 'COAST TO COAST FIVE'],
             [600, 620, 'INDIGENOUS FIVE'],
             [660, 680, 'FRENCH FIVE'],

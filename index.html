@@ -1406,6 +1406,7 @@ body#top .custom-player .nd-alexa-listening-command{font-family:'Roboto Condense
           <li><a class="nd-dial-row" href="/features/whats-popping.html" data-start="4 PM"><span class="nd-dial-time">4 PM</span><span class="nd-dial-feature"><span class="nd-dial-name">Northern Bars: What&#x27;s Popping 5-Pack</span><span class="nd-dial-desc">Five brand-new hip-hop tracks. The freshest bars in the country.</span></span><span class="nd-dial-chev" aria-hidden="true">&rsaquo;</span></a></li>
           <li><a class="nd-dial-row" href="/features/coast-to-coast-five.html" data-start="6 PM"><span class="nd-dial-time">6 PM</span><span class="nd-dial-feature"><span class="nd-dial-name">Coast to Coast Five <span class="nd-dial-pill nd-dial-pill-replay">Replay</span></span><span class="nd-dial-desc">This morning's five, one more spin for the drive home.</span></span><span class="nd-dial-chev" aria-hidden="true">&rsaquo;</span></a></li>
           <li><a class="nd-dial-row" href="/features/artist-5-pack.html" data-start="8 PM"><span class="nd-dial-time">8 PM</span><span class="nd-dial-feature"><span class="nd-dial-name">Artist 5-Pack</span><span class="nd-dial-desc">Five essential tracks, one artist. A nightly deep dive.</span></span><span class="nd-dial-chev" aria-hidden="true">&rsaquo;</span></a></li>
+          <li><a class="nd-dial-row" href="/features/block-talk-5-pack.html" data-start="12 AM"><span class="nd-dial-time">12 AM</span><span class="nd-dial-feature"><span class="nd-dial-name">Block Talk 5-Pack</span><span class="nd-dial-desc">Five Canadian trap tracks at midnight. Every night.</span></span><span class="nd-dial-chev" aria-hidden="true">&rsaquo;</span></a></li>
             </ul>
             <footer class="nd-dial-foot">
                 <p>Every row opens that feature's archive. Each day's picks, newest first.</p>
@@ -1443,17 +1444,19 @@ body#top .custom-player .nd-alexa-listening-command{font-family:'Roboto Condense
   var mins=h*60+m, nmfDay=(wd==='Fri'||wd==='Sat'||wd==='Sun');
   // [start, end) in Toronto minutes: five-song features run about 20 minutes,
   // Throwback Hour runs 60. New Music Friday airs Fri-Sun only (noon and 11 PM).
-  var slots=[[540,560],[600,620],[660,680],[720,740],[780,840],[960,980],[1080,1100],[1200,1220]];
+  // Block Talk 5-Pack runs at midnight daily (0-20), listed last as the late-night closer.
+  var slots=[[540,560],[600,620],[660,680],[720,740],[780,840],[960,980],[1080,1100],[1200,1220],[0,20]];
   var rows=document.querySelectorAll('.nd-dial-row');
   if(!nmfDay&&rows[3]){var li=rows[3].closest('li');if(li)li.style.display='none';}
-  var nowIdx=-1,nextIdx=-1;
+  var nowIdx=-1,nextIdx=-1,nextStart=Infinity;
   for(var i=0;i<rows.length;i++){
     if(i===3&&!nmfDay)continue;
     if(mins>=slots[i][0]&&mins<slots[i][1])nowIdx=i;
     if(i===3&&mins>=1380&&mins<1400)nowIdx=i;
-    if(nextIdx<0&&slots[i][0]>mins)nextIdx=i;
+    var start=(i===rows.length-1)?1440:slots[i][0];
+    if(start>mins&&start<nextStart){nextStart=start;nextIdx=i;}
   }
-  if(nextIdx<0&&nmfDay&&mins<1380&&nowIdx!==3)nextIdx=3;
+  if(nmfDay&&mins<1380&&1380<nextStart)nextIdx=3;
   function pill(row,cls,label,dot){
     var name=row.querySelector('.nd-dial-name');if(!name)return;
     var s=document.createElement('span');s.className='nd-dial-pill '+cls;
@@ -1517,8 +1520,8 @@ body#top .custom-player .nd-alexa-listening-command{font-family:'Roboto Condense
                 <div class="nd-c-head"><div class="nd-c-tag">Daily Block</div><h3>After Hours Up North</h3><div class="nd-c-when">10 PM &ndash; 2 AM</div><p class="nd-c-desc">Late night vibes for deeper listening - mellow beats, smooth grooves, edge-of-town energy.</p></div>
                 <div class="nd-c-durbar"><i style="width:50%"></i></div><div class="nd-c-durcap">4 hours</div>
                 <div class="nd-c-body"><p class="nd-c-label">Shows inside this block</p>
-                <a class="nd-c-row" href="/features/new-music-friday.html"><span class="nd-c-rt">11 PM</span><span><span class="nd-c-rn">New Music Friday <span class="nd-c-pill">Fri&ndash;Sun</span></span><br><span class="nd-c-rd">Late edition, weekends only.</span></span></a>
-                <div class="nd-c-note">Mon&ndash;Thu nights run feature-free inside this block.</div>
+                <a class="nd-c-row" href="/features/new-music-friday.html"><span class="nd-c-rt">11 PM</span><span><span class="nd-c-rn">New Music Friday <span class="nd-c-pill">Fri&ndash;Sun</span></span><br><span class="nd-c-rd">Late edition, weekends only.</span></span></a><a class="nd-c-row" href="/features/block-talk-5-pack.html"><span class="nd-c-rt">12 AM</span><span><span class="nd-c-rn">Block Talk 5-Pack</span><br><span class="nd-c-rd">Five Canadian trap tracks at midnight.</span></span></a>
+                <div class="nd-c-note">Block Talk closes the night at midnight, every night.</div>
                 </div><div class="nd-c-foot">Past midnight, still all Canadian &mdash; wraps at 2 AM.</div>
             </article>
         </div>
@@ -1775,7 +1778,7 @@ body#top .custom-player .nd-alexa-listening-command{font-family:'Roboto Condense
 
 </div>
 
-<script src="/homepage.js?v=20261207showlabel"></script>
+<script src="/homepage.js?v=20261207blocktalk"></script>
 
 <script>
     // Match the blog archive's scroll-activated background treatment.
