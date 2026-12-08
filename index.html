@@ -1381,8 +1381,10 @@ body#top .custom-player .nd-alexa-listening-command{font-family:'Roboto Condense
           <li><a class="nd-dial-row" href="/features/french-five.html" data-start="11 AM"><span class="nd-dial-time">11 AM</span><span class="nd-dial-feature"><span class="nd-dial-name">French Five</span><span class="nd-dial-desc">Cinq chansons. Five francophone picks, en français.</span></span><span class="nd-dial-chev" aria-hidden="true">&rsaquo;</span></a></li>
           <li><a class="nd-dial-row" href="/features/new-music-friday.html" data-start="12 PM"><span class="nd-dial-time">12 PM<small>Weekends</small></span><span class="nd-dial-feature"><span class="nd-dial-name">New Music Friday</span><span class="nd-dial-desc">The weekend new-music show, noon and 11 PM. The week&#x27;s best Canadian releases.</span></span><span class="nd-dial-chev" aria-hidden="true">&rsaquo;</span></a></li>
           <li><a class="nd-dial-row" href="/features/throwback-hour.html" data-start="1 PM"><span class="nd-dial-time">1 PM</span><span class="nd-dial-feature"><span class="nd-dial-name">Throwback Hour</span><span class="nd-dial-desc">A full hour of Canadian classics, deep cuts and sing-alongs.</span></span><span class="nd-dial-chev" aria-hidden="true">&rsaquo;</span></a></li>
+          <li><a class="nd-dial-row" href="/features/garage-hour.html" data-start="3 PM"><span class="nd-dial-time">3 PM<small>Weekdays</small></span><span class="nd-dial-feature"><span class="nd-dial-name">Garage Hour</span><span class="nd-dial-desc">30 minutes of Canadian indie rock, weekdays.</span></span><span class="nd-dial-chev" aria-hidden="true">&rsaquo;</span></a></li>
           <li><a class="nd-dial-row" href="/features/whats-popping.html" data-start="4 PM"><span class="nd-dial-time">4 PM</span><span class="nd-dial-feature"><span class="nd-dial-name">Northern Bars: What&#x27;s Popping 5-Pack</span><span class="nd-dial-desc">Five brand-new hip-hop tracks. The freshest bars in the country.</span></span><span class="nd-dial-chev" aria-hidden="true">&rsaquo;</span></a></li>
           <li><a class="nd-dial-row" href="/features/coast-to-coast-five.html" data-start="6 PM"><span class="nd-dial-time">6 PM</span><span class="nd-dial-feature"><span class="nd-dial-name">Coast to Coast Five <span class="nd-dial-pill nd-dial-pill-replay">Replay</span></span><span class="nd-dial-desc">This morning's five, one more spin for the drive home.</span></span><span class="nd-dial-chev" aria-hidden="true">&rsaquo;</span></a></li>
+          <li><a class="nd-dial-row" href="/features/velvet-hour.html" data-start="7 PM"><span class="nd-dial-time">7 PM<small>Weekdays</small></span><span class="nd-dial-feature"><span class="nd-dial-name">Velvet Hour</span><span class="nd-dial-desc">30 minutes of Canadian pop and R&amp;B, weekdays.</span></span><span class="nd-dial-chev" aria-hidden="true">&rsaquo;</span></a></li>
           <li><a class="nd-dial-row" href="/features/artist-5-pack.html" data-start="8 PM"><span class="nd-dial-time">8 PM</span><span class="nd-dial-feature"><span class="nd-dial-name">Artist 5-Pack</span><span class="nd-dial-desc">Five essential tracks, one artist. A nightly deep dive.</span></span><span class="nd-dial-chev" aria-hidden="true">&rsaquo;</span></a></li>
           <li><a class="nd-dial-row" href="/features/block-talk-5-pack.html" data-start="12 AM"><span class="nd-dial-time">12 AM</span><span class="nd-dial-feature"><span class="nd-dial-name">Block Talk 5-Pack</span><span class="nd-dial-desc">Five Canadian trap tracks at midnight. Every night.</span></span><span class="nd-dial-chev" aria-hidden="true">&rsaquo;</span></a></li>
             </ul>
@@ -1423,12 +1425,12 @@ body#top .custom-player .nd-alexa-listening-command{font-family:'Roboto Condense
   // [start, end) in Toronto minutes: five-song features run about 20 minutes,
   // Throwback Hour runs 60. New Music Friday airs Fri-Sun only (noon and 11 PM).
   // Block Talk 5-Pack runs at midnight daily (0-20), listed last as the late-night closer.
-  var slots=[[540,560],[600,620],[660,680],[720,740],[780,840],[960,980],[1080,1100],[1200,1220],[0,20]];
+  var slots=[[540,560],[600,620],[660,680],[720,740],[780,840],[900,930],[960,980],[1080,1100],[1140,1170],[1200,1220],[0,20]]; var weekday=(wd!=='Sat'&&wd!=='Sun');
   var rows=document.querySelectorAll('.nd-dial-row');
-  if(!nmfDay&&rows[3]){var li=rows[3].closest('li');if(li)li.style.display='none';}
+  if(!nmfDay&&rows[3]){var li=rows[3].closest('li');if(li)li.style.display='none';} if(!weekday){[5,8].forEach(function(i){if(rows[i]){var li=rows[i].closest('li');if(li)li.style.display='none';}});}
   var nowIdx=-1,nextIdx=-1,nextStart=Infinity;
   for(var i=0;i<rows.length;i++){
-    if(i===3&&!nmfDay)continue;
+    if(i===3&&!nmfDay)continue; if((i===5||i===8)&&!weekday)continue;
     if(mins>=slots[i][0]&&mins<slots[i][1])nowIdx=i;
     if(i===3&&mins>=1380&&mins<1400)nowIdx=i;
     var start=(i===rows.length-1)?1440:slots[i][0];
@@ -1489,8 +1491,8 @@ body#top .custom-player .nd-alexa-listening-command{font-family:'Roboto Condense
                 <div class="nd-c-head"><div class="nd-c-tag">Daily Block</div><h3>Northern Bars</h3><div class="nd-c-when">2 PM &ndash; 10 PM</div><p class="nd-c-desc">A hip-hop forward block rooted in Canadian voices - from golden era hits to new rap chemistry.</p></div>
                 <div class="nd-c-durbar"><i style="width:100%"></i></div><div class="nd-c-durcap">8 hours &mdash; the longest block</div>
                 <div class="nd-c-body"><p class="nd-c-label">Shows inside this block</p>
-                <a class="nd-c-row" href="/features/whats-popping.html"><span class="nd-c-rt">4 PM</span><span><span class="nd-c-rn">What&#x27;s Popping 5-Pack</span><br><span class="nd-c-rd">Five brand-new hip-hop tracks.</span></span></a><a class="nd-c-row" href="/features/coast-to-coast-five.html"><span class="nd-c-rt">6 PM</span><span><span class="nd-c-rn">Coast to Coast Five &mdash; Replay <span class="nd-c-pill">Replay</span></span><br><span class="nd-c-rd">The 9 AM feature, one more time.</span></span></a><a class="nd-c-row" href="/features/artist-5-pack.html"><span class="nd-c-rt">8 PM</span><span><span class="nd-c-rn">Artist 5-Pack</span><br><span class="nd-c-rd">Five straight from one artist.</span></span></a>
-                <div class="nd-c-note">Hip-hop all block long &mdash; features punch in at 4, 6 and 8.</div>
+                <a class="nd-c-row" href="/features/garage-hour.html"><span class="nd-c-rt">3 PM</span><span><span class="nd-c-rn">Garage Hour <span class="nd-c-pill">Weekdays</span></span><br><span class="nd-c-rd">30 minutes of Canadian indie rock.</span></span></a><a class="nd-c-row" href="/features/whats-popping.html"><span class="nd-c-rt">4 PM</span><span><span class="nd-c-rn">What&#x27;s Popping 5-Pack</span><br><span class="nd-c-rd">Five brand-new hip-hop tracks.</span></span></a><a class="nd-c-row" href="/features/coast-to-coast-five.html"><span class="nd-c-rt">6 PM</span><span><span class="nd-c-rn">Coast to Coast Five &mdash; Replay <span class="nd-c-pill">Replay</span></span><br><span class="nd-c-rd">The 9 AM feature, one more time.</span></span></a><a class="nd-c-row" href="/features/velvet-hour.html"><span class="nd-c-rt">7 PM</span><span><span class="nd-c-rn">Velvet Hour <span class="nd-c-pill">Weekdays</span></span><br><span class="nd-c-rd">30 minutes of Canadian pop and R&amp;B.</span></span></a><a class="nd-c-row" href="/features/artist-5-pack.html"><span class="nd-c-rt">8 PM</span><span><span class="nd-c-rn">Artist 5-Pack</span><br><span class="nd-c-rd">Five straight from one artist.</span></span></a>
+                <div class="nd-c-note">Hip-hop all block long &mdash; features punch in at 3, 4, 6, 7 and 8.</div>
                 </div><div class="nd-c-foot">Afternoon drive through prime time, bars the whole way.</div>
             </article>
             <article class="nd-c-col">
@@ -1756,7 +1758,7 @@ body#top .custom-player .nd-alexa-listening-command{font-family:'Roboto Condense
 
 </div>
 
-<script src="/homepage.js?v=20261207blocktalk"></script>
+<script src="/homepage.js?v=20261208garagevelvet"></script>
 
 <script>
     // Match the blog archive's scroll-activated background treatment.

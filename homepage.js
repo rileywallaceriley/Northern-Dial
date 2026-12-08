@@ -237,12 +237,15 @@ const localAudio = document.getElementById('radioStream');
             [600, 620, 'INDIGENOUS FIVE'],
             [660, 680, 'FRENCH FIVE'],
             [780, 840, 'THROWBACK HOUR'],
+            [900, 930, 'GARAGE HOUR'],
             [960, 980, "NORTHERN BARS: WHAT'S POPPING 5-PACK"],
             [1080, 1100, 'COAST TO COAST FIVE'],
+            [1140, 1170, 'VELVET HOUR'],
             [1200, 1220, 'ARTIST 5-PACK']
         ];
         if (nmfDay && ((mins >= 720 && mins < 740) || (mins >= 1380 && mins < 1400))) return 'NEW MUSIC FRIDAY';
-        const feature = features.find(([start, end]) => mins >= start && mins < end);
+        const weekday = wd !== 'Sat' && wd !== 'Sun';
+        const feature = features.find(([start, end, label]) => mins >= start && mins < end && (weekday || (label !== 'GARAGE HOUR' && label !== 'VELVET HOUR')));
         if (feature) return feature[2];
         if (mins >= 360 && mins < 600) return 'MORNING';
         if (mins >= 600 && mins < 840) return 'OPEN ROADS';
