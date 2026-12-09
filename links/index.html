@@ -25,7 +25,7 @@ a{color:inherit}
 .tagline{text-align:center;margin:16px 0 18px;font-family:'Oswald',sans-serif;font-weight:700;font-size:.85rem;letter-spacing:.14em;text-transform:uppercase}
 .player{background:linear-gradient(135deg,#1a1a1a 0%,#2a2a2a 100%);border:4px solid #C33;border-radius:10px;box-shadow:0 6px 24px rgba(0,0,0,.18);color:#fff;padding:20px;display:flex;align-items:center;gap:16px}
 .play{flex:none;width:64px;height:64px;border-radius:50%;border:3px solid #fff;background:#C33;color:#fff;font-size:1.5rem;cursor:pointer;display:flex;align-items:center;justify-content:center}
-.play:hover,.play:focus-visible{background:#8B2323;outline:3px solid #1a1a1a;outline-offset:3px}
+.play .spin{display:block;width:26px;height:26px;border:4px solid rgba(255,255,255,.35);border-top-color:#fff;border-radius:50%;animation:ndspin .7s linear infinite}@keyframes ndspin{to{transform:rotate(360deg)}}.play:hover,.play:focus-visible{background:#8B2323;outline:3px solid #1a1a1a;outline-offset:3px}
 .np{min-width:0;flex:1}
 .np .kicker{margin:0;color:#ff6b6b;font-family:'Oswald',sans-serif;font-weight:700;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase}
 .np .title{margin:2px 0 0;font-family:'Bebas Neue',sans-serif;font-size:1.7rem;letter-spacing:.03em;line-height:1.05;text-transform:uppercase;overflow-wrap:anywhere}
@@ -48,7 +48,7 @@ a{color:inherit}
 <section class="player" aria-label="Northern Dial live player">
 <button class="play" id="playBtn" type="button" aria-label="Play Northern Dial live"><span id="playIcon" aria-hidden="true">&#9654;</span></button>
 <div class="np">
-<p class="kicker" id="npStatus">Now Playing</p>
+<p class="kicker" id="npStatus" aria-live="polite">Tap Play</p>
 <p class="title" id="npTitle">Northern Dial Radio</p>
 <p class="artist" id="npArtist">All Killer, All CanCon</p>
 </div>
@@ -66,20 +66,22 @@ a{color:inherit}
 </main>
 <script>
 (function(){
-  var audio=document.getElementById('stream'),btn=document.getElementById('playBtn'),icon=document.getElementById('playIcon'),status=document.getElementById('npStatus'),pending=false;
+  var audio=document.getElementById('stream'),btn=document.getElementById('playBtn'),icon=document.getElementById('playIcon'),status=document.getElementById('npStatus'),wantPlay=false;
+  function connecting(){status.textContent='Connecting…';icon.innerHTML='<span class="spin"></span>';btn.setAttribute('aria-busy','true');btn.setAttribute('aria-label','Connecting to Northern Dial live');}
+  function playing(){status.textContent='Playing';icon.innerHTML='&#10074;&#10074;';btn.removeAttribute('aria-busy');btn.setAttribute('aria-label','Pause Northern Dial live');}
+  function paused(){status.textContent='Paused';icon.innerHTML='&#9654;';btn.removeAttribute('aria-busy');btn.setAttribute('aria-label','Play Northern Dial live');}
+  function retry(){wantPlay=false;status.textContent='Tap to retry';icon.innerHTML='&#9654;';btn.removeAttribute('aria-busy');btn.setAttribute('aria-label','Retry Northern Dial live');}
   btn.addEventListener('click',function(){
-    if(pending)return;
-    if(audio.paused||audio.ended){
-      pending=true;status.textContent='Connecting…';btn.setAttribute('aria-busy','true');
-      var p=audio.play();
-      if(p&&p.catch)p.catch(function(){status.textContent='Tap to retry';});
-      if(p&&p.finally)p.finally(function(){pending=false;btn.removeAttribute('aria-busy');});
-      else pending=false;
-    }else{audio.pause();}
+    if(wantPlay&&!audio.paused){wantPlay=false;audio.pause();return;}
+    wantPlay=true;connecting();
+    var p=audio.play();
+    if(p&&p.catch)p.catch(retry);
   });
-  audio.addEventListener('playing',function(){icon.innerHTML='&#10074;&#10074;';btn.setAttribute('aria-label','Pause Northern Dial live');status.textContent='Now Playing';});
-  audio.addEventListener('pause',function(){icon.innerHTML='&#9654;';btn.setAttribute('aria-label','Play Northern Dial live');});
-  audio.addEventListener('error',function(){status.textContent='Tap to retry';},true);
+  audio.addEventListener('playing',playing);
+  audio.addEventListener('waiting',function(){if(wantPlay)connecting();});
+  audio.addEventListener('stalled',function(){if(wantPlay)connecting();});
+  audio.addEventListener('pause',function(){if(!wantPlay)paused();});
+  audio.addEventListener('error',retry,true);
   function update(){
     fetch('https://a10.asurahosting.com/api/nowplaying/491',{cache:'no-store'})
       .then(function(r){return r.json();})
