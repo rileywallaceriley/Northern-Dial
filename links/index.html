@@ -52,7 +52,7 @@ a{color:inherit}
 <p class="title" id="npTitle">Northern Dial Radio</p>
 <p class="artist" id="npArtist">All Killer, All CanCon</p>
 </div>
-<audio id="stream" preload="none"><source src="https://a10.asurahosting.com:7220/radio.mp3" type="audio/mpeg"></audio>
+<audio id="stream" preload="none" playsinline src="https://a10.asurahosting.com:7220/radio.mp3"></audio>
 </section>
 
 <nav class="boxes" aria-label="Northern Dial links">
@@ -66,13 +66,20 @@ a{color:inherit}
 </main>
 <script>
 (function(){
-  var audio=document.getElementById('stream'),btn=document.getElementById('playBtn'),icon=document.getElementById('playIcon');
+  var audio=document.getElementById('stream'),btn=document.getElementById('playBtn'),icon=document.getElementById('playIcon'),status=document.getElementById('npStatus'),pending=false;
   btn.addEventListener('click',function(){
-    if(audio.paused){audio.load();audio.play().catch(function(){});}
-    else{audio.pause();}
+    if(pending)return;
+    if(audio.paused||audio.ended){
+      pending=true;status.textContent='Connecting…';btn.setAttribute('aria-busy','true');
+      var p=audio.play();
+      if(p&&p.catch)p.catch(function(){status.textContent='Tap to retry';});
+      if(p&&p.finally)p.finally(function(){pending=false;btn.removeAttribute('aria-busy');});
+      else pending=false;
+    }else{audio.pause();}
   });
-  audio.addEventListener('playing',function(){icon.innerHTML='&#10074;&#10074;';btn.setAttribute('aria-label','Pause Northern Dial live');});
+  audio.addEventListener('playing',function(){icon.innerHTML='&#10074;&#10074;';btn.setAttribute('aria-label','Pause Northern Dial live');status.textContent='Now Playing';});
   audio.addEventListener('pause',function(){icon.innerHTML='&#9654;';btn.setAttribute('aria-label','Play Northern Dial live');});
+  audio.addEventListener('error',function(){status.textContent='Tap to retry';},true);
   function update(){
     fetch('https://a10.asurahosting.com/api/nowplaying/491',{cache:'no-store'})
       .then(function(r){return r.json();})
