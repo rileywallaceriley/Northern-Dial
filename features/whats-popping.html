@@ -43,7 +43,16 @@ h2{font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:2.35rem;letter-
 .more a:hover,.more a:focus{background:#1a1a1a;color:#fff}
 .foot{margin-top:48px;border-top:3px solid #1a1a1a;padding-top:18px;color:#666;font-size:.95rem}
 .foot a{color:#8B2323;font-weight:700}
-@media(max-width:640px){.wrap{padding:24px 16px 64px}.head{padding:22px 20px}.day{padding:18px}.picks li{flex-wrap:wrap}}</style>
+@media(max-width:640px){.wrap{padding:24px 16px 64px}.head{padding:22px 20px}.day{padding:18px}.picks li{flex-wrap:wrap}}.monthnav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.monthnav a{text-decoration:none;background:#fff;border:2px solid #1a1a1a;border-radius:999px;padding:6px 14px;font-family:'Oswald',sans-serif;font-weight:700;font-size:.8rem;letter-spacing:.09em;text-transform:uppercase}
+.monthnav a.current{background:#C33;border-color:#C33;color:#fff}
+.month{margin:0 0 20px}
+.month>summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;background:#1a1a1a;color:#fff;border-radius:10px;padding:16px 22px;font-family:'Bebas Neue',sans-serif;font-size:1.7rem;letter-spacing:.04em;text-transform:uppercase}
+.month>summary::-webkit-details-marker{display:none}
+.month>summary::after{content:"+";font-family:'Oswald',sans-serif;font-weight:700;color:#C33}
+.month[open]>summary::after{content:"\2013"}
+.month .day{margin-top:16px}
+</style>
 </head>
 <body>
 <main><div class="wrap">
@@ -54,26 +63,8 @@ h2{font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:2.35rem;letter-
 </header>
 <p class="lede">Five brand-new Canadian hip-hop tracks every day at 4 PM ET. The freshest bars in the country, picked daily.</p>
 <h2>Daily Picks</h2>
-<!-- Daily entry pattern, newest first. Copy this block above older days, keep open only on the newest day, and remove open from the previous newest day:
-<details class="day" open>
-  <summary><h3>Sunday, December 6, 2026</h3></summary>
-  <p class="theme">Five new hip-hop tracks.</p>
-  <ol class="picks">
-    <li><span class="n">1</span><span class="song"><span class="title">VOLVO</span> <span class="artist">EverythingOShauN</span></span><a class="req" href="/index.html?request=EverythingOShauN%20VOLVO">Request</a></li>
-    <li><span class="n">2</span><span class="song"><span class="title">UNC / عمو</span> <span class="artist">Narcy, Thanks Joey</span></span><a class="req" href="/index.html?request=Narcy%2C%20Thanks%20Joey%20UNC%20%2F%20%D8%B9%D9%85%D9%88">Request</a></li>
-    <li><span class="n">3</span><span class="song"><span class="title">NewNorthside.</span> <span class="artist">Thelonious, Gritfall, Akintoye, KOTO?, Kai Banks, Shad</span></span><a class="req" href="/index.html?request=Thelonious%2C%20Gritfall%2C%20Akintoye%2C%20KOTO%3F%2C%20Kai%20Banks%2C%20Shad%20NewNorthside.">Request</a></li>
-    <li><span class="n">4</span><span class="song"><span class="title">Wrist Remix (feat. Father)</span> <span class="artist">SadBoi, Father</span></span><a class="req" href="/index.html?request=SadBoi%2C%20Father%20Wrist%20Remix%20%28feat.%20Father%29">Request</a></li>
-    <li><span class="n">5</span><span class="song"><span class="title">Intrinsic</span> <span class="artist">Quincy Owns</span></span><a class="req" href="/index.html?request=Quincy%20Owns%20Intrinsic">Request</a></li>
-  </ol>
-</section>
-<section class="day">
-  <h3>Saturday, December 5, 2026</h3>
-  <p class="theme">Theme or region line for the day.</p>
-  <ol class="picks">
-    <li><span class="n">1</span><span class="song"><span class="title">Song Title</span> <span class="artist">Artist Name</span></span><a class="req" href="/index.html?request=Artist%20Name%20Song%20Title">Request</a></li>
-  </ol>
-</details>
-Request links use the station search pattern /index.html?request=SEARCH, which opens the request box with results from the live catalogue. -->
+<nav class="monthnav" aria-label="Archive by month"><a href="#month-2026-12" class="current">December 2026</a></nav>
+<div class="month-current" id="month-2026-12">
 <details class="day" open>
   <summary><h3>Wednesday, December 9, 2026</h3></summary>
   <p class="theme">Five new hip-hop tracks.</p>
@@ -129,8 +120,9 @@ Request links use the station search pattern /index.html?request=SEARCH, which o
     <li><span class="n">5</span><span class="song"><span class="title">Never Settle</span> <span class="artist">Bijaan, Cadence Weapon</span></span><a class="req" href="/index.html?request=Bijaan%2C%20Cadence%20Weapon%20Never%20Settle">Request</a></li>
   </ol>
 </details>
+</div>
 <h2>More on the Dial</h2>
-<div class="more"><a href="/features/coast-to-coast-five.html">Coast to Coast Five</a><a href="/features/indigenous-five.html">Indigenous Five</a><a href="/features/french-five.html">French Five</a><a href="/features/new-music-friday.html">New Music Friday</a><a href="/features/throwback-hour.html">Throwback Hour</a><a href="/features/artist-5-pack.html">Artist 5-Pack</a></div>
+<div class="more"><a href="/features/">All Features</a><a href="/features/coast-to-coast-five.html">Coast to Coast Five</a><a href="/features/indigenous-five.html">Indigenous Five</a><a href="/features/french-five.html">French Five</a><a href="/features/throwback-hour.html">Throwback Hour</a><a href="/features/garage-hour.html">Garage Hour</a><a href="/features/whats-popping.html">Northern Bars: What&#x27;s Popping 5-Pack</a><a href="/features/velvet-hour.html">Velvet Hour</a><a href="/features/artist-5-pack.html">Artist 5-Pack</a><a href="/features/block-talk-5-pack.html">Block Talk 5-Pack</a><a href="/features/new-music-friday.html">New Music Friday</a></div>
 <footer class="foot"><p>Northern Dial is independent Canadian music radio, streaming 24/7. <a href="/">Listen live</a> or <a href="/requests.html">request a song</a>.</p></footer>
 </div></main>
 <script src="/nd-shell.js?v=20261201a" defer></script>

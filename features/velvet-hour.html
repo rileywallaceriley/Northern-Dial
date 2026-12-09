@@ -43,7 +43,16 @@ h2{font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:2.35rem;letter-
 .more a:hover,.more a:focus{background:#1a1a1a;color:#fff}
 .foot{margin-top:48px;border-top:3px solid #1a1a1a;padding-top:18px;color:#666;font-size:.95rem}
 .foot a{color:#8B2323;font-weight:700}
-@media(max-width:640px){.wrap{padding:24px 16px 64px}.head{padding:22px 20px}.day{padding:18px}.picks li{flex-wrap:wrap}}</style>
+@media(max-width:640px){.wrap{padding:24px 16px 64px}.head{padding:22px 20px}.day{padding:18px}.picks li{flex-wrap:wrap}}.monthnav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.monthnav a{text-decoration:none;background:#fff;border:2px solid #1a1a1a;border-radius:999px;padding:6px 14px;font-family:'Oswald',sans-serif;font-weight:700;font-size:.8rem;letter-spacing:.09em;text-transform:uppercase}
+.monthnav a.current{background:#C33;border-color:#C33;color:#fff}
+.month{margin:0 0 20px}
+.month>summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;background:#1a1a1a;color:#fff;border-radius:10px;padding:16px 22px;font-family:'Bebas Neue',sans-serif;font-size:1.7rem;letter-spacing:.04em;text-transform:uppercase}
+.month>summary::-webkit-details-marker{display:none}
+.month>summary::after{content:"+";font-family:'Oswald',sans-serif;font-weight:700;color:#C33}
+.month[open]>summary::after{content:"\2013"}
+.month .day{margin-top:16px}
+</style>
 </head>
 <body>
 <main><div class="wrap">
@@ -54,26 +63,8 @@ h2{font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:2.35rem;letter-
 </header>
 <p class="lede">Canadian pop and R&B, weekdays at 7 PM ET. The half-hour velvet, picked daily.</p>
 <h2>Daily Picks</h2>
-<!-- Daily entry pattern, newest first. Copy this block above older days, keep open only on the newest day, and remove open from the previous newest day:
-<details class="day" open>
-  <summary><h3>Weekday, Month D, YYYY</h3></summary>
-  <p class="theme">Theme line.</p>
-  <ol class="picks">
-    <li><span class="n">1</span><span class="song"><span class="title">Song Title</span> <span class="artist">Artist Name</span></span><a class="req" href="/index.html?request=Artist%20Name%20Song%20Title">Request</a></li>
-  </ol>
-</details>
-<details class="day">
-  <summary><h3>Tuesday, December 8, 2026</h3></summary>
-  <p class="theme">Eight pop and R&B tracks.</p>
-  <ol class="picks">
-    <li><span class="n">1</span><span class="song"><span class="title">Song Title</span> <span class="artist">Artist Name</span></span><a class="req" href="/index.html?request=Artist%20Name%20Song%20Title">Request</a></li>
-  </ol>
-</details>
-<details class="day">
-  <summary><h3>Monday, December 7, 2026</h3></summary>
-  ...
-</details>
-Request links use the station search pattern /index.html?request=SEARCH, which opens the request box with results from the live catalogue. -->
+<nav class="monthnav" aria-label="Archive by month"><a href="#month-2026-12" class="current">December 2026</a></nav>
+<div class="month-current" id="month-2026-12">
 <details class="day" open>
   <summary><h3>Wednesday, December 9, 2026</h3></summary>
   <p class="theme">Eight pop and R&amp;B tracks.</p>
@@ -102,6 +93,7 @@ Request links use the station search pattern /index.html?request=SEARCH, which o
     <li><span class="n">8</span><span class="song"><span class="title">Turn It Up</span> <span class="artist">Stereos</span></span><a class="req" href="/index.html?request=Stereos%20Turn%20It%20Up">Request</a></li>
   </ol>
 </details>
+</div>
 <h2>More on the Dial</h2>
 <div class="more"><a href="/features/">All Features</a><a href="/features/coast-to-coast-five.html">Coast to Coast Five</a><a href="/features/indigenous-five.html">Indigenous Five</a><a href="/features/french-five.html">French Five</a><a href="/features/throwback-hour.html">Throwback Hour</a><a href="/features/garage-hour.html">Garage Hour</a><a href="/features/whats-popping.html">Northern Bars: What&#x27;s Popping 5-Pack</a><a href="/features/velvet-hour.html">Velvet Hour</a><a href="/features/artist-5-pack.html">Artist 5-Pack</a><a href="/features/block-talk-5-pack.html">Block Talk 5-Pack</a><a href="/features/new-music-friday.html">New Music Friday</a></div>
 <footer class="foot"><p>Northern Dial is independent Canadian music radio, streaming 24/7. <a href="/">Listen live</a> or <a href="/requests.html">request a song</a>.</p></footer>
