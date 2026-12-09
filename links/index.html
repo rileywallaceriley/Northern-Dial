@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Northern Dial | Listen, Submit, Playlists, Blog</title>
+<meta name="description" content="Stream Northern Dial, submit your music, see today's playlists and read the blog. Independent Canadian music radio, 24/7.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#CC3333">
+<link rel="canonical" href="https://www.northerndial.ca/links/">
+<meta property="og:type" content="website"><meta property="og:title" content="Northern Dial">
+<meta property="og:description" content="Stream Northern Dial, submit your music, see today's playlists and read the blog.">
+<meta property="og:url" content="https://www.northerndial.ca/links/">
+<meta property="og:image" content="https://www.northerndial.ca/assets/northern-dial-home-hero.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="apple-touch-icon" href="https://i.imgur.com/XIAPd0N.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&amp;family=Oswald:wght@600;700&amp;family=Roboto+Condensed:wght@400;700&amp;display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html{background:#F6F1E7}
+body{margin:0;background:linear-gradient(to bottom,#f3eee3 0%,#f3eee3 30%,#eccfc8 62%,#df978b 85%,#cc3333 100%);background-repeat:no-repeat;color:#1a1a1a;font-family:'Roboto Condensed',sans-serif;line-height:1.5;min-height:100vh}
+a{color:inherit}
+.wrap{max-width:560px;margin:0 auto;padding:0 18px 56px}
+.logo{display:block;width:100vw;max-width:none;margin:0 calc(50% - 50vw);height:clamp(200px,52vw,320px);object-fit:cover;object-position:72% center}
+.tagline{text-align:center;margin:16px 0 18px;font-family:'Oswald',sans-serif;font-weight:700;font-size:.85rem;letter-spacing:.14em;text-transform:uppercase}
+.player{background:linear-gradient(135deg,#1a1a1a 0%,#2a2a2a 100%);border:4px solid #C33;border-radius:10px;box-shadow:0 6px 24px rgba(0,0,0,.18);color:#fff;padding:20px;display:flex;align-items:center;gap:16px}
+.play{flex:none;width:64px;height:64px;border-radius:50%;border:3px solid #fff;background:#C33;color:#fff;font-size:1.5rem;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.play:hover,.play:focus-visible{background:#8B2323;outline:3px solid #1a1a1a;outline-offset:3px}
+.np{min-width:0;flex:1}
+.np .kicker{margin:0;color:#ff6b6b;font-family:'Oswald',sans-serif;font-weight:700;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase}
+.np .title{margin:2px 0 0;font-family:'Bebas Neue',sans-serif;font-size:1.7rem;letter-spacing:.03em;line-height:1.05;text-transform:uppercase;overflow-wrap:anywhere}
+.np .artist{margin:2px 0 0;color:#d8d8d8;font-size:1.05rem;overflow-wrap:anywhere}
+.boxes{display:grid;gap:14px;margin-top:18px}
+.box{display:flex;align-items:center;justify-content:space-between;gap:12px;text-decoration:none;background:#fff;border:3px solid #1a1a1a;border-radius:10px;padding:20px 22px;font-family:'Bebas Neue',sans-serif;font-size:1.9rem;letter-spacing:.03em;line-height:1;text-transform:uppercase}
+.box .chev{font-family:'Oswald',sans-serif;font-weight:700;color:#C33}
+.box:hover,.box:focus-visible{background:#1a1a1a;color:#fff}
+.foot{text-align:center;margin-top:26px;color:#fff;font-family:'Oswald',sans-serif;font-weight:700;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;text-shadow:0 1px 6px rgba(0,0,0,.35)}
+.foot a{color:#fff}
+</style>
+</head>
+<body>
+<main class="wrap">
+<header>
+<img class="logo" src="/assets/northern-dial-home-hero.jpg?v=20260914c" alt="Northern Dial">
+<p class="tagline">Independent Canadian Music Radio &middot; 24/7</p>
+</header>
+
+<section class="player" aria-label="Northern Dial live player">
+<button class="play" id="playBtn" type="button" aria-label="Play Northern Dial live"><span id="playIcon" aria-hidden="true">&#9654;</span></button>
+<div class="np">
+<p class="kicker" id="npStatus">Now Playing</p>
+<p class="title" id="npTitle">Northern Dial Radio</p>
+<p class="artist" id="npArtist">All Killer, All CanCon</p>
+</div>
+<audio id="stream" preload="none"><source src="https://a10.asurahosting.com:7220/radio.mp3" type="audio/mpeg"></audio>
+</section>
+
+<nav class="boxes" aria-label="Northern Dial links">
+<a class="box" href="https://northerndial.ca/">Stream Northern Dial <span class="chev" aria-hidden="true">&rsaquo;</span></a>
+<a class="box" href="https://northerndial.ca/#submit">Submit Music <span class="chev" aria-hidden="true">&rsaquo;</span></a>
+<a class="box" href="/features/index.html">See Today&rsquo;s Playlists <span class="chev" aria-hidden="true">&rsaquo;</span></a>
+<a class="box" href="/blog/">Read Our Blog <span class="chev" aria-hidden="true">&rsaquo;</span></a>
+</nav>
+
+<p class="foot"><a href="https://northerndial.ca/">northerndial.ca</a></p>
+</main>
+<script>
+(function(){
+  var audio=document.getElementById('stream'),btn=document.getElementById('playBtn'),icon=document.getElementById('playIcon');
+  btn.addEventListener('click',function(){
+    if(audio.paused){audio.load();audio.play().catch(function(){});}
+    else{audio.pause();}
+  });
+  audio.addEventListener('playing',function(){icon.innerHTML='&#10074;&#10074;';btn.setAttribute('aria-label','Pause Northern Dial live');});
+  audio.addEventListener('pause',function(){icon.innerHTML='&#9654;';btn.setAttribute('aria-label','Play Northern Dial live');});
+  function update(){
+    fetch('https://a10.asurahosting.com/api/nowplaying/491',{cache:'no-store'})
+      .then(function(r){return r.json();})
+      .then(function(d){
+        var s=d&&d.now_playing&&d.now_playing.song;
+        if(s&&s.title){document.getElementById('npTitle').textContent=s.title;}
+        if(s&&s.artist){document.getElementById('npArtist').textContent=s.artist;}
+      }).catch(function(){});
+  }
+  update();setInterval(update,20000);
+})();
+</script>
+</body>
+</html>
