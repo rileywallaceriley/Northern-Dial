@@ -1829,8 +1829,68 @@ body#top .custom-player .nd-alexa-listening-command{font-family:'Roboto Condense
 </script>
 
 
+<!-- ND_IG_BAND_C_START -->
+<style id="nd-ig-band-css">
+.nd-ig-band{background:#EFE7D3;border-top:6px solid #CC3333;padding:34px 20px 40px;margin-top:48px}
+.nd-ig-band-inner{max-width:1200px;margin:0 auto}
+.nd-ig-band-head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap}
+.nd-ig-band h2{font-family:'Bebas Neue',sans-serif;font-size:2.6rem;letter-spacing:.05em;color:#1a1a1a;margin:0}
+.nd-ig-band h2 span{color:#CC3333}
+.nd-ig-band-follow{font-family:'Oswald',sans-serif;font-weight:700;color:#1a1a1a;text-decoration:none;border:2px solid #CC3333;padding:7px 16px;border-radius:20px}
+.nd-ig-band-sub{font-family:'Roboto Condensed',sans-serif;color:#555;margin:4px 0 0;font-size:1rem}
+.nd-ig-band-tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:20px}
+.nd-ig-band-tile{text-decoration:none;display:block}
+.nd-ig-band-tile img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:6px;display:block;background:#111}
+.nd-ig-band-cap{font-family:'Roboto Condensed',sans-serif;font-size:.95rem;color:#444;margin-top:8px}
+.nd-ig-band-cap b{color:#1a1a1a;font-family:'Oswald',sans-serif}
+@media (max-width:768px){.nd-ig-band-tiles{grid-template-columns:1fr}.nd-ig-band h2{font-size:2.1rem}}
+</style>
+<section class="nd-ig-band" aria-label="Northern Dial on Instagram">
+  <div class="nd-ig-band-inner">
+    <div class="nd-ig-band-head">
+      <h2>Follow the <span>Dial</span></h2>
+      <a class="nd-ig-band-follow" href="https://www.instagram.com/northerndialradio" target="_blank" rel="noopener">@northerndialradio</a>
+    </div>
+    <p class="nd-ig-band-sub">Every day's playlists, posted as they air.</p>
+    <div class="nd-ig-band-tiles">
+      <a class="nd-ig-band-tile" href="/features/coast-to-coast-five.html">
+        <img data-nd-ig-segment="coast-to-coast-five" src="/images/features/coast-to-coast-five-2026-12-10-cover.svg" alt="Coast to Coast Five playlist graphic" loading="lazy" decoding="async">
+        <div class="nd-ig-band-cap"><b>Coast to Coast Five</b> &mdash; latest playlist</div>
+      </a>
+      <a class="nd-ig-band-tile" href="/features/indigenous-five.html">
+        <img data-nd-ig-segment="indigenous-five" src="/images/features/indigenous-five-2026-12-10-cover.svg" alt="Indigenous Five playlist graphic" loading="lazy" decoding="async">
+        <div class="nd-ig-band-cap"><b>Indigenous Five</b> &mdash; latest playlist</div>
+      </a>
+      <a class="nd-ig-band-tile" href="/features/artist-5-pack.html">
+        <img data-nd-ig-segment="artist-5-pack" src="/images/features/artist-5-pack-2026-12-09-cover.svg" alt="Artist 5-Pack playlist graphic" loading="lazy" decoding="async">
+        <div class="nd-ig-band-cap"><b>Artist 5-Pack</b> &mdash; latest playlist</div>
+      </a>
+    </div>
+  </div>
+</section>
+<script id="nd-ig-band-js">
+(function(){
+  // Self-hosted segment covers land nightly; probe newest date first per segment.
+  var fmt=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Toronto',year:'numeric',month:'2-digit',day:'2-digit'});
+  function dateStr(offset){var d=new Date(Date.now()-offset*864e5);var p={};fmt.formatToParts(d).forEach(function(x){p[x.type]=x.value});return p.year+'-'+p.month+'-'+p.day;}
+  document.querySelectorAll('img[data-nd-ig-segment]').forEach(function(img){
+    var seg=img.getAttribute('data-nd-ig-segment'),i=0;
+    (function tryNext(){
+      if(i>4)return;
+      var url='/images/features/'+seg+'-'+dateStr(i)+'-cover.svg';i++;
+      if(img.getAttribute('src')===url)return;
+      var probe=new Image();
+      probe.onload=function(){img.src=url;};
+      probe.onerror=tryNext;
+      probe.src=url;
+    })();
+  });
+})();
+</script>
+<!-- ND_IG_BAND_C_END -->
+
 <!-- ND_PROJECT_LINKS_START -->
-<footer class="nd-project-links" aria-label="Northern Dial project links" style="margin-top:48px;background:#1a1a1a;border-top:4px solid #CC3333;color:#fff;padding:24px 18px;">
+<footer class="nd-project-links" aria-label="Northern Dial project links" style="margin-top:0;background:#1a1a1a;border-top:4px solid #CC3333;color:#fff;padding:24px 18px;">
   <div style="max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;">
     <div style="font-family:'Oswald',sans-serif;font-size:.82rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#CC3333;">Northern Dial Project</div>
     <nav aria-label="Project pages" style="display:flex;gap:16px;flex-wrap:wrap;">
