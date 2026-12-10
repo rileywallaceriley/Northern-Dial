@@ -1831,60 +1831,70 @@ body#top .custom-player .nd-alexa-listening-command{font-family:'Roboto Condense
 
 <!-- ND_IG_BAND_C_START -->
 <style id="nd-ig-band-css">
-.nd-ig-band{background:#EFE7D3;border-top:6px solid #CC3333;padding:34px 20px 40px;margin-top:48px}
-.nd-ig-band-inner{max-width:1200px;margin:0 auto}
-.nd-ig-band-head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap}
-.nd-ig-band h2{font-family:'Bebas Neue',sans-serif;font-size:2.6rem;letter-spacing:.05em;color:#1a1a1a;margin:0}
+.nd-ig-band{background:#EFE7D3;border-top:6px solid #CC3333;padding:30px 20px 36px;margin-top:48px}
+.nd-ig-band-inner{max-width:1100px;margin:0 auto}
+.nd-ig-band h2{font-family:'Bebas Neue',sans-serif;font-size:2.4rem;letter-spacing:.05em;color:#1a1a1a;margin:0}
 .nd-ig-band h2 span{color:#CC3333}
-.nd-ig-band-follow{font-family:'Oswald',sans-serif;font-weight:700;color:#1a1a1a;text-decoration:none;border:2px solid #CC3333;padding:7px 16px;border-radius:20px}
 .nd-ig-band-sub{font-family:'Roboto Condensed',sans-serif;color:#555;margin:4px 0 0;font-size:1rem}
-.nd-ig-band-tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:20px}
+.nd-ig-band-tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:18px}
 .nd-ig-band-tile{text-decoration:none;display:block}
-.nd-ig-band-tile img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:6px;display:block;background:#111}
-.nd-ig-band-cap{font-family:'Roboto Condensed',sans-serif;font-size:.95rem;color:#444;margin-top:8px}
+.nd-ig-band-tile img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:6px;display:block;background:#111}
+.nd-ig-band-cap{font-family:'Roboto Condensed',sans-serif;font-size:.9rem;color:#444;margin-top:6px}
 .nd-ig-band-cap b{color:#1a1a1a;font-family:'Oswald',sans-serif}
-@media (max-width:768px){.nd-ig-band-tiles{grid-template-columns:1fr}.nd-ig-band h2{font-size:2.1rem}}
+.nd-ig-band-cta{text-align:center;margin-top:22px}
+.nd-ig-band-follow{display:inline-block;font-family:'Oswald',sans-serif;font-weight:700;font-size:1.05rem;color:#fff;background:#CC3333;text-decoration:none;padding:12px 30px;border-radius:24px}
+.nd-ig-band-follow:hover{background:#a82828}
+@media (max-width:768px){.nd-ig-band-tiles{grid-template-columns:repeat(2,1fr);gap:10px}.nd-ig-band h2{font-size:2rem}.nd-ig-band{padding:24px 14px 30px}}
 </style>
 <section class="nd-ig-band" aria-label="Northern Dial on Instagram">
   <div class="nd-ig-band-inner">
-    <div class="nd-ig-band-head">
-      <h2>Follow the <span>Dial</span></h2>
-      <a class="nd-ig-band-follow" href="https://www.instagram.com/northerndialradio" target="_blank" rel="noopener">@northerndialradio</a>
+    <h2>Follow the <span>Dial</span></h2>
+    <p class="nd-ig-band-sub">Our latest playlists on Instagram, posted as they air.</p>
+    <div class="nd-ig-band-tiles" id="nd-ig-band-tiles">
+      <a class="nd-ig-band-tile" href="/features/whats-popping.html"><img src="/images/features/whats-popping-2026-12-10-cover.svg" alt="What's Popping playlist graphic" loading="lazy" decoding="async"><div class="nd-ig-band-cap"><b>What's Popping</b></div></a>
+      <a class="nd-ig-band-tile" href="/features/french-five.html"><img src="/images/features/french-five-2026-12-10-cover.svg" alt="French Five playlist graphic" loading="lazy" decoding="async"><div class="nd-ig-band-cap"><b>French Five</b></div></a>
+      <a class="nd-ig-band-tile" href="/features/indigenous-five.html"><img src="/images/features/indigenous-five-2026-12-10-cover.svg" alt="Indigenous Five playlist graphic" loading="lazy" decoding="async"><div class="nd-ig-band-cap"><b>Indigenous Five</b></div></a>
+      <a class="nd-ig-band-tile" href="/features/coast-to-coast-five.html"><img src="/images/features/coast-to-coast-five-2026-12-10-cover.svg" alt="Coast to Coast Five playlist graphic" loading="lazy" decoding="async"><div class="nd-ig-band-cap"><b>Coast to Coast Five</b></div></a>
     </div>
-    <p class="nd-ig-band-sub">Every day's playlists, posted as they air.</p>
-    <div class="nd-ig-band-tiles">
-      <a class="nd-ig-band-tile" href="/features/coast-to-coast-five.html">
-        <img data-nd-ig-segment="coast-to-coast-five" src="/images/features/coast-to-coast-five-2026-12-10-cover.svg" alt="Coast to Coast Five playlist graphic" loading="lazy" decoding="async">
-        <div class="nd-ig-band-cap"><b>Coast to Coast Five</b> &mdash; latest playlist</div>
-      </a>
-      <a class="nd-ig-band-tile" href="/features/indigenous-five.html">
-        <img data-nd-ig-segment="indigenous-five" src="/images/features/indigenous-five-2026-12-10-cover.svg" alt="Indigenous Five playlist graphic" loading="lazy" decoding="async">
-        <div class="nd-ig-band-cap"><b>Indigenous Five</b> &mdash; latest playlist</div>
-      </a>
-      <a class="nd-ig-band-tile" href="/features/artist-5-pack.html">
-        <img data-nd-ig-segment="artist-5-pack" src="/images/features/artist-5-pack-2026-12-09-cover.svg" alt="Artist 5-Pack playlist graphic" loading="lazy" decoding="async">
-        <div class="nd-ig-band-cap"><b>Artist 5-Pack</b> &mdash; latest playlist</div>
-      </a>
-    </div>
+    <div class="nd-ig-band-cta"><a class="nd-ig-band-follow" href="https://www.instagram.com/northerndialradio" target="_blank" rel="noopener">Follow @northerndialradio on Instagram</a></div>
   </div>
 </section>
 <script id="nd-ig-band-js">
 (function(){
-  // Self-hosted segment covers land nightly; probe newest date first per segment.
+  // Newest-first across all six segments. Each segment job self-hosts its
+  // cover right after posting to Instagram; this probes the last 5 days of
+  // covers, ranks by segment airtime, and shows the four newest.
+  var SEG=[
+    {slug:'coast-to-coast-five',name:'Coast to Coast Five',mins:9*60+20},
+    {slug:'indigenous-five',name:'Indigenous Five',mins:10*60+20},
+    {slug:'french-five',name:'French Five',mins:11*60+20},
+    {slug:'whats-popping',name:"What's Popping",mins:16*60+20},
+    {slug:'artist-5-pack',name:'Artist 5-Pack',mins:20*60+20},
+    {slug:'block-talk-5-pack',name:'Block Talk',mins:24*60+20}
+  ];
   var fmt=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Toronto',year:'numeric',month:'2-digit',day:'2-digit'});
   function dateStr(offset){var d=new Date(Date.now()-offset*864e5);var p={};fmt.formatToParts(d).forEach(function(x){p[x.type]=x.value});return p.year+'-'+p.month+'-'+p.day;}
-  document.querySelectorAll('img[data-nd-ig-segment]').forEach(function(img){
-    var seg=img.getAttribute('data-nd-ig-segment'),i=0;
-    (function tryNext(){
+  var found=[],pending=0;
+  SEG.forEach(function(seg){
+    (function tryDay(i){
       if(i>4)return;
-      var url='/images/features/'+seg+'-'+dateStr(i)+'-cover.svg';i++;
-      if(img.getAttribute('src')===url)return;
+      var date=dateStr(i),url='/images/features/'+seg.slug+'-'+date+'-cover.svg';
+      pending++;
       var probe=new Image();
-      probe.onload=function(){img.src=url;};
-      probe.onerror=tryNext;
+      probe.onload=function(){found.push({seg:seg,date:date,url:url,rank:(4-i)*1440+seg.mins});if(--pending===0)render();};
+      probe.onerror=function(){pending--;tryDay(i+1);if(pending===0)render();};
       probe.src=url;
-    })();
+    })(0);
   });
+  var rendered=false;
+  function render(){
+    if(rendered||found.length<4)return;rendered=true;
+    found.sort(function(a,b){return b.rank-a.rank;});
+    var box=document.getElementById('nd-ig-band-tiles');if(!box)return;
+    box.innerHTML=found.slice(0,4).map(function(f){
+      return '<a class="nd-ig-band-tile" href="/features/'+f.seg.slug+'.html"><img src="'+f.url+'" alt="'+f.seg.name+' playlist graphic" loading="lazy" decoding="async"><div class="nd-ig-band-cap"><b>'+f.seg.name+'</b></div></a>';
+    }).join('');
+  }
 })();
 </script>
 <!-- ND_IG_BAND_C_END -->
