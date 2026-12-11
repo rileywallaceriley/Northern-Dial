@@ -1,16 +1,47 @@
 {
-  "directory_accordions": 1873,
-  "profile_backed_accordions": 1080,
+  "directory_accordions": 1879,
+  "profile_backed_accordions": 1086,
   "standalone_profile_files": 1313,
-  "issue_count": 1,
+  "issue_count": 7,
   "issue_types": {
+    "bad_back_link": 6,
     "orphan_back_anchor": 1
   },
   "issues": [
     {
+      "type": "bad_back_link",
+      "artist": "dillanponders",
+      "detail": "Expected ../artists.html#artist-dillanponders; found ../artists.html"
+    },
+    {
       "type": "orphan_back_anchor",
       "artist": "dyltwosix",
       "detail": "../artists.html#artist-dyltwosix"
+    },
+    {
+      "type": "bad_back_link",
+      "artist": "ivan-hartle",
+      "detail": "Expected ../artists.html#artist-ivan-hartle; found ../artists.html"
+    },
+    {
+      "type": "bad_back_link",
+      "artist": "jason-collett",
+      "detail": "Expected ../artists.html#artist-jason-collett; found ../artists.html"
+    },
+    {
+      "type": "bad_back_link",
+      "artist": "lxam",
+      "detail": "Expected ../artists.html#artist-lxam; found ../artists.html"
+    },
+    {
+      "type": "bad_back_link",
+      "artist": "shoddy",
+      "detail": "Expected ../artists.html#artist-shoddy; found ../artists.html"
+    },
+    {
+      "type": "bad_back_link",
+      "artist": "the-east-pointers",
+      "detail": "Expected ../artists.html#artist-the-east-pointers; found ../artists.html"
     }
   ]
 }
