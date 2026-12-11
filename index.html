@@ -1287,16 +1287,20 @@ body#top .custom-player .nd-alexa-listening-command{font-family:'Roboto Condense
 <style id="nd-home-layout-css">
 /* Riley Dec 11 2026: player left, schedule right; 2x2 segment grid in former
    schedule box beside Recently Played; Discovery banner at very bottom. */
-.home-top-grid .nd-top-schedule{position:relative;inset:auto;border-left:2px solid rgba(204,51,51,.55);min-height:520px;height:100%}
+.home-top-grid .nd-top-schedule{position:relative;inset:auto;border-left:2px solid rgba(204,51,51,.55);min-height:0;height:auto}
+.home-top-grid .nd-dial-rows{flex:none;overflow:visible}
 .home-top-grid .nd-dial-head{padding:20px 22px 10px}
 .home-top-grid .nd-dial-row{padding:7px 22px}
 .nd-discovery-bottom{margin:48px auto 0;max-width:1200px}
-.nd-grid-tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr;gap:14px 12px;padding:16px 20px;background:#F6F1E7;align-items:start}
-.nd-grid-tile{text-decoration:none;display:flex;flex-direction:column;min-width:0;height:100%}
+.nd-dial-column{height:auto;min-height:0}
+.nd-grid-box{position:static}
+.nd-grid-tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:auto;gap:14px 12px;padding:16px 20px;background:#F6F1E7;align-items:start}
+.nd-grid-tile{text-decoration:none;display:flex;flex-direction:column;min-width:0;height:auto}
 .nd-grid-tile img{width:100%;height:auto;aspect-ratio:1/1;object-fit:contain;border-radius:6px;display:block;background:#EFE7D3;flex:none}
 .nd-grid-foot{flex:none}
 @media(max-width:640px){
-  .home-top-grid .nd-top-schedule{border-left:0;border-top:2px solid rgba(204,51,51,.55);min-height:0;height:460px}
+  .home-top-grid .nd-top-schedule{border-left:0;border-top:2px solid rgba(204,51,51,.55);min-height:0;height:auto}
+  .nd-dial-column{height:auto;min-height:0}
   .nd-grid-tiles{gap:10px;padding:14px}
 }
 </style>
@@ -1367,8 +1371,8 @@ body#top .custom-player .nd-alexa-listening-command{font-family:'Roboto Condense
           <li><a class="nd-dial-row" href="/features/block-talk-5-pack.html" data-start="12 AM"><span class="nd-dial-time">12 AM</span><span class="nd-dial-feature"><span class="nd-dial-name">Block Talk 5-Pack</span><span class="nd-dial-desc">Five Canadian trap tracks at midnight. Every night.</span></span><span class="nd-dial-chev" aria-hidden="true">&rsaquo;</span></a></li>
             </ul>
             <footer class="nd-dial-foot">
-                <p>Every row opens that feature's archive. Each day's picks, newest first.</p>
-                <a href="/blog/">This week on the Dial &rarr;</a>
+                <p>Previous, on now and up next. Every row opens that feature's archive.</p>
+                <a href="/features/index.html">All daily features &rarr;</a>
             </footer>
         </section>
 </div>
@@ -1453,15 +1457,31 @@ body#top .custom-player .nd-alexa-listening-command{font-family:'Roboto Condense
   var slots=[[540,560],[600,620],[660,680],[720,740],[780,840],[900,930],[960,980],[1080,1100],[1140,1170],[1200,1220],[0,20]]; var weekday=(wd!=='Sat'&&wd!=='Sun');
   var rows=document.querySelectorAll('.nd-dial-row');
   if(!nmfDay&&rows[3]){var li=rows[3].closest('li');if(li)li.style.display='none';} if(!weekday){[5,8].forEach(function(i){if(rows[i]){var li=rows[i].closest('li');if(li)li.style.display='none';}});}
-  var nowIdx=-1,nextIdx=-1,nextStart=Infinity;
+  // Riley Dec 11 2026: show previous, current and next two only.
+  var timeline=[];
   for(var i=0;i<rows.length;i++){
     if(i===3&&!nmfDay)continue; if((i===5||i===8)&&!weekday)continue;
-    if(mins>=slots[i][0]&&mins<slots[i][1])nowIdx=i;
-    if(i===3&&mins>=1380&&mins<1400)nowIdx=i;
-    var start=(i===rows.length-1)?1440:slots[i][0];
-    if(start>mins&&start<nextStart){nextStart=start;nextIdx=i;}
+    timeline.push({idx:i,start:(i===rows.length-1)?0:slots[i][0],end:slots[i][1]});
+    if(i===3)timeline.push({idx:3,start:1380,end:1400});
   }
-  if(nmfDay&&mins<1380&&1380<nextStart)nextIdx=3;
+  timeline.push({idx:10,start:1440,end:1460});timeline.push({idx:0,start:1980,end:2000});
+  timeline.sort(function(a,b){return a.start-b.start;});
+  var curPos=0;
+  for(var t=0;t<timeline.length;t++){if(timeline[t].start<=mins)curPos=t;}
+  var show=timeline.slice(Math.max(0,curPos-1),curPos+3);
+  // Early morning: previous is yesterday's Artist 5-Pack, current Block Talk.
+  if(curPos===0){var prev=timeline[timeline.length-3];show=[prev].concat(timeline.slice(0,3));}
+  var ul=document.querySelector('.nd-dial-rows');
+  var seen={};
+  show.forEach(function(e){
+    if(seen[e.idx])return;seen[e.idx]=1;
+    var li=rows[e.idx].closest('li');if(li){li.style.display='';ul.appendChild(li);}
+  });
+  for(var j=0;j<rows.length;j++){if(!seen[j]){var li2=rows[j].closest('li');if(li2)li2.style.display='none';}}
+  var cur=timeline[curPos];
+  var nowIdx=(mins>=cur.start&&mins<cur.end)?cur.idx:-1;
+  var nextEntry=show.filter(function(e){return e.start>mins;})[0];
+  var nextIdx=nextEntry?nextEntry.idx:-1;
   function pill(row,cls,label,dot){
     var name=row.querySelector('.nd-dial-name');if(!name)return;
     var s=document.createElement('span');s.className='nd-dial-pill '+cls;
