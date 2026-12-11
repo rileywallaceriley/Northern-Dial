@@ -1,8 +1,16 @@
 {
-  "directory_accordions": 1778,
-  "profile_backed_accordions": 1070,
-  "standalone_profile_files": 1307,
-  "issue_count": 0,
-  "issue_types": {},
-  "issues": []
+  "directory_accordions": 1873,
+  "profile_backed_accordions": 1080,
+  "standalone_profile_files": 1313,
+  "issue_count": 1,
+  "issue_types": {
+    "orphan_back_anchor": 1
+  },
+  "issues": [
+    {
+      "type": "orphan_back_anchor",
+      "artist": "dyltwosix",
+      "detail": "../artists.html#artist-dyltwosix"
+    }
+  ]
 }
