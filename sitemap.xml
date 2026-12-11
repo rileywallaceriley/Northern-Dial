@@ -2029,6 +2029,10 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://www.northerndial.ca/artists/ivan-hartle.html</loc>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://www.northerndial.ca/artists/j-shiltz.html</loc>
     <priority>0.7</priority>
   </url>
@@ -2098,6 +2102,10 @@
   </url>
   <url>
     <loc>https://www.northerndial.ca/artists/jarvis-church.html</loc>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.northerndial.ca/artists/jason-collett.html</loc>
     <priority>0.7</priority>
   </url>
   <url>
@@ -2914,6 +2922,10 @@
   </url>
   <url>
     <loc>https://www.northerndial.ca/artists/luu-breeze.html</loc>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.northerndial.ca/artists/lxam.html</loc>
     <priority>0.7</priority>
   </url>
   <url>
@@ -4253,6 +4265,10 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://www.northerndial.ca/artists/shoddy.html</loc>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://www.northerndial.ca/artists/shog-stan.html</loc>
     <priority>0.7</priority>
   </url>
@@ -4698,6 +4714,10 @@
   </url>
   <url>
     <loc>https://www.northerndial.ca/artists/the-dream-warriors.html</loc>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.northerndial.ca/artists/the-east-pointers.html</loc>
     <priority>0.7</priority>
   </url>
   <url>
@@ -5313,6 +5333,10 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://www.northerndial.ca/blog/everythingoshaun-theres-a-time-for-everything.html</loc>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://www.northerndial.ca/blog/five-canadian-artists-northern-dial.html</loc>
     <priority>0.7</priority>
   </url>
@@ -5406,6 +5430,10 @@
   </url>
   <url>
     <loc>https://www.northerndial.ca/blog/monsune-returns-after-seven-years.html</loc>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.northerndial.ca/blog/murda-beatz-keep-god-first-10th-anniversary.html</loc>
     <priority>0.7</priority>
   </url>
   <url>
@@ -10135,30 +10163,5 @@
   <url>
     <loc>https://www.northerndial.ca/tv.html</loc>
     <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://www.northerndial.ca/artists/ivan-hartle.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.65</priority>
-  </url>
-  <url>
-    <loc>https://www.northerndial.ca/artists/jason-collett.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.65</priority>
-  </url>
-  <url>
-    <loc>https://www.northerndial.ca/artists/lxam.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.65</priority>
-  </url>
-  <url>
-    <loc>https://www.northerndial.ca/artists/shoddy.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.65</priority>
-  </url>
-  <url>
-    <loc>https://www.northerndial.ca/artists/the-east-pointers.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.65</priority>
   </url>
 </urlset>
