@@ -1411,10 +1411,10 @@ body#top .custom-player .nd-alexa-listening-command{font-family:'Roboto Condense
                 <div class="nd-dial-dateline"><span>Four most recent segments</span><span class="nd-dial-tz">Posted as they air</span></div>
             </header>
             <div class="nd-grid-tiles" id="nd-grid-tiles">
+        <a class="nd-grid-tile" href="/features/coast-to-coast-five.html#2026-12-11"><img src="/images/features/coast-to-coast-five-2026-12-11-cover.svg" alt="Coast to Coast Five playlist graphic" loading="lazy" decoding="async"></a>
         <a class="nd-grid-tile" href="/features/block-talk-5-pack.html#2026-12-10"><img src="/images/features/block-talk-5-pack-2026-12-10-cover.svg" alt="Block Talk playlist graphic" loading="lazy" decoding="async"></a>
         <a class="nd-grid-tile" href="/features/artist-5-pack.html#2026-12-10"><img src="/images/features/artist-5-pack-2026-12-10-cover.svg" alt="Artist 5-Pack playlist graphic" loading="lazy" decoding="async"></a>
         <a class="nd-grid-tile" href="/features/whats-popping.html#2026-12-10"><img src="/images/features/whats-popping-2026-12-10-cover.svg" alt="What's Popping playlist graphic" loading="lazy" decoding="async"></a>
-        <a class="nd-grid-tile" href="/features/french-five.html#2026-12-10"><img src="/images/features/french-five-2026-12-10-cover.svg" alt="French Five playlist graphic" loading="lazy" decoding="async"></a>
             </div>
             <footer class="nd-recent-foot nd-grid-foot"><span>Follow Northern Dial on Instagram</span><a href="https://www.instagram.com/northerndialradio" target="_blank" rel="noopener">Follow Now &rarr;</a></footer>
         </section>
@@ -1885,7 +1885,7 @@ body#top .custom-player .nd-alexa-listening-command{font-family:'Roboto Condense
       var probe=new Image();
       probe.onload=function(){found.push({seg:seg,date:date,url:url,rank:(4-i)*1440+seg.mins});if(--pending===0)render();};
       probe.onerror=function(){pending--;tryDay(i+1);if(pending===0)render();};
-      probe.src=url;
+      probe.src=url+'?v='+Math.floor(Date.now()/36e5);
     })(0);
   });
   var rendered=false;
