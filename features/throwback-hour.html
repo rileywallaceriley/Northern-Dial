@@ -52,6 +52,11 @@ h2{font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:2.35rem;letter-
 .month>summary::after{content:"+";font-family:'Oswald',sans-serif;font-weight:700;color:#C33}
 .month[open]>summary::after{content:"\2013"}
 .month .day{margin-top:16px}
+.day{margin-top:16px}
+.day{scroll-margin-top:20px}
+.day-share{margin:16px 0 2px;text-align:right}
+.day-share button{background:#C33;border:2px solid #C33;color:#fff;border-radius:999px;padding:8px 18px;font-family:'Oswald',sans-serif;font-weight:700;font-size:.8rem;letter-spacing:.09em;text-transform:uppercase;cursor:pointer}
+.day-share button:hover{background:#1a1a1a;border-color:#1a1a1a}
 </style>
 </head>
 <body>
@@ -65,7 +70,7 @@ h2{font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:2.35rem;letter-
 <h2>Daily Picks</h2>
 <nav class="monthnav" aria-label="Archive by month"><a href="#month-2026-12" class="current">December 2026</a></nav>
 <div class="month-current" id="month-2026-12">
-<details class="day" open>
+<details class="day" id="2026-12-10" open>
   <summary><h3>Thursday, December 10, 2026</h3></summary>
   <p class="theme">Fifteen Canadian classics.</p>
   <ol class="picks">
@@ -85,8 +90,10 @@ h2{font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:2.35rem;letter-
     <li><span class="n">14</span><span class="song"><span class="title">Thirsty</span> <span class="artist">PARTYNEXTDOOR</span></span><a class="req" href="/index.html?request=PARTYNEXTDOOR%20Thirsty">Request</a></li>
     <li><span class="n">15</span><span class="song"><span class="title">Swimmers</span> <span class="artist">Broken Social Scene</span></span><a class="req" href="/index.html?request=Broken%20Social%20Scene%20Swimmers">Request</a></li>
   </ol>
+
+  <p class="day-share"><button type="button" data-date="2026-12-10" data-label="Thursday, December 10, 2026" aria-label="Share Thursday, December 10, 2026 playlist">Share this day</button></p>
 </details>
-<details class="day">
+<details class="day" id="2026-12-09">
   <summary><h3>Wednesday, December 9, 2026</h3></summary>
   <p class="theme">Fifteen Canadian classics.</p>
   <ol class="picks">
@@ -106,8 +113,10 @@ h2{font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:2.35rem;letter-
     <li><span class="n">14</span><span class="song"><span class="title">Wicked And Weird</span> <span class="artist">Buck 65</span></span><a class="req" href="/index.html?request=Buck%2065%20Wicked%20And%20Weird">Request</a></li>
     <li><span class="n">15</span><span class="song"><span class="title">Push</span> <span class="artist">A-Trak, Andrew Wyatt</span></span><a class="req" href="/index.html?request=A-Trak%2C%20Andrew%20Wyatt%20Push">Request</a></li>
   </ol>
+
+  <p class="day-share"><button type="button" data-date="2026-12-09" data-label="Wednesday, December 9, 2026" aria-label="Share Wednesday, December 9, 2026 playlist">Share this day</button></p>
 </details>
-<details class="day">
+<details class="day" id="2026-12-08">
   <summary><h3>Tuesday, December 8, 2026</h3></summary>
   <p class="theme">Fifteen Canadian classics.</p>
   <ol class="picks">
@@ -127,8 +136,10 @@ h2{font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:2.35rem;letter-
     <li><span class="n">14</span><span class="song"><span class="title">I Drove All Night</span> <span class="artist">Céline Dion</span></span><a class="req" href="/index.html?request=C%C3%A9line%20Dion%20I%20Drove%20All%20Night">Request</a></li>
     <li><span class="n">15</span><span class="song"><span class="title">Ballin&#x27;</span> <span class="artist">PARTYNEXTDOOR</span></span><a class="req" href="/index.html?request=PARTYNEXTDOOR%20Ballin%27">Request</a></li>
   </ol>
+
+  <p class="day-share"><button type="button" data-date="2026-12-08" data-label="Tuesday, December 8, 2026" aria-label="Share Tuesday, December 8, 2026 playlist">Share this day</button></p>
 </details>
-<details class="day">
+<details class="day" id="2026-12-07">
   <summary><h3>Monday, December 7, 2026</h3></summary>
   <p class="theme">Fifteen Canadian classics.</p>
   <ol class="picks">
@@ -148,8 +159,10 @@ h2{font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:2.35rem;letter-
     <li><span class="n">14</span><span class="song"><span class="title">Diggin&#x27; A Hole</span> <span class="artist">Big Sugar</span></span><a class="req" href="/index.html?request=Big%20Sugar%20Diggin%27%20A%20Hole">Request</a></li>
     <li><span class="n">15</span><span class="song"><span class="title">Drawings With Words</span> <span class="artist">Wordburglar</span></span><a class="req" href="/index.html?request=Wordburglar%20Drawings%20With%20Words">Request</a></li>
   </ol>
+
+  <p class="day-share"><button type="button" data-date="2026-12-07" data-label="Monday, December 7, 2026" aria-label="Share Monday, December 7, 2026 playlist">Share this day</button></p>
 </details>
-<details class="day">
+<details class="day" id="2026-12-06">
   <summary><h3>Sunday, December 6, 2026</h3></summary>
   <p class="theme">Fifteen Canadian classics.</p>
   <ol class="picks">
@@ -169,8 +182,10 @@ h2{font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:2.35rem;letter-
     <li><span class="n">14</span><span class="song"><span class="title">Move Like a Soldier</span> <span class="artist">Kristina Maria</span></span><a class="req" href="/index.html?request=Kristina%20Maria%20Move%20Like%20a%20Soldier">Request</a></li>
     <li><span class="n">15</span><span class="song"><span class="title">My Heart Will Go On</span> <span class="artist">Céline Dion</span></span><a class="req" href="/index.html?request=C%C3%A9line%20Dion%20My%20Heart%20Will%20Go%20On">Request</a></li>
   </ol>
+
+  <p class="day-share"><button type="button" data-date="2026-12-06" data-label="Sunday, December 6, 2026" aria-label="Share Sunday, December 6, 2026 playlist">Share this day</button></p>
 </details>
-<details class="day">
+<details class="day" id="2026-12-05">
   <summary><h3>Saturday, December 5, 2026</h3></summary>
   <p class="theme">Fifteen Canadian classics.</p>
   <ol class="picks">
@@ -190,6 +205,8 @@ h2{font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:2.35rem;letter-
     <li><span class="n">14</span><span class="song"><span class="title">GOT IT GOOD</span> <span class="artist">KAYTRANADA/ Craig David</span></span><a class="req" href="/index.html?request=KAYTRANADA/%20Craig%20David%20GOT%20IT%20GOOD">Request</a></li>
     <li><span class="n">15</span><span class="song"><span class="title">Paperboy</span> <span class="artist">Stabilo</span></span><a class="req" href="/index.html?request=Stabilo%20Paperboy">Request</a></li>
   </ol>
+
+  <p class="day-share"><button type="button" data-date="2026-12-05" data-label="Saturday, December 5, 2026" aria-label="Share Saturday, December 5, 2026 playlist">Share this day</button></p>
 </details>
 </div>
 <h2>More on the Dial</h2>
@@ -197,5 +214,16 @@ h2{font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:2.35rem;letter-
 <footer class="foot"><p>Northern Dial is independent Canadian music radio, streaming 24/7. <a href="/">Listen live</a> or <a href="/requests.html">request a song</a>.</p></footer>
 </div></main>
 <script src="/nd-shell.js?v=20261201a" defer></script>
+<script>
+(function(){
+function openTarget(){var id=location.hash.slice(1);if(!/^\d{4}-\d{2}-\d{2}$/.test(id))return;var el=document.getElementById(id);if(!el)return;var m=el.closest('details.month');if(m)m.open=true;el.open=true;setTimeout(function(){el.scrollIntoView({behavior:'smooth',block:'start'});},50);}
+window.addEventListener('hashchange',openTarget);openTarget();
+document.addEventListener('click',function(e){var b=e.target.closest('.day-share button');if(!b)return;var url=location.origin+location.pathname+'#'+b.dataset.date;var title=document.title.replace(' | Northern Dial','')+' — '+b.dataset.label+' | Northern Dial';
+function done(msg){var o=b.textContent;b.textContent=msg;setTimeout(function(){b.textContent=o;},2000);}
+if(navigator.share){navigator.share({title:title,url:url}).catch(function(){});}
+else if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(function(){done('Link copied');},function(){window.prompt('Copy this link:',url);});}
+else{window.prompt('Copy this link:',url);}});
+})();
+</script>
 </body>
 </html>

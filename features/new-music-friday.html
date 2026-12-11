@@ -43,7 +43,20 @@ h2{font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:2.35rem;letter-
 .more a:hover,.more a:focus{background:#1a1a1a;color:#fff}
 .foot{margin-top:48px;border-top:3px solid #1a1a1a;padding-top:18px;color:#666;font-size:.95rem}
 .foot a{color:#8B2323;font-weight:700}
-@media(max-width:640px){.wrap{padding:24px 16px 64px}.head{padding:22px 20px}.day{padding:18px}.picks li{flex-wrap:wrap}}</style>
+@media(max-width:640px){.wrap{padding:24px 16px 64px}.head{padding:22px 20px}.day{padding:18px}.picks li{flex-wrap:wrap}}.monthnav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.monthnav a{text-decoration:none;background:#fff;border:2px solid #1a1a1a;border-radius:999px;padding:6px 14px;font-family:'Oswald',sans-serif;font-weight:700;font-size:.8rem;letter-spacing:.09em;text-transform:uppercase}
+.monthnav a.current{background:#C33;border-color:#C33;color:#fff}
+.month{margin:0 0 20px}
+.month>summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;background:#1a1a1a;color:#fff;border-radius:10px;padding:16px 22px;font-family:'Bebas Neue',sans-serif;font-size:1.7rem;letter-spacing:.04em;text-transform:uppercase}
+.month>summary::-webkit-details-marker{display:none}
+.month>summary::after{content:"+";font-family:'Oswald',sans-serif;font-weight:700;color:#C33}
+.month[open]>summary::after{content:"\2013"}
+.month .day{margin-top:16px}
+.day{scroll-margin-top:20px}
+.day-share{margin:16px 0 2px;text-align:right}
+.day-share button{background:#C33;border:2px solid #C33;color:#fff;border-radius:999px;padding:8px 18px;font-family:'Oswald',sans-serif;font-weight:700;font-size:.8rem;letter-spacing:.09em;text-transform:uppercase;cursor:pointer}
+.day-share button:hover{background:#1a1a1a;border-color:#1a1a1a}
+</style>
 </head>
 <body>
 <main><div class="wrap">
@@ -54,16 +67,9 @@ h2{font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:2.35rem;letter-
 </header>
 <p class="lede">The weekend new-music show, Fridays, Saturdays and Sundays at noon and 11 PM ET. The week&#x27;s best new Canadian releases, gathered in one place.</p>
 <h2>Daily Picks</h2>
-<!-- Daily entry pattern, newest first. Copy this block above older days, keep open only on the newest day, and remove open from the previous newest day:
-<details class="day" open>
-  <summary><h3>Saturday, December 5, 2026</h3></summary>
-  <p class="theme">Theme or region line for the day.</p>
-  <ol class="picks">
-    <li><span class="n">1</span><span class="song"><span class="title">Song Title</span> <span class="artist">Artist Name</span></span><a class="req" href="/index.html?request=Artist%20Name%20Song%20Title">Request</a></li>
-  </ol>
-</details>
-Request links use the station search pattern /index.html?request=SEARCH, which opens the request box with results from the live catalogue. -->
-<details class="day" open>
+<nav class="monthnav" aria-label="Archive by month"><a href="#month-2026-12" class="current">December 2026</a></nav>
+<div class="month-current" id="month-2026-12">
+<details class="day" id="2026-12-04" open>
   <summary><h3>Friday, December 4, 2026</h3></summary>
   <p class="theme">This weekend&#x27;s five, airing at noon and 11 PM ET Friday through Sunday.</p>
   <ol class="picks">
@@ -73,11 +79,25 @@ Request links use the station search pattern /index.html?request=SEARCH, which o
     <li><span class="n">4</span><span class="song"><span class="title">Ma route (avec Loud)</span> <span class="artist">Fléau Dicaprio</span></span><a class="req" href="/index.html?request=Fl%C3%A9au%20Dicaprio%20Ma%20route%20%28avec%20Loud%29">Request</a></li>
     <li><span class="n">5</span><span class="song"><span class="title">All Over Creation</span> <span class="artist">Blinker the Star</span></span><a class="req" href="/index.html?request=Blinker%20the%20Star%20All%20Over%20Creation">Request</a></li>
   </ol>
+
+  <p class="day-share"><button type="button" data-date="2026-12-04" data-label="Friday, December 4, 2026" aria-label="Share Friday, December 4, 2026 playlist">Share this day</button></p>
 </details>
+</div>
 <h2>More on the Dial</h2>
 <div class="more"><a href="/features/coast-to-coast-five.html">Coast to Coast Five</a><a href="/features/indigenous-five.html">Indigenous Five</a><a href="/features/french-five.html">French Five</a><a href="/features/throwback-hour.html">Throwback Hour</a><a href="/features/whats-popping.html">Northern Bars: What&#x27;s Popping 5-Pack</a><a href="/features/artist-5-pack.html">Artist 5-Pack</a></div>
 <footer class="foot"><p>Northern Dial is independent Canadian music radio, streaming 24/7. <a href="/">Listen live</a> or <a href="/requests.html">request a song</a>.</p></footer>
 </div></main>
 <script src="/nd-shell.js?v=20261201a" defer></script>
+<script>
+(function(){
+function openTarget(){var id=location.hash.slice(1);if(!/^\d{4}-\d{2}-\d{2}$/.test(id))return;var el=document.getElementById(id);if(!el)return;var m=el.closest('details.month');if(m)m.open=true;el.open=true;setTimeout(function(){el.scrollIntoView({behavior:'smooth',block:'start'});},50);}
+window.addEventListener('hashchange',openTarget);openTarget();
+document.addEventListener('click',function(e){var b=e.target.closest('.day-share button');if(!b)return;var url=location.origin+location.pathname+'#'+b.dataset.date;var title=document.title.replace(' | Northern Dial','')+' — '+b.dataset.label+' | Northern Dial';
+function done(msg){var o=b.textContent;b.textContent=msg;setTimeout(function(){b.textContent=o;},2000);}
+if(navigator.share){navigator.share({title:title,url:url}).catch(function(){});}
+else if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(function(){done('Link copied');},function(){window.prompt('Copy this link:',url);});}
+else{window.prompt('Copy this link:',url);}});
+})();
+</script>
 </body>
 </html>

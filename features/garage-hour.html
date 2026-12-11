@@ -52,6 +52,11 @@ h2{font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:2.35rem;letter-
 .month>summary::after{content:"+";font-family:'Oswald',sans-serif;font-weight:700;color:#C33}
 .month[open]>summary::after{content:"\2013"}
 .month .day{margin-top:16px}
+.day{margin-top:16px}
+.day{scroll-margin-top:20px}
+.day-share{margin:16px 0 2px;text-align:right}
+.day-share button{background:#C33;border:2px solid #C33;color:#fff;border-radius:999px;padding:8px 18px;font-family:'Oswald',sans-serif;font-weight:700;font-size:.8rem;letter-spacing:.09em;text-transform:uppercase;cursor:pointer}
+.day-share button:hover{background:#1a1a1a;border-color:#1a1a1a}
 </style>
 </head>
 <body>
@@ -65,7 +70,7 @@ h2{font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:2.35rem;letter-
 <h2>Daily Picks</h2>
 <nav class="monthnav" aria-label="Archive by month"><a href="#month-2026-12" class="current">December 2026</a></nav>
 <div class="month-current" id="month-2026-12">
-<details class="day" open>
+<details class="day" id="2026-12-10" open>
   <summary><h3>Thursday, December 10, 2026</h3></summary>
   <p class="theme">Eight indie rock tracks.</p>
   <ol class="picks">
@@ -78,8 +83,10 @@ h2{font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:2.35rem;letter-
     <li><span class="n">7</span><span class="song"><span class="title">Amerika</span> <span class="artist">Wintersleep</span></span><a class="req" href="/index.html?request=Wintersleep%20Amerika">Request</a></li>
     <li><span class="n">8</span><span class="song"><span class="title">Hard Road</span> <span class="artist">Sam Roberts</span></span><a class="req" href="/index.html?request=Sam%20Roberts%20Hard%20Road">Request</a></li>
   </ol>
+
+  <p class="day-share"><button type="button" data-date="2026-12-10" data-label="Thursday, December 10, 2026" aria-label="Share Thursday, December 10, 2026 playlist">Share this day</button></p>
 </details>
-<details class="day">
+<details class="day" id="2026-12-09">
   <summary><h3>Wednesday, December 9, 2026</h3></summary>
   <p class="theme">Eight indie rock tracks.</p>
   <ol class="picks">
@@ -92,8 +99,10 @@ h2{font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:2.35rem;letter-
     <li><span class="n">7</span><span class="song"><span class="title">Money</span> <span class="artist">Arkells, Portugal. The Man</span></span><a class="req" href="/index.html?request=Arkells%2C%20Portugal.%20The%20Man%20Money">Request</a></li>
     <li><span class="n">8</span><span class="song"><span class="title">Money City Maniacs</span> <span class="artist">Sloan</span></span><a class="req" href="/index.html?request=Sloan%20Money%20City%20Maniacs">Request</a></li>
   </ol>
+
+  <p class="day-share"><button type="button" data-date="2026-12-09" data-label="Wednesday, December 9, 2026" aria-label="Share Wednesday, December 9, 2026 playlist">Share this day</button></p>
 </details>
-<details class="day">
+<details class="day" id="2026-12-08">
   <summary><h3>Tuesday, December 8, 2026</h3></summary>
   <p class="theme">Eight indie rock tracks.</p>
   <ol class="picks">
@@ -106,6 +115,8 @@ h2{font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:2.35rem;letter-
     <li><span class="n">7</span><span class="song"><span class="title">Love Will Save The Day</span> <span class="artist">David Usher</span></span><a class="req" href="/index.html?request=David%20Usher%20Love%20Will%20Save%20The%20Day">Request</a></li>
     <li><span class="n">8</span><span class="song"><span class="title">Not Around Anymore</span> <span class="artist">Broken Social Scene</span></span><a class="req" href="/index.html?request=Broken%20Social%20Scene%20Not%20Around%20Anymore">Request</a></li>
   </ol>
+
+  <p class="day-share"><button type="button" data-date="2026-12-08" data-label="Tuesday, December 8, 2026" aria-label="Share Tuesday, December 8, 2026 playlist">Share this day</button></p>
 </details>
 </div>
 <h2>More on the Dial</h2>
@@ -113,5 +124,16 @@ h2{font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:2.35rem;letter-
 <footer class="foot"><p>Northern Dial is independent Canadian music radio, streaming 24/7. <a href="/">Listen live</a> or <a href="/requests.html">request a song</a>.</p></footer>
 </div></main>
 <script src="/nd-shell.js?v=20261201a" defer></script>
+<script>
+(function(){
+function openTarget(){var id=location.hash.slice(1);if(!/^\d{4}-\d{2}-\d{2}$/.test(id))return;var el=document.getElementById(id);if(!el)return;var m=el.closest('details.month');if(m)m.open=true;el.open=true;setTimeout(function(){el.scrollIntoView({behavior:'smooth',block:'start'});},50);}
+window.addEventListener('hashchange',openTarget);openTarget();
+document.addEventListener('click',function(e){var b=e.target.closest('.day-share button');if(!b)return;var url=location.origin+location.pathname+'#'+b.dataset.date;var title=document.title.replace(' | Northern Dial','')+' — '+b.dataset.label+' | Northern Dial';
+function done(msg){var o=b.textContent;b.textContent=msg;setTimeout(function(){b.textContent=o;},2000);}
+if(navigator.share){navigator.share({title:title,url:url}).catch(function(){});}
+else if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(function(){done('Link copied');},function(){window.prompt('Copy this link:',url);});}
+else{window.prompt('Copy this link:',url);}});
+})();
+</script>
 </body>
 </html>

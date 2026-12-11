@@ -52,6 +52,11 @@ h2{font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:2.35rem;letter-
 .month>summary::after{content:"+";font-family:'Oswald',sans-serif;font-weight:700;color:#C33}
 .month[open]>summary::after{content:"\2013"}
 .month .day{margin-top:16px}
+.day{margin-top:16px}
+.day{scroll-margin-top:20px}
+.day-share{margin:16px 0 2px;text-align:right}
+.day-share button{background:#C33;border:2px solid #C33;color:#fff;border-radius:999px;padding:8px 18px;font-family:'Oswald',sans-serif;font-weight:700;font-size:.8rem;letter-spacing:.09em;text-transform:uppercase;cursor:pointer}
+.day-share button:hover{background:#1a1a1a;border-color:#1a1a1a}
 </style>
 </head>
 <body>
@@ -65,7 +70,7 @@ h2{font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:2.35rem;letter-
 <h2>Daily Picks</h2>
 <nav class="monthnav" aria-label="Archive by month"><a href="#month-2026-12" class="current">December 2026</a></nav>
 <div class="month-current" id="month-2026-12">
-<details class="day" open>
+<details class="day" id="2026-12-10" open>
   <summary><h3>Thursday, December 10, 2026</h3></summary>
   <p class="theme">Eight pop and R&amp;B tracks.</p>
   <ol class="picks">
@@ -78,8 +83,10 @@ h2{font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:2.35rem;letter-
     <li><span class="n">7</span><span class="song"><span class="title">Spirit</span> <span class="artist">Majid Jordan</span></span><a class="req" href="/index.html?request=Majid%20Jordan%20Spirit">Request</a></li>
     <li><span class="n">8</span><span class="song"><span class="title">Main Girl</span> <span class="artist">Charlotte Cardin</span></span><a class="req" href="/index.html?request=Charlotte%20Cardin%20Main%20Girl">Request</a></li>
   </ol>
+
+  <p class="day-share"><button type="button" data-date="2026-12-10" data-label="Thursday, December 10, 2026" aria-label="Share Thursday, December 10, 2026 playlist">Share this day</button></p>
 </details>
-<details class="day">
+<details class="day" id="2026-12-09">
   <summary><h3>Wednesday, December 9, 2026</h3></summary>
   <p class="theme">Eight pop and R&amp;B tracks.</p>
   <ol class="picks">
@@ -92,8 +99,10 @@ h2{font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:2.35rem;letter-
     <li><span class="n">7</span><span class="song"><span class="title">Not Nice</span> <span class="artist">PARTYNEXTDOOR</span></span><a class="req" href="/index.html?request=PARTYNEXTDOOR%20Not%20Nice">Request</a></li>
     <li><span class="n">8</span><span class="song"><span class="title">Beautiful U R</span> <span class="artist">Deborah Cox</span></span><a class="req" href="/index.html?request=Deborah%20Cox%20Beautiful%20U%20R">Request</a></li>
   </ol>
+
+  <p class="day-share"><button type="button" data-date="2026-12-09" data-label="Wednesday, December 9, 2026" aria-label="Share Wednesday, December 9, 2026 playlist">Share this day</button></p>
 </details>
-<details class="day">
+<details class="day" id="2026-12-08">
   <summary><h3>Tuesday, December 8, 2026</h3></summary>
   <p class="theme">Eight pop and R&B tracks.</p>
   <ol class="picks">
@@ -106,6 +115,8 @@ h2{font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:2.35rem;letter-
     <li><span class="n">7</span><span class="song"><span class="title">Kiss Goodnight</span> <span class="artist">Tyler Shaw</span></span><a class="req" href="/index.html?request=Tyler%20Shaw%20Kiss%20Goodnight">Request</a></li>
     <li><span class="n">8</span><span class="song"><span class="title">Turn It Up</span> <span class="artist">Stereos</span></span><a class="req" href="/index.html?request=Stereos%20Turn%20It%20Up">Request</a></li>
   </ol>
+
+  <p class="day-share"><button type="button" data-date="2026-12-08" data-label="Tuesday, December 8, 2026" aria-label="Share Tuesday, December 8, 2026 playlist">Share this day</button></p>
 </details>
 </div>
 <h2>More on the Dial</h2>
@@ -113,5 +124,16 @@ h2{font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:2.35rem;letter-
 <footer class="foot"><p>Northern Dial is independent Canadian music radio, streaming 24/7. <a href="/">Listen live</a> or <a href="/requests.html">request a song</a>.</p></footer>
 </div></main>
 <script src="/nd-shell.js?v=20261201a" defer></script>
+<script>
+(function(){
+function openTarget(){var id=location.hash.slice(1);if(!/^\d{4}-\d{2}-\d{2}$/.test(id))return;var el=document.getElementById(id);if(!el)return;var m=el.closest('details.month');if(m)m.open=true;el.open=true;setTimeout(function(){el.scrollIntoView({behavior:'smooth',block:'start'});},50);}
+window.addEventListener('hashchange',openTarget);openTarget();
+document.addEventListener('click',function(e){var b=e.target.closest('.day-share button');if(!b)return;var url=location.origin+location.pathname+'#'+b.dataset.date;var title=document.title.replace(' | Northern Dial','')+' — '+b.dataset.label+' | Northern Dial';
+function done(msg){var o=b.textContent;b.textContent=msg;setTimeout(function(){b.textContent=o;},2000);}
+if(navigator.share){navigator.share({title:title,url:url}).catch(function(){});}
+else if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(function(){done('Link copied');},function(){window.prompt('Copy this link:',url);});}
+else{window.prompt('Copy this link:',url);}});
+})();
+</script>
 </body>
 </html>
