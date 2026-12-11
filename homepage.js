@@ -189,26 +189,7 @@ const localAudio = document.getElementById('radioStream');
         if (!recentlyPlayed) return;
 
         if (Array.isArray(data.song_history)) {
-            // Riley Dec 11 2026: Recently Played shows more than 5 on desktop,
-            // 5 on mobile. The AzuraCast API only returns 5 history items, so
-            // accumulate across polls/visits (cap 10); CSS hides rows past 5
-            // on mobile.
-            let mergedHistory = [];
-            try {
-                const saved = JSON.parse(localStorage.getItem('ndRecentHistory') || '[]');
-                if (Array.isArray(saved)) mergedHistory = saved;
-            } catch (_) {}
-            const historyKey = item => item.sh_id || `${item.played_at}-${item.song?.artist || ''}-${item.song?.title || ''}`;
-            const seenKeys = new Set(mergedHistory.map(historyKey));
-            data.song_history.forEach(item => {
-                if (!seenKeys.has(historyKey(item))) mergedHistory.push(item);
-            });
-            mergedHistory = mergedHistory
-                .filter(item => item && item.song && isRetainedCatalogArtist(item.song.artist))
-                .sort((a, b) => (b.played_at || 0) - (a.played_at || 0))
-                .slice(0, 10);
-            try { localStorage.setItem('ndRecentHistory', JSON.stringify(mergedHistory)); } catch (_) {}
-            recentlyPlayed.innerHTML = mergedHistory.map(item => {
+            recentlyPlayed.innerHTML = data.song_history.filter(item => isRetainedCatalogArtist(item.song?.artist)).map(item => {
                 const song = item.song || {};
                 const title = song.title || 'Unknown Track';
                 const artist = song.artist || 'Unknown Artist';
