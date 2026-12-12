@@ -1481,6 +1481,10 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://www.northerndial.ca/artists/dyltwosix.html</loc>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://www.northerndial.ca/artists/e-t-e.html</loc>
     <priority>0.7</priority>
   </url>
@@ -2417,6 +2421,10 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://www.northerndial.ca/artists/k-riz.html</loc>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://www.northerndial.ca/artists/kai-banks.html</loc>
     <priority>0.7</priority>
   </url>
@@ -3194,6 +3202,10 @@
   </url>
   <url>
     <loc>https://www.northerndial.ca/artists/mia-martina.html</loc>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.northerndial.ca/artists/mic-boogie.html</loc>
     <priority>0.7</priority>
   </url>
   <url>
@@ -5401,7 +5413,15 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://www.northerndial.ca/blog/k-riz-hvn-heaven-national-music-centre.html</loc>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://www.northerndial.ca/blog/kardinal-offishall-firestarter-vol-2.html</loc>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.northerndial.ca/blog/kardinal-saukrates-epmd-freestyle.html</loc>
     <priority>0.7</priority>
   </url>
   <url>
@@ -5430,6 +5450,10 @@
   </url>
   <url>
     <loc>https://www.northerndial.ca/blog/mattmac-smoke-signals.html</loc>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.northerndial.ca/blog/moka-only-martian-xmas-2026.html</loc>
     <priority>0.7</priority>
   </url>
   <url>
@@ -10167,21 +10191,5 @@
   <url>
     <loc>https://www.northerndial.ca/tv.html</loc>
     <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://www.northerndial.ca/blog/k-riz-hvn-heaven-national-music-centre.html</loc>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://www.northerndial.ca/blog/moka-only-martian-xmas-2026.html</loc>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://www.northerndial.ca/blog/kardinal-saukrates-epmd-freestyle.html</loc>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://www.northerndial.ca/artists/k-riz.html</loc>
-    <priority>0.7</priority>
   </url>
 </urlset>
