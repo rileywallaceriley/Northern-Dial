@@ -5473,6 +5473,10 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://www.northerndial.ca/blog/montreal-right-now-kleo-basics-coleo.html</loc>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://www.northerndial.ca/blog/murda-beatz-keep-god-first-10th-anniversary.html</loc>
     <priority>0.7</priority>
   </url>
@@ -5525,6 +5529,10 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://www.northerndial.ca/blog/sekawnee-snotty-nose-rez-kids-drezus-closing-2026-loud.html</loc>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://www.northerndial.ca/blog/seven-canadian-lo-fi-artists-for-the-quiet-hours.html</loc>
     <priority>0.7</priority>
   </url>
@@ -5550,6 +5558,10 @@
   </url>
   <url>
     <loc>https://www.northerndial.ca/blog/tidal-deletes-29-million-ai-songs.html</loc>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.northerndial.ca/blog/tobi-tree-of-life.html</loc>
     <priority>0.7</priority>
   </url>
   <url>
@@ -10203,17 +10215,5 @@
   <url>
     <loc>https://www.northerndial.ca/tv.html</loc>
     <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://www.northerndial.ca/blog/sekawnee-snotty-nose-rez-kids-drezus-closing-2026-loud.html</loc>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://www.northerndial.ca/blog/montreal-right-now-kleo-basics-coleo.html</loc>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://www.northerndial.ca/blog/tobi-tree-of-life.html</loc>
-    <priority>0.7</priority>
   </url>
 </urlset>
