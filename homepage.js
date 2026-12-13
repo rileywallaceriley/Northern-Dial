@@ -544,9 +544,10 @@ const localAudio = document.getElementById('radioStream');
         const mctx = canvas.getContext('2d');
         if (!mctx) return;
         const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-        // Desktop only (Riley Dec 13 2026): wave is display:none at <=640px;
-        // do not run its timer/drawing there either.
-        const mobileWaveOff = window.matchMedia('(max-width: 640px)');
+        // Wave off on phone and tablet portrait (Riley Dec 13 2026):
+        // display:none there; do not run its timer/drawing either.
+        // Tablet landscape and desktop keep the wave.
+        const mobileWaveOff = window.matchMedia('(max-width: 640px), (min-width: 641px) and (max-width: 1024px) and (orientation: portrait)');
         let timer = null, t = 0, lastTick = 0, wasPlaying = null;
 
         // The real stream element can change hands after this script loads:
@@ -575,7 +576,9 @@ const localAudio = document.getElementById('radioStream');
         }
         function size() {
             const r = canvas.parentElement.getBoundingClientRect();
-            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+            // Cap canvas resolution on touch devices: full retina width
+            // plus shadowBlur is what made iPad landscape crawl.
+            const dpr = Math.min(window.devicePixelRatio || 1, window.matchMedia('(pointer: coarse)').matches ? 1.5 : 2);
             const w = Math.max(1, Math.round(r.width * dpr));
             const h = Math.max(1, Math.round(r.height * dpr));
             if (canvas.width !== w || canvas.height !== h) {
@@ -589,15 +592,13 @@ const localAudio = document.getElementById('radioStream');
             const w = canvas.width, h = canvas.height;
             if (!w || !h) return;
             mctx.clearRect(0, 0, w, h);
-            // Reduced motion: slow, shallow wave while playing rather than
-            // a dead flat line, which reads as broken (common on iOS).
-            const scale = (h / 360) * (reduceMotion.matches ? 0.5 : 1);
+            const scale = h / 360;
             mctx.lineWidth = Math.max(2, 2.5 * (window.devicePixelRatio || 1));
             mctx.strokeStyle = flat ? 'rgba(204,51,51,.55)' : '#C33';
             mctx.shadowBlur = flat ? 0 : 8;
             mctx.shadowColor = '#C33';
             mctx.beginPath();
-            const points = 200;
+            const points = 160;
             for (let i = 0; i < points; i++) {
                 const x = (i / (points - 1)) * w;
                 const y = flat ? h / 2 : h / 2 + (
@@ -612,12 +613,19 @@ const localAudio = document.getElementById('radioStream');
         }
         function tick() {
             const now = performance.now();
-            const elapsed = lastTick ? Math.min(now - lastTick, 250) : 40;
+            // Cap at 1s, not 250ms: iPad Safari throttles intervals in
+            // the shell iframe, and the old cap threw away real elapsed
+            // time, so the wave ran super slow in landscape.
+            const elapsed = lastTick ? Math.min(now - lastTick, 1000) : 40;
             lastTick = now;
             // Advance by real elapsed time so the wave speed is the same
             // whether the driver runs at 25fps or gets throttled on iOS.
-            t += (elapsed / 16.7) * (reduceMotion.matches ? 0.25 : 1);
-            if (!document.hidden) { size(); draw(false); }
+            // Same speed as desktop. The old reduced-motion 0.25x factor
+            // (common on iOS) is what read as super slow / not moving.
+            t += elapsed / 16.7;
+            // No size() here: it forces layout every tick. ResizeObserver
+            // and sync() handle canvas sizing.
+            if (!document.hidden) draw(false);
         }
         function sync() {
             if (mobileWaveOff.matches) {

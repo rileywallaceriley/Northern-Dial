@@ -1345,6 +1345,30 @@ body#top .custom-player .nd-alexa-listening-command{font-family:'Roboto Condense
   .home-top-grid .player-controls>#nd-player-discover{grid-row:4;grid-column:1/-1;justify-self:start;align-self:center;margin:0 0 0 52px}
   .home-top-grid .nd-alexa-listening{margin-top:16px}
 }
+/* iPad/tablet portrait (Riley Dec 13 2026): the desktop 2fr/1fr split
+   crushed the title into one-word lines. Stack the player full-width
+   above Today on the Dial, give the title the whole remaining column,
+   stack Visualizer / Meet the Artist, and drop the mini wave here too
+   (same unreliable iOS animation as phone). Landscape keeps the split
+   layout and the wave. */
+@media(min-width:641px) and (max-width:1024px) and (orientation:portrait){
+  .home-top-grid{grid-template-columns:minmax(0,1fr)}
+  .home-top-grid .player-section{display:block}
+  .home-top-grid .custom-player{height:auto}
+  .home-top-grid .nd-top-schedule{border-left:0;border-top:2px solid rgba(204,51,51,.55)}
+  .home-top-grid .player-controls{flex:none;display:grid;grid-template-columns:72px minmax(0,1fr);grid-template-rows:auto auto auto auto;gap:16px 18px}
+  .home-top-grid .player-controls>.play-pause-btn{grid-row:1;grid-column:1;width:72px;height:72px}
+  .home-top-grid .player-controls>.player-info{grid-row:1;grid-column:2;min-width:0}
+  .home-top-grid .now-playing-text{overflow-wrap:break-word}
+  .nd-mini-wave{display:none}
+  /* Buttons stacked full-width, one per line. */
+  .home-top-grid .player-actions{grid-row:2;grid-column:1/-1;flex-direction:column;flex-wrap:nowrap;align-items:stretch;gap:12px;width:100%}
+  .home-top-grid .player-actions>.visualizer-btn,.home-top-grid .player-actions>.artist-profile-btn{width:100%;padding:14px 20px;text-align:center;justify-content:center}
+  .home-top-grid .player-controls>.volume-control{grid-row:3;grid-column:1/-1;min-width:0;width:100%}
+  /* Plus and brain as one tight pair below the volume slider. */
+  .home-top-grid .player-controls>#nd-player-mix-add{grid-row:4;grid-column:1/-1;justify-self:start;align-self:center;margin:0}
+  .home-top-grid .player-controls>#nd-player-discover{grid-row:4;grid-column:1/-1;justify-self:start;align-self:center;margin:0 0 0 52px}
+}
 </style>
 </head>
 <body id="top">
@@ -1848,7 +1872,7 @@ body#top .custom-player .nd-alexa-listening-command{font-family:'Roboto Condense
 
 </div>
 
-<script src="/homepage.js?v=20261213volfix"></script>
+<script src="/homepage.js?v=20261213ipadwave"></script>
 
 <script>
     // Match the blog archive's scroll-activated background treatment.
