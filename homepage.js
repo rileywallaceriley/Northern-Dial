@@ -573,7 +573,9 @@ const localAudio = document.getElementById('radioStream');
         }
         function loop() { t++; draw(false); raf = requestAnimationFrame(loop); }
         function sync() {
-            const playing = !audio.paused && !audio.ended && !reduceMotion.matches;
+            // Button state covers the persistent-shell player and the
+            // connecting moment before the stream's playing event lands.
+            const playing = ((!audio.paused && !audio.ended) || playPauseBtn.classList.contains('playing')) && !reduceMotion.matches;
             if (playing && !raf) loop();
             if (!playing) { if (raf) cancelAnimationFrame(raf); raf = null; draw(true); }
         }
@@ -587,6 +589,12 @@ const localAudio = document.getElementById('radioStream');
         fitTitle();
         new MutationObserver(fitTitle).observe(songTitle, { childList: true, characterData: true, subtree: true });
         size(); sync();
+        requestAnimationFrame(() => { size(); sync(); });
+        setTimeout(() => { size(); sync(); }, 350);
+        // Mobile Safari / shell player can miss or delay audio events;
+        // a light poll keeps the wave honest with the button state.
+        setInterval(sync, 500);
+        playPauseBtn.addEventListener('click', () => setTimeout(sync, 60));
         if ('ResizeObserver' in window) new ResizeObserver(() => { size(); if (!raf) draw(true); }).observe(canvas.parentElement);
         window.addEventListener('resize', () => { size(); if (!raf) draw(true); });
         ['playing','pause','ended','waiting'].forEach(e => audio.addEventListener(e, sync));
