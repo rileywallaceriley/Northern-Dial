@@ -544,10 +544,10 @@ const localAudio = document.getElementById('radioStream');
         const mctx = canvas.getContext('2d');
         if (!mctx) return;
         const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-        // Wave off on phone and tablet portrait (Riley Dec 13 2026):
-        // display:none there; do not run its timer/drawing either.
-        // Tablet landscape and desktop keep the wave.
-        const mobileWaveOff = window.matchMedia('(max-width: 640px), (min-width: 641px) and (max-width: 1024px) and (orientation: portrait)');
+        // Wave off on phone only (Riley Dec 13 2026): display:none there;
+        // do not run its timer/drawing either. Tablet portrait, tablet
+        // landscape and desktop all keep the wave.
+        const mobileWaveOff = window.matchMedia('(max-width: 640px)');
         let timer = null, t = 0, lastTick = 0, wasPlaying = null;
 
         // The real stream element can change hands after this script loads:
