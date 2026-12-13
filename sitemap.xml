@@ -537,6 +537,10 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://www.northerndial.ca/artists/basics.html</loc>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://www.northerndial.ca/artists/bass-is-base.html</loc>
     <priority>0.7</priority>
   </url>
@@ -1058,6 +1062,10 @@
   </url>
   <url>
     <loc>https://www.northerndial.ca/artists/coleman-hell.html</loc>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.northerndial.ca/artists/coleo.html</loc>
     <priority>0.7</priority>
   </url>
   <url>
@@ -2582,6 +2590,10 @@
   </url>
   <url>
     <loc>https://www.northerndial.ca/artists/kkanji.html</loc>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.northerndial.ca/artists/kleo.html</loc>
     <priority>0.7</priority>
   </url>
   <url>
