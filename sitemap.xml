@@ -10204,4 +10204,16 @@
     <loc>https://www.northerndial.ca/tv.html</loc>
     <priority>0.6</priority>
   </url>
+  <url>
+    <loc>https://www.northerndial.ca/blog/sekawnee-snotty-nose-rez-kids-drezus-closing-2026-loud.html</loc>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.northerndial.ca/blog/montreal-right-now-kleo-basics-coleo.html</loc>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.northerndial.ca/blog/tobi-tree-of-life.html</loc>
+    <priority>0.7</priority>
+  </url>
 </urlset>
