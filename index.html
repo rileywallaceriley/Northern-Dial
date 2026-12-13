@@ -1314,25 +1314,35 @@ body#top .custom-player .nd-alexa-listening-command{font-family:'Roboto Condense
 }
 
 .home-top-grid .now-playing-text{overflow-wrap:anywhere}.home-top-grid .now-playing-text.nd-title-long{font-size:clamp(1.6rem,3vw,2.1rem)}.home-top-grid .now-playing-text.nd-title-xlong{font-size:clamp(1.35rem,2.4vw,1.7rem)}
-/* Mini wave test v2 (Riley Dec 13 2026): below artist, above buttons.
+/* Mini wave test v3 (Riley Dec 13 2026): below artist, above buttons.
    Desktop wave flexes with remaining player height, so long titles shrink it.
-   Mobile height is fixed so it can never balloon into an empty box. */
+   Mobile height is fixed so it can never balloon into an empty box.
+   nd-mix.js injects #nd-player-mix-add (+) and #nd-player-discover (brain)
+   after .player-info; they need explicit grid cells or auto-placement
+   strands them in separate columns with a huge gap between them. */
 .home-top-grid .custom-player{display:flex;flex-direction:column;min-height:0}
-.home-top-grid .player-controls{flex:1 1 auto;min-height:0;display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-rows:auto minmax(56px,1fr) auto;gap:16px 20px;align-items:center;align-content:stretch}
+.home-top-grid .player-controls{flex:1 1 auto;min-height:0;display:grid;grid-template-columns:auto minmax(0,1fr) auto auto auto;grid-template-rows:auto minmax(56px,1fr) auto;gap:16px 14px;align-items:center;align-content:stretch}
 .home-top-grid .player-controls>.play-pause-btn{grid-row:1;grid-column:1}
 .home-top-grid .player-controls>.player-info{grid-row:1;grid-column:2;min-width:0}
-.home-top-grid .player-controls>.volume-control{grid-row:1;grid-column:3}
+.home-top-grid .player-controls>#nd-player-mix-add{grid-row:1;grid-column:3;justify-self:center}
+.home-top-grid .player-controls>#nd-player-discover{grid-row:1;grid-column:4;justify-self:center}
+.home-top-grid .player-controls>.volume-control{grid-row:1;grid-column:5}
 .home-top-grid .player-actions{grid-row:3;grid-column:1/-1;display:flex;flex-wrap:wrap;gap:14px;align-items:center}
 .home-top-grid .nd-alexa-listening{flex:none;margin-top:18px;text-align:center}
 .nd-mini-wave{grid-row:2;grid-column:1/-1;height:100%;min-height:56px;border:2px solid rgba(204,51,51,.65);border-radius:8px;background:rgba(0,0,0,.38);overflow:hidden;position:relative}
 .nd-mini-wave canvas{display:block;width:100%;height:100%;position:absolute;inset:0}
 @media(max-width:640px){
-  .home-top-grid .player-controls{flex:none;display:grid;grid-template-columns:64px minmax(0,1fr);grid-template-rows:auto 52px auto auto;gap:14px 16px}
+  .home-top-grid .player-controls{flex:none;display:grid;grid-template-columns:64px minmax(0,1fr);grid-template-rows:auto 52px auto auto auto;gap:14px 16px}
   .home-top-grid .player-controls>.play-pause-btn{grid-row:1;grid-column:1;width:64px;height:64px}
   .home-top-grid .player-controls>.player-info{grid-row:1;grid-column:2}
   .nd-mini-wave{grid-row:2;grid-column:1/-1;height:52px;min-height:52px;max-height:52px}
-  .home-top-grid .player-actions{grid-row:3;grid-column:1/-1}
+  /* Visualizer + Meet the Artist share one line, equal halves. */
+  .home-top-grid .player-actions{grid-row:3;grid-column:1/-1;flex-wrap:nowrap;gap:10px;width:100%}
+  .home-top-grid .player-actions>.visualizer-btn,.home-top-grid .player-actions>.artist-profile-btn{flex:1 1 0;min-width:0;padding:12px 6px;font-size:.82rem;letter-spacing:.07em;text-align:center;justify-content:center;white-space:nowrap}
   .home-top-grid .player-controls>.volume-control{grid-row:4;grid-column:1/-1;min-width:0;width:100%}
+  /* Plus and brain as one tight pair, 12px apart, below the volume slider. */
+  .home-top-grid .player-controls>#nd-player-mix-add{grid-row:5;grid-column:1/-1;justify-self:start;align-self:center;margin:0}
+  .home-top-grid .player-controls>#nd-player-discover{grid-row:5;grid-column:1/-1;justify-self:start;align-self:center;margin:0 0 0 52px}
   .home-top-grid .nd-alexa-listening{margin-top:16px}
 }
 </style>
@@ -1838,7 +1848,7 @@ body#top .custom-player .nd-alexa-listening-command{font-family:'Roboto Condense
 
 </div>
 
-<script src="/homepage.js?v=20261213miniwave2"></script>
+<script src="/homepage.js?v=20261213miniwave3"></script>
 
 <script>
     // Match the blog archive's scroll-activated background treatment.

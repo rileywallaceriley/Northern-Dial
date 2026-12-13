@@ -541,18 +541,51 @@ const localAudio = document.getElementById('radioStream');
         const mctx = canvas.getContext('2d');
         if (!mctx) return;
         const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-        let raf = null, t = 0;
+        let timer = null, t = 0, lastTick = 0, wasPlaying = null;
+
+        // The real stream element can change hands after this script loads:
+        // top-level, nd-shell.js adopts #radioStream into the persistent
+        // player; framed, the parent owns it via NDPlayer. Re-resolve on
+        // every sync instead of trusting the element captured at load,
+        // which on iOS can be the suppressed local element (paused forever)
+        // while the shell stream is actually playing.
+        function currentAudios() {
+            const found = [];
+            const add = candidate => { if (candidate && !found.includes(candidate)) found.push(candidate); };
+            try { add(window.top && window.top.NDPlayer && window.top.NDPlayer.audio); } catch (_) {}
+            try { add(window.NDPlayer && window.NDPlayer.audio); } catch (_) {}
+            add(window.ND_SHARED_AUDIO);
+            add(audio);
+            add(localAudio);
+            return found;
+        }
+        function isPlaying() {
+            if (currentAudios().some(el => !el.paused && !el.ended)) return true;
+            // Button/status cover the connecting moment and any shell state
+            // where the audio element is not reachable from this document.
+            if (playPauseBtn.classList.contains('playing')) return true;
+            const status = (statusText.textContent || '').trim().toUpperCase();
+            return status.startsWith('LIVE NOW') || status.startsWith('CONNECTING');
+        }
         function size() {
             const r = canvas.parentElement.getBoundingClientRect();
             const dpr = Math.min(window.devicePixelRatio || 1, 2);
-            canvas.width = Math.max(1, Math.round(r.width * dpr));
-            canvas.height = Math.max(1, Math.round(r.height * dpr));
+            const w = Math.max(1, Math.round(r.width * dpr));
+            const h = Math.max(1, Math.round(r.height * dpr));
+            if (canvas.width !== w || canvas.height !== h) {
+                canvas.width = w;
+                canvas.height = h;
+                return true;
+            }
+            return false;
         }
         function draw(flat) {
             const w = canvas.width, h = canvas.height;
             if (!w || !h) return;
             mctx.clearRect(0, 0, w, h);
-            const scale = h / 360;
+            // Reduced motion: slow, shallow wave while playing rather than
+            // a dead flat line, which reads as broken (common on iOS).
+            const scale = (h / 360) * (reduceMotion.matches ? 0.5 : 1);
             mctx.lineWidth = Math.max(2, 2.5 * (window.devicePixelRatio || 1));
             mctx.strokeStyle = flat ? 'rgba(204,51,51,.55)' : '#C33';
             mctx.shadowBlur = flat ? 0 : 8;
@@ -571,13 +604,31 @@ const localAudio = document.getElementById('radioStream');
             mctx.stroke();
             mctx.shadowBlur = 0;
         }
-        function loop() { t++; draw(false); raf = requestAnimationFrame(loop); }
+        function tick() {
+            const now = performance.now();
+            const elapsed = lastTick ? Math.min(now - lastTick, 250) : 40;
+            lastTick = now;
+            // Advance by real elapsed time so the wave speed is the same
+            // whether the driver runs at 25fps or gets throttled on iOS.
+            t += (elapsed / 16.7) * (reduceMotion.matches ? 0.25 : 1);
+            if (!document.hidden) { size(); draw(false); }
+        }
         function sync() {
-            // Button state covers the persistent-shell player and the
-            // connecting moment before the stream's playing event lands.
-            const playing = ((!audio.paused && !audio.ended) || playPauseBtn.classList.contains('playing')) && !reduceMotion.matches;
-            if (playing && !raf) loop();
-            if (!playing) { if (raf) cancelAnimationFrame(raf); raf = null; draw(true); }
+            const playing = isPlaying();
+            const resized = size();
+            if (playing && !timer) {
+                lastTick = 0;
+                tick();
+                // Interval driver, not requestAnimationFrame alone: rAF can
+                // stall in the shell iframe / iOS Safari after the document
+                // has been hidden, leaving a flat line while audio plays.
+                timer = setInterval(tick, 40);
+            } else if (!playing && timer) {
+                clearInterval(timer);
+                timer = null;
+            }
+            if (!playing && (wasPlaying !== false || resized)) draw(true);
+            wasPlaying = playing;
         }
 
         // Long titles shrink so the wave keeps the remaining space.
@@ -588,16 +639,22 @@ const localAudio = document.getElementById('radioStream');
         };
         fitTitle();
         new MutationObserver(fitTitle).observe(songTitle, { childList: true, characterData: true, subtree: true });
-        size(); sync();
-        requestAnimationFrame(() => { size(); sync(); });
-        setTimeout(() => { size(); sync(); }, 350);
+        sync();
+        requestAnimationFrame(sync);
+        setTimeout(sync, 350);
         // Mobile Safari / shell player can miss or delay audio events;
         // a light poll keeps the wave honest with the button state.
-        setInterval(sync, 500);
-        playPauseBtn.addEventListener('click', () => setTimeout(sync, 60));
-        if ('ResizeObserver' in window) new ResizeObserver(() => { size(); if (!raf) draw(true); }).observe(canvas.parentElement);
-        window.addEventListener('resize', () => { size(); if (!raf) draw(true); });
-        ['playing','pause','ended','waiting'].forEach(e => audio.addEventListener(e, sync));
+        setInterval(sync, 300);
+        playPauseBtn.addEventListener('click', () => { sync(); setTimeout(sync, 60); setTimeout(sync, 400); });
+        new MutationObserver(sync).observe(playPauseBtn, { attributes: true, attributeFilter: ['class'] });
+        new MutationObserver(sync).observe(statusText, { childList: true, characterData: true, subtree: true });
+        if ('ResizeObserver' in window) new ResizeObserver(() => { if (size() && !timer) draw(true); }).observe(canvas.parentElement);
+        window.addEventListener('resize', () => { if (size() && !timer) draw(true); });
+        document.addEventListener('visibilitychange', sync);
+        ['play','playing','pause','ended','waiting'].forEach(e => {
+            audio.addEventListener(e, sync);
+            document.addEventListener(e, sync, true);
+        });
         if (reduceMotion.addEventListener) reduceMotion.addEventListener('change', sync);
     })();
 
