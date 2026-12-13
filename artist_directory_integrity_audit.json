@@ -1,16 +1,37 @@
 {
-  "directory_accordions": 1880,
+  "directory_accordions": 1882,
   "profile_backed_accordions": 1086,
-  "standalone_profile_files": 1314,
-  "issue_count": 2,
+  "standalone_profile_files": 1317,
+  "issue_count": 6,
   "issue_types": {
-    "orphan_back_anchor": 2
+    "missing_summary_name": 1,
+    "orphan_back_anchor": 5
   },
   "issues": [
+    {
+      "type": "missing_summary_name",
+      "artist": "(unknown)",
+      "detail": "Accordion has no parseable summary label"
+    },
+    {
+      "type": "orphan_back_anchor",
+      "artist": "coleo",
+      "detail": "../artists.html#artist-coleo"
+    },
     {
       "type": "orphan_back_anchor",
       "artist": "dyltwosix",
       "detail": "../artists.html#artist-dyltwosix"
+    },
+    {
+      "type": "orphan_back_anchor",
+      "artist": "k-riz",
+      "detail": "../artists.html#artist-k-riz"
+    },
+    {
+      "type": "orphan_back_anchor",
+      "artist": "kleo",
+      "detail": "../artists.html#artist-kleo"
     },
     {
       "type": "orphan_back_anchor",
