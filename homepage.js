@@ -532,6 +532,67 @@ const localAudio = document.getElementById('radioStream');
     }
 
 
+
+    // Mini wave in the homepage player: same simulated wave as the full
+    // visualizer (no analyser; stream CORS), scaled to the remaining space.
+    (() => {
+        const canvas = document.getElementById('miniWaveCanvas');
+        if (!canvas) return;
+        const mctx = canvas.getContext('2d');
+        if (!mctx) return;
+        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+        let raf = null, t = 0;
+        function size() {
+            const r = canvas.parentElement.getBoundingClientRect();
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+            canvas.width = Math.max(1, Math.round(r.width * dpr));
+            canvas.height = Math.max(1, Math.round(r.height * dpr));
+        }
+        function draw(flat) {
+            const w = canvas.width, h = canvas.height;
+            if (!w || !h) return;
+            mctx.clearRect(0, 0, w, h);
+            const scale = h / 360;
+            mctx.lineWidth = Math.max(2, 2.5 * (window.devicePixelRatio || 1));
+            mctx.strokeStyle = flat ? 'rgba(204,51,51,.55)' : '#C33';
+            mctx.shadowBlur = flat ? 0 : 8;
+            mctx.shadowColor = '#C33';
+            mctx.beginPath();
+            const points = 200;
+            for (let i = 0; i < points; i++) {
+                const x = (i / (points - 1)) * w;
+                const y = flat ? h / 2 : h / 2 + (
+                    Math.sin(t / 40 + i / 15) * 60 +
+                    Math.sin(t / 25 + i / 8) * 40 +
+                    Math.sin(t / 60 + i / 25) * 30 +
+                    Math.cos(t / 45 + i / 12) * 25) * scale;
+                i === 0 ? mctx.moveTo(x, y) : mctx.lineTo(x, y);
+            }
+            mctx.stroke();
+            mctx.shadowBlur = 0;
+        }
+        function loop() { t++; draw(false); raf = requestAnimationFrame(loop); }
+        function sync() {
+            const playing = !audio.paused && !audio.ended && !reduceMotion.matches;
+            if (playing && !raf) loop();
+            if (!playing) { if (raf) cancelAnimationFrame(raf); raf = null; draw(true); }
+        }
+
+        // Long titles shrink so the wave keeps the remaining space.
+        const fitTitle = () => {
+            const n = (songTitle.textContent || '').trim().length;
+            songTitle.classList.toggle('nd-title-long', n > 26 && n <= 44);
+            songTitle.classList.toggle('nd-title-xlong', n > 44);
+        };
+        fitTitle();
+        new MutationObserver(fitTitle).observe(songTitle, { childList: true, characterData: true, subtree: true });
+        size(); sync();
+        if ('ResizeObserver' in window) new ResizeObserver(() => { size(); if (!raf) draw(true); }).observe(canvas.parentElement);
+        window.addEventListener('resize', () => { size(); if (!raf) draw(true); });
+        ['playing','pause','ended','waiting'].forEach(e => audio.addEventListener(e, sync));
+        if (reduceMotion.addEventListener) reduceMotion.addEventListener('change', sync);
+    })();
+
     // Simple Animated Visualizer (no real audio analysis - avoids CORS issues)
     let animationId;
     let currentStyle = 'wave';

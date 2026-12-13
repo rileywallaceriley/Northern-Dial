@@ -1312,6 +1312,15 @@ body#top .custom-player .nd-alexa-listening-command{font-family:'Roboto Condense
   .nd-dial-column{height:auto;min-height:0}
   .nd-grid-tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:14px}
 }
+
+.home-top-grid .now-playing-text{overflow-wrap:anywhere}.home-top-grid .now-playing-text.nd-title-long{font-size:clamp(1.6rem,3vw,2.1rem)}.home-top-grid .now-playing-text.nd-title-xlong{font-size:clamp(1.35rem,2.4vw,1.7rem)}
+/* Mini wave test (Riley Dec 13 2026): fills player space below Alexa. */
+.home-top-grid .custom-player{display:flex;flex-direction:column;min-height:0}
+.home-top-grid .player-controls{flex:none}
+.home-top-grid .nd-alexa-listening{flex:none;margin-top:18px;text-align:center}
+.nd-mini-wave{flex:1 1 auto;min-height:64px;margin-top:18px;border:2px solid rgba(204,51,51,.65);border-radius:8px;background:rgba(0,0,0,.38);overflow:hidden;position:relative}
+.nd-mini-wave canvas{display:block;width:100%;height:100%;position:absolute;inset:0}
+@media(max-width:640px){.nd-mini-wave{flex:none;height:76px;min-height:76px;margin-top:16px}.home-top-grid .nd-alexa-listening{margin-top:16px}}
 </style>
 </head>
 <body id="top">
@@ -1353,6 +1362,7 @@ body#top .custom-player .nd-alexa-listening-command{font-family:'Roboto Condense
             <span class="nd-alexa-listening-label">Now on Alexa</span>
             <span class="nd-alexa-listening-command">“Alexa, play Northern Dial Radio.”</span>
         </div>
+        <div class="nd-mini-wave" aria-hidden="true"><canvas id="miniWaveCanvas"></canvas></div>
     </div>
     <audio id="radioStream" preload="none">
         <source src="https://a10.asurahosting.com:7220/radio.mp3" type="audio/mpeg">
@@ -1812,7 +1822,7 @@ body#top .custom-player .nd-alexa-listening-command{font-family:'Roboto Condense
 
 </div>
 
-<script src="/homepage.js?v=20261208garagevelvet"></script>
+<script src="/homepage.js?v=20261213miniwave"></script>
 
 <script>
     // Match the blog archive's scroll-activated background treatment.
