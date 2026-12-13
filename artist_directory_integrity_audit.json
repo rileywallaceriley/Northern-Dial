@@ -1,17 +1,22 @@
 {
   "directory_accordions": 1883,
   "profile_backed_accordions": 1086,
-  "standalone_profile_files": 1317,
-  "issue_count": 6,
+  "standalone_profile_files": 1318,
+  "issue_count": 7,
   "issue_types": {
     "missing_summary_name": 1,
-    "orphan_back_anchor": 5
+    "orphan_back_anchor": 6
   },
   "issues": [
     {
       "type": "missing_summary_name",
       "artist": "(unknown)",
       "detail": "Accordion has no parseable summary label"
+    },
+    {
+      "type": "orphan_back_anchor",
+      "artist": "basics",
+      "detail": "../artists.html#artist-basics"
     },
     {
       "type": "orphan_back_anchor",
