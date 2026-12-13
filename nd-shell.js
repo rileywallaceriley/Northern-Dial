@@ -353,8 +353,16 @@
       audio = document.createElement('audio');
       audio.id = 'ndPersistentAudio';
       audio.preload = 'none';
+      // CORS mode must be set before src so the stream can be routed through
+      // a WebAudio gain node on iOS (see setVolume below). The stream host
+      // returns Access-Control-Allow-Origin for northerndial.ca.
+      audio.crossOrigin = 'anonymous';
       audio.src = streamUrl;
       audio.volume = 0.7;
+    } else if (!audio.crossOrigin && audio.paused && audio.readyState === 0) {
+      // Adopted homepage element that has not loaded yet: safe to switch to
+      // CORS mode now, before first play.
+      audio.crossOrigin = 'anonymous';
     }
     window.ND_SHARED_AUDIO = audio;
     audio.classList.add('nd-persistent-audio');
@@ -398,6 +406,58 @@
     let latestNowPlayingData = null;
     let playRequestPending = false;
 
+    // iOS Safari ignores HTMLMediaElement.volume (hardware buttons only), so
+    // the homepage slider did nothing on iPhone. On iOS, route the stream
+    // through a WebAudio GainNode instead, engaged lazily the first time the
+    // slider moves so untouched sessions keep plain background playback.
+    const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+      (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    let desiredVolume = 0.7;
+    let gainContext = null;
+    let gainNode = null;
+    function ensureGainNode() {
+      if (gainNode) {
+        if (gainContext && gainContext.state === 'suspended') gainContext.resume().catch(() => {});
+        return true;
+      }
+      // Only reroute a CORS-mode element; a non-CORS stream through
+      // MediaElementSource would be silenced by the browser.
+      if (!isIOS || audio.crossOrigin !== 'anonymous') return false;
+      try {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return false;
+        gainContext = new AC();
+        const source = gainContext.createMediaElementSource(audio);
+        gainNode = gainContext.createGain();
+        gainNode.gain.value = desiredVolume;
+        source.connect(gainNode);
+        gainNode.connect(gainContext.destination);
+        if (gainContext.state === 'suspended') gainContext.resume().catch(() => {});
+        return true;
+      } catch (_) {
+        gainContext = null;
+        gainNode = null;
+        return false;
+      }
+    }
+    function applyVolume(value) {
+      desiredVolume = Math.max(0, Math.min(1, Number(value) || 0));
+      audio.volume = desiredVolume;
+      if (ensureGainNode() && gainNode) {
+        try { gainNode.gain.setTargetAtTime(desiredVolume, gainContext.currentTime, 0.03); }
+        catch (_) { gainNode.gain.value = desiredVolume; }
+      }
+    }
+    // iOS can suspend the context when the screen locks; resume on return.
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden && gainContext && gainContext.state === 'suspended' && !audio.paused) {
+        gainContext.resume().catch(() => {});
+      }
+    });
+    audio.addEventListener('playing', () => {
+      if (gainContext && gainContext.state === 'suspended') gainContext.resume().catch(() => {});
+    });
+
     // One stream per top-level Northern Dial session. Framed pages can use
     // this API instead of creating/controlling their own audio element.
     window.NDPlayer = {
@@ -414,9 +474,8 @@
         audio.pause();
         renderPlaybackState();
       },
-      setVolume: (value) => {
-        audio.volume = Math.max(0, Math.min(1, Number(value) || 0));
-      },
+      setVolume: applyVolume,
+      getVolume: () => desiredVolume,
       isPlaying: () => !audio.paused && !audio.ended
     };
 
@@ -793,11 +852,11 @@
           const control = event.target.closest && event.target.closest('#volumeSlider');
           if (!control) return;
           event.stopImmediatePropagation();
-          audio.volume = Math.max(0, Math.min(1, Number(control.value) / 100));
+          applyVolume(Number(control.value) / 100);
         }, true);
 
         const childVolume = childDocument.getElementById('volumeSlider');
-        if (childVolume) childVolume.value = Math.round(audio.volume * 100);
+        if (childVolume) childVolume.value = Math.round(desiredVolume * 100);
       }
 
       childDocument.addEventListener('click', (event) => {

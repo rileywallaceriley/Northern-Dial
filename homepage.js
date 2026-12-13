@@ -107,7 +107,10 @@ const localAudio = document.getElementById('radioStream');
 
     if (!persistentController) audio.volume = 0.7;
     if (persistentController && volumeSlider) {
-        volumeSlider.value = Math.round(audio.volume * 100);
+        // audio.volume always reads 1 on iOS; ask the shell for the real level.
+        const level = typeof persistentController.getVolume === 'function'
+            ? persistentController.getVolume() : audio.volume;
+        volumeSlider.value = Math.round(level * 100);
     }
 
     function updateMediaSession(title, artist) {
