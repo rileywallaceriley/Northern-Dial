@@ -168,18 +168,29 @@ const localAudio = document.getElementById('radioStream');
             }
             if (!audio.paused && audio.readyState >= 2) finish(resolve);
         });
-        if (audio.error || audio.networkState === 3) {
+        const resetSource = plain => {
             try { audio.pause(); } catch (_) {}
+            if (plain) {
+                // iOS Safari can reject the CORS-mode Icecast stream
+                // outright while desktop plays fine; recover with a
+                // plain non-CORS source, as before Dec 13.
+                try { audio.removeAttribute('crossorigin'); } catch (_) {}
+                try { audio.crossOrigin = null; } catch (_) {}
+            }
             audio.src = streamUrl + '?nd=' + Date.now();
             audio.load();
-        }
+        };
+        if (audio.error || audio.networkState === 3) resetSource(false);
         try {
             await attempt(9000);
         } catch (_) {
-            try { audio.pause(); } catch (_) {}
-            audio.src = streamUrl + '?nd=' + Date.now();
-            audio.load();
-            await attempt(12000);
+            resetSource(true);
+            try {
+                await attempt(12000);
+            } catch (_) {
+                resetSource(true);
+                await attempt(12000);
+            }
         }
     }
 
@@ -336,6 +347,10 @@ const localAudio = document.getElementById('radioStream');
     });
 
     audio.addEventListener('error', function() {
+        if (homepagePlayPending) {
+            statusText.textContent = 'CONNECTING…';
+            return;
+        }
         statusText.textContent = 'CONNECTION ERROR';
         playPauseBtn.classList.remove('playing');
     });

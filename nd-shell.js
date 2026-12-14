@@ -298,7 +298,9 @@
 
   function registerServiceWorker() {
     if (!('serviceWorker' in navigator) || window.self !== window.top) return;
-    navigator.serviceWorker.register('/service-worker.js').catch(() => {});
+    navigator.serviceWorker.register('/service-worker.js', { updateViaCache: 'none' })
+      .then((registration) => registration.update())
+      .catch(() => {});
   }
 
   function loadI18n() {
@@ -492,8 +494,20 @@
         if (!audio.paused && audio.readyState >= 2) finish(resolve);
       });
     }
-    function resetStreamSource() {
+    function resetStreamSource(plain) {
       try { audio.pause(); } catch (_) {}
+      if (plain) {
+        // iOS Safari can reject the CORS-mode Icecast stream outright
+        // (CONNECTION ERROR on iPhone/iPad while desktop plays fine),
+        // which arrived with the Dec 13 crossorigin change for the
+        // WebAudio volume gain. A plain, non-CORS source is how the
+        // stream played on iOS before that change, so recovery drops
+        // CORS mode rather than retrying the same failing mode. The
+        // gain node, if already built, keeps working; if it was never
+        // built, ensureGainNode stays off and hardware volume rules.
+        try { audio.removeAttribute('crossorigin'); } catch (_) {}
+        try { audio.crossOrigin = null; } catch (_) {}
+      }
       audio.src = streamUrl + '?nd=' + Date.now();
       audio.load();
     }
@@ -501,12 +515,17 @@
       userWantsPlayback = true;
       enforceSingleAudio();
       // Dead element from a previous failed attempt: go straight fresh.
-      if (audio.error || audio.networkState === 3) resetStreamSource();
+      if (audio.error || audio.networkState === 3) resetStreamSource(false);
       try {
         await attemptPlay(9000);
       } catch (_) {
-        resetStreamSource();
-        await attemptPlay(12000);
+        resetStreamSource(true);
+        try {
+          await attemptPlay(12000);
+        } catch (_) {
+          resetStreamSource(true);
+          await attemptPlay(12000);
+        }
       }
       renderPlaybackState();
     }
@@ -765,7 +784,11 @@
       if (shellMode && userWantsPlayback) scheduleResume();
     });
     audio.addEventListener('error', () => {
-      statusText.textContent = 'Northern Dial · Connection error';
+      // A failed first attempt is recovered inside playWithRecovery;
+      // do not flash a connection error while that retry is running.
+      statusText.textContent = playRequestPending
+        ? 'Northern Dial · Connecting'
+        : 'Northern Dial · Connection error';
       renderPlaybackState();
     });
 

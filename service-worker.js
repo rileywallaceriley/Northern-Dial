@@ -1,4 +1,4 @@
-const VERSION = 'v18';
+const VERSION = 'v19';
 const STATIC_CACHE = `northern-dial-static-${VERSION}`;
 const PAGE_CACHE = `northern-dial-pages-${VERSION}`;
 const IMAGE_CACHE = `northern-dial-images-${VERSION}`;
@@ -61,6 +61,19 @@ self.addEventListener('activate', event => {
   );
 });
 
+function offlineResponse() {
+  return new Response(
+    '<!doctype html><html lang="en"><head><meta charset="utf-8">' +
+    '<meta name="viewport" content="width=device-width, initial-scale=1">' +
+    '<title>Northern Dial</title></head><body style="font-family:sans-serif;' +
+    'background:#1a1a1a;color:#fff;text-align:center;padding:48px 20px">' +
+    '<h1>Northern Dial</h1><p>Connection hiccup. Tap to try again.</p>' +
+    '<p><a href="/" style="color:#ff6666;font-size:20px">Reload Northern Dial</a></p>' +
+    '</body></html>',
+    { status: 503, headers: { 'Content-Type': 'text/html; charset=utf-8' } }
+  );
+}
+
 async function networkFirst(request, cacheName, fetchOptions = {}) {
   const cache = await caches.open(cacheName);
 
@@ -71,6 +84,17 @@ async function networkFirst(request, cacheName, fetchOptions = {}) {
     }
     return response;
   } catch (error) {
+    // iOS Safari can fail a service-worker fetch that carries cache
+    // options even while the network itself is fine, which surfaced
+    // as a browser connection error on iPhone/iPad only. Retry the
+    // plain request before giving up to cache.
+    try {
+      const response = await fetch(request);
+      if (response && response.ok) {
+        cache.put(request, response.clone());
+      }
+      return response;
+    } catch (_) {}
     const cached = await cache.match(request);
     if (cached) return cached;
     throw error;
@@ -155,7 +179,10 @@ self.addEventListener('fetch', event => {
   if (request.headers.has('range')) return;
 
   if (request.mode === 'navigate' && url.pathname.endsWith('/discover.html')) {
-    event.respondWith(networkFirst(request, PAGE_CACHE, {cache:'no-store'}));
+    event.respondWith(
+      networkFirst(request, PAGE_CACHE, {cache:'no-store'})
+        .catch(async () => (await caches.match(request)) || offlineResponse())
+    );
     return;
   }
 
@@ -167,15 +194,20 @@ self.addEventListener('fetch', event => {
   if (request.mode === 'navigate' && url.origin === self.location.origin &&
       (['/blog', '/blog/', '/blog/index.html', '/', '/index.html'].includes(url.pathname) ||
        (url.pathname.startsWith('/features/') && url.pathname.endsWith('.html')))) {
-    event.respondWith(networkFirst(request, PAGE_CACHE, {cache: 'no-store'}));
+    event.respondWith(
+      networkFirst(request, PAGE_CACHE, {cache: 'no-store'})
+        .catch(async () => (await caches.match(request)) || offlineResponse())
+    );
     return;
   }
 
   if (request.mode === 'navigate') {
     event.respondWith(
       navigationRace(request, event.preloadResponse, PAGE_CACHE, 350, event)
-        .catch(() => caches.match(request))
-        .catch(() => caches.match('./index.html'))
+        .then(async (response) => response || (await caches.match(request)) ||
+          (await caches.match('./index.html')) || offlineResponse())
+        .catch(async () => (await caches.match(request)) ||
+          (await caches.match('./index.html')) || offlineResponse())
     );
     return;
   }
@@ -198,7 +230,7 @@ self.addEventListener('fetch', event => {
   if (CSS_EXTENSIONS.test(url.pathname)) {
     event.respondWith(
       networkFirst(request, STATIC_CACHE, { cache: 'no-store' })
-        .catch(() => caches.match(request))
+        .catch(async () => (await caches.match(request)) || fetch(request))
     );
     return;
   }
@@ -208,7 +240,7 @@ self.addEventListener('fetch', event => {
   if (['/nd-shell.js','/discover.js','/discover-engine.js'].includes(url.pathname)) {
     event.respondWith(
       networkFirst(request, STATIC_CACHE, { cache: 'no-store' })
-        .catch(() => caches.match(request))
+        .catch(async () => (await caches.match(request)) || fetch(request))
     );
     return;
   }
