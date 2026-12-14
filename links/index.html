@@ -37,8 +37,9 @@ a{color:inherit}
 .foot{text-align:center;margin-top:26px;color:#fff;font-family:'Oswald',sans-serif;font-weight:700;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;text-shadow:0 1px 6px rgba(0,0,0,.35)}
 .foot a{color:#fff}
 </style>
-  <link rel="stylesheet" href="/nd-shell.css?v=20260907b">
-  <link rel="stylesheet" href="/nd-banner.css?v=20260914a">
+  <!-- Standalone link-in-bio page: no nd-shell/nd-banner. The shell injects
+       its own banner and menu above this page's banner, and its persistent
+       player kills this page's audio element on play. -->
 </head>
 <body>
 <main class="wrap">
@@ -54,7 +55,7 @@ a{color:inherit}
 <p class="title" id="npTitle">Northern Dial Radio</p>
 <p class="artist" id="npArtist">All Killer, All CanCon</p>
 </div>
-<audio id="stream" preload="none" playsinline src="https://a10.asurahosting.com:7220/radio.mp3"></audio>
+<audio id="stream" preload="none" playsinline webkit-playsinline src="https://a10.asurahosting.com:7220/radio.mp3"></audio>
 </section>
 
 <nav class="boxes" aria-label="Northern Dial links">
@@ -68,22 +69,44 @@ a{color:inherit}
 </main>
 <script>
 (function(){
-  var audio=document.getElementById('stream'),btn=document.getElementById('playBtn'),icon=document.getElementById('playIcon'),status=document.getElementById('npStatus'),wantPlay=false;
-  function connecting(){status.textContent='Connecting…';icon.innerHTML='<span class="spin"></span>';btn.setAttribute('aria-busy','true');btn.setAttribute('aria-label','Connecting to Northern Dial live');}
+  var STREAM='https://a10.asurahosting.com:7220/radio.mp3';
+  var audio=document.getElementById('stream'),btn=document.getElementById('playBtn'),icon=document.getElementById('playIcon'),status=document.getElementById('npStatus');
+  var wantPlay=false,attempts=0,timer=null,gen=0;
+  function connecting(){status.textContent='Connecting\u2026';icon.innerHTML='<span class="spin"></span>';btn.setAttribute('aria-busy','true');btn.setAttribute('aria-label','Connecting to Northern Dial live');}
   function playing(){status.textContent='Playing';icon.innerHTML='&#10074;&#10074;';btn.removeAttribute('aria-busy');btn.setAttribute('aria-label','Pause Northern Dial live');}
   function paused(){status.textContent='Paused';icon.innerHTML='&#9654;';btn.removeAttribute('aria-busy');btn.setAttribute('aria-label','Play Northern Dial live');}
   function retry(){wantPlay=false;status.textContent='Tap to retry';icon.innerHTML='&#9654;';btn.removeAttribute('aria-busy');btn.setAttribute('aria-label','Retry Northern Dial live');}
+  function clearTimer(){if(timer){clearTimeout(timer);timer=null;}}
+  function fail(g){
+    if(!wantPlay||g!==gen)return;
+    clearTimer();
+    if(attempts<1){attempts++;attempt(true);return;}
+    retry();
+  }
+  function attempt(fresh){
+    var g=++gen;
+    connecting();
+    if(fresh){try{audio.pause();}catch(e){} audio.src=STREAM+'?nd='+Date.now(); audio.load();}
+    clearTimer();
+    timer=setTimeout(function(){if(wantPlay&&audio.paused)fail(g);},10000);
+    var p;
+    try{p=audio.play();}catch(e){fail(g);return;}
+    if(p&&p.catch)p.catch(function(){fail(g);});
+  }
   btn.addEventListener('click',function(){
-    if(wantPlay&&!audio.paused){wantPlay=false;audio.pause();return;}
-    wantPlay=true;connecting();
-    var p=audio.play();
-    if(p&&p.catch)p.catch(retry);
+    if(wantPlay&&!audio.paused){wantPlay=false;gen++;clearTimer();audio.pause();paused();return;}
+    wantPlay=true;attempts=0;attempt(false);
   });
-  audio.addEventListener('playing',playing);
+  audio.addEventListener('playing',function(){clearTimer();attempts=0;if(wantPlay)playing();});
   audio.addEventListener('waiting',function(){if(wantPlay)connecting();});
-  audio.addEventListener('stalled',function(){if(wantPlay)connecting();});
+  audio.addEventListener('stalled',function(){
+    if(!wantPlay)return;
+    connecting();
+    clearTimer();
+    var g=gen;
+    timer=setTimeout(function(){if(wantPlay&&audio.paused)fail(g);},12000);
+  });
   audio.addEventListener('pause',function(){if(!wantPlay)paused();});
-  audio.addEventListener('error',retry,true);
   function update(){
     fetch('https://a10.asurahosting.com/api/nowplaying/491',{cache:'no-store'})
       .then(function(r){return r.json();})
@@ -91,11 +114,15 @@ a{color:inherit}
         var s=d&&d.now_playing&&d.now_playing.song;
         if(s&&s.title){document.getElementById('npTitle').textContent=s.title;}
         if(s&&s.artist){document.getElementById('npArtist').textContent=s.artist;}
+        try{
+          if('mediaSession' in navigator&&s&&s.title){
+            navigator.mediaSession.metadata=new MediaMetadata({title:s.title,artist:s.artist||'Northern Dial',album:'Northern Dial Radio'});
+          }
+        }catch(e){}
       }).catch(function(){});
   }
   update();setInterval(update,20000);
 })();
 </script>
-  <script src="/nd-shell.js?v=20260907b" defer></script>
 </body>
 </html>
