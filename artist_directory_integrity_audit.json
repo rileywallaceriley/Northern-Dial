@@ -1,11 +1,11 @@
 {
   "directory_accordions": 1883,
   "profile_backed_accordions": 1086,
-  "standalone_profile_files": 1318,
-  "issue_count": 7,
+  "standalone_profile_files": 1319,
+  "issue_count": 8,
   "issue_types": {
     "missing_summary_name": 1,
-    "orphan_back_anchor": 6
+    "orphan_back_anchor": 7
   },
   "issues": [
     {
@@ -42,6 +42,11 @@
       "type": "orphan_back_anchor",
       "artist": "mic-boogie",
       "detail": "../artists.html#artist-mic-boogie"
+    },
+    {
+      "type": "orphan_back_anchor",
+      "artist": "shreez",
+      "detail": "../artists.html#artist-shreez"
     }
   ]
 }
