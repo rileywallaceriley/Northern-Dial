@@ -458,17 +458,65 @@
       if (gainContext && gainContext.state === 'suspended') gainContext.resume().catch(() => {});
     });
 
+    // Self-healing play (Riley Dec 13, 2026: player doesn't connect).
+    // A bare audio.play() can hang forever on iOS with a stale element,
+    // a suspended gain context, or a dead source, leaving CONNECTING up
+    // and every later tap ignored. Wait for real playback, and on
+    // rejection, error, or timeout retry once from a fresh stream URL.
+    function attemptPlay(timeoutMs) {
+      return new Promise((resolve, reject) => {
+        let settled = false;
+        const finish = (fn, value) => {
+          if (settled) return;
+          settled = true;
+          clearTimeout(timer);
+          audio.removeEventListener('playing', onPlaying);
+          audio.removeEventListener('error', onError);
+          fn(value);
+        };
+        const onPlaying = () => finish(resolve);
+        const onError = () => finish(reject, new Error('Stream error'));
+        const timer = setTimeout(() => {
+          if (!audio.paused && audio.readyState >= 2) finish(resolve);
+          else finish(reject, new Error('Stream did not start'));
+        }, timeoutMs);
+        audio.addEventListener('playing', onPlaying);
+        audio.addEventListener('error', onError);
+        if (gainContext && gainContext.state !== 'running') {
+          gainContext.resume().catch(() => {});
+        }
+        const playPromise = audio.play();
+        if (playPromise && playPromise.catch) {
+          playPromise.catch(error => finish(reject, error));
+        }
+        if (!audio.paused && audio.readyState >= 2) finish(resolve);
+      });
+    }
+    function resetStreamSource() {
+      try { audio.pause(); } catch (_) {}
+      audio.src = streamUrl + '?nd=' + Date.now();
+      audio.load();
+    }
+    async function playWithRecovery() {
+      userWantsPlayback = true;
+      enforceSingleAudio();
+      // Dead element from a previous failed attempt: go straight fresh.
+      if (audio.error || audio.networkState === 3) resetStreamSource();
+      try {
+        await attemptPlay(9000);
+      } catch (_) {
+        resetStreamSource();
+        await attemptPlay(12000);
+      }
+      renderPlaybackState();
+    }
+
     // One stream per top-level Northern Dial session. Framed pages can use
     // this API instead of creating/controlling their own audio element.
     window.NDPlayer = {
       audio,
       discoverArtist,
-      play: async () => {
-        userWantsPlayback = true;
-        enforceSingleAudio();
-        await audio.play();
-        renderPlaybackState();
-      },
+      play: playWithRecovery,
       pause: () => {
         userWantsPlayback = false;
         audio.pause();
@@ -549,8 +597,7 @@
         resumeTimer = null;
       }
       try {
-        await audio.play();
-        renderPlaybackState();
+        await playWithRecovery();
       } catch (_) {
         statusText.textContent = 'Northern Dial · Tap play to resume';
       }
@@ -628,9 +675,7 @@
           artwork: [{ src: LOGO, sizes: '512x512', type: 'image/png' }]
         });
         navigator.mediaSession.setActionHandler('play', () => {
-          userWantsPlayback = true;
-          enforceSingleAudio();
-          audio.play();
+          playWithRecovery().catch(() => {});
         });
         navigator.mediaSession.setActionHandler('pause', () => {
           userWantsPlayback = false;
@@ -690,7 +735,7 @@
           playButton.setAttribute('aria-busy', 'true');
           statusText.textContent = 'Northern Dial · Connecting';
 
-          await audio.play();
+          await playWithRecovery();
         } else {
           userWantsPlayback = false;
           audio.pause();
@@ -837,9 +882,7 @@
 
           try {
             if (audio.paused || audio.ended) {
-              userWantsPlayback = true;
-              enforceSingleAudio();
-              await audio.play();
+              await playWithRecovery();
             } else {
               userWantsPlayback = false;
               audio.pause();

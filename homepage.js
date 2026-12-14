@@ -129,11 +129,67 @@ const localAudio = document.getElementById('radioStream');
         }
     }
 
+    // The shell loads after this script top-level, so the controller
+    // captured above is null on the homepage even though NDPlayer exists
+    // by tap time. Look it up live so taps get the shell's self-healing
+    // play (fresh-source retry) and iOS gain-node volume.
+    function liveController() {
+        if (persistentController) return persistentController;
+        try {
+            if (window.NDPlayer && window.NDPlayer.audio) return window.NDPlayer;
+        } catch (_) {}
+        return null;
+    }
+
+    // Fallback if the shell never loaded: same recovery, local element.
+    async function localPlayWithRecovery() {
+        const streamUrl = 'https://a10.asurahosting.com:7220/radio.mp3';
+        const attempt = timeoutMs => new Promise((resolve, reject) => {
+            let settled = false;
+            const finish = (fn, value) => {
+                if (settled) return;
+                settled = true;
+                clearTimeout(timer);
+                audio.removeEventListener('playing', onPlaying);
+                audio.removeEventListener('error', onError);
+                fn(value);
+            };
+            const onPlaying = () => finish(resolve);
+            const onError = () => finish(reject, new Error('Stream error'));
+            const timer = setTimeout(() => {
+                if (!audio.paused && audio.readyState >= 2) finish(resolve);
+                else finish(reject, new Error('Stream did not start'));
+            }, timeoutMs);
+            audio.addEventListener('playing', onPlaying);
+            audio.addEventListener('error', onError);
+            const playPromise = audio.play();
+            if (playPromise && playPromise.catch) {
+                playPromise.catch(error => finish(reject, error));
+            }
+            if (!audio.paused && audio.readyState >= 2) finish(resolve);
+        });
+        if (audio.error || audio.networkState === 3) {
+            try { audio.pause(); } catch (_) {}
+            audio.src = streamUrl + '?nd=' + Date.now();
+            audio.load();
+        }
+        try {
+            await attempt(9000);
+        } catch (_) {
+            try { audio.pause(); } catch (_) {}
+            audio.src = streamUrl + '?nd=' + Date.now();
+            audio.load();
+            await attempt(12000);
+        }
+    }
+
     playPauseBtn.addEventListener('click', async function() {
         if (homepagePlayPending) return;
 
+        const controller = liveController();
+        const targetAudio = controller ? controller.audio : audio;
         try {
-            if (audio.paused || audio.ended) {
+            if (targetAudio.paused || targetAudio.ended) {
                 homepagePlayPending = true;
 
                 // Make the first tap feel immediate while iOS opens the live stream.
@@ -141,10 +197,10 @@ const localAudio = document.getElementById('radioStream');
                 playPauseBtn.setAttribute('aria-busy', 'true');
                 statusText.textContent = 'CONNECTING…';
 
-                if (persistentController) await persistentController.play();
-                else await audio.play();
+                if (controller) await controller.play();
+                else await localPlayWithRecovery();
             } else {
-                if (persistentController) persistentController.pause();
+                if (controller) controller.pause();
                 else audio.pause();
             }
         } catch (_) {
@@ -159,7 +215,8 @@ const localAudio = document.getElementById('radioStream');
 
     volumeSlider.addEventListener('input', function() {
         const value = this.value / 100;
-        if (persistentController) persistentController.setVolume(value);
+        const controller = liveController();
+        if (controller) controller.setVolume(value);
         else audio.volume = value;
     });
 
