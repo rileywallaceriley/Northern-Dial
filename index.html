@@ -1316,8 +1316,8 @@ body#top .custom-player .nd-alexa-listening-command{font-family:'Roboto Condense
 .home-top-grid .now-playing-text{overflow-wrap:anywhere}.home-top-grid .now-playing-text.nd-title-long{font-size:clamp(1.6rem,3vw,2.1rem)}.home-top-grid .now-playing-text.nd-title-xlong{font-size:clamp(1.35rem,2.4vw,1.7rem)}
 /* Mini wave (Riley Dec 13 2026): below artist, above buttons.
    Desktop wave flexes with remaining player height, so long titles shrink it.
-   Tablet portrait gets it back too (fixed height) now that the speed fix
-   landed; phone (<=640px) stays without it.
+   Tablet portrait and phone get it back too (fixed taller height) now
+   that the speed fix landed; full speed everywhere.
    nd-mix.js injects #nd-player-mix-add (+) and #nd-player-discover (brain)
    after .player-info; they need explicit grid cells or auto-placement
    strands them in separate columns with a huge gap between them. */
@@ -1333,17 +1333,18 @@ body#top .custom-player .nd-alexa-listening-command{font-family:'Roboto Condense
 .nd-mini-wave{grid-row:2;grid-column:1/-1;height:100%;min-height:56px;border:2px solid rgba(204,51,51,.65);border-radius:8px;background:rgba(0,0,0,.38);overflow:hidden;position:relative}
 .nd-mini-wave canvas{display:block;width:100%;height:100%;position:absolute;inset:0}
 @media(max-width:640px){
-  .home-top-grid .player-controls{flex:none;display:grid;grid-template-columns:64px minmax(0,1fr);grid-template-rows:auto auto auto auto;gap:14px 16px}
+  .home-top-grid .player-controls{flex:none;display:grid;grid-template-columns:64px minmax(0,1fr);grid-template-rows:auto 110px auto auto auto;gap:14px 16px}
   .home-top-grid .player-controls>.play-pause-btn{grid-row:1;grid-column:1;width:64px;height:64px}
   .home-top-grid .player-controls>.player-info{grid-row:1;grid-column:2}
-  .nd-mini-wave{display:none}
+  /* Mini wave back on phone, taller like iPad portrait. */
+  .nd-mini-wave{display:block;grid-row:2;grid-column:1/-1;height:110px;min-height:110px}
   /* Visualizer + Meet the Artist share one line, equal halves. */
-  .home-top-grid .player-actions{grid-row:2;grid-column:1/-1;flex-wrap:nowrap;gap:10px;width:100%}
+  .home-top-grid .player-actions{grid-row:3;grid-column:1/-1;flex-wrap:nowrap;gap:10px;width:100%}
   .home-top-grid .player-actions>.visualizer-btn,.home-top-grid .player-actions>.artist-profile-btn{flex:1 1 0;min-width:0;padding:12px 6px;font-size:.82rem;letter-spacing:.07em;text-align:center;justify-content:center;white-space:nowrap}
-  .home-top-grid .player-controls>.volume-control{grid-row:3;grid-column:1/-1;min-width:0;width:100%}
+  .home-top-grid .player-controls>.volume-control{grid-row:4;grid-column:1/-1;min-width:0;width:100%}
   /* Plus and brain as one tight pair, 12px apart, below the volume slider. */
-  .home-top-grid .player-controls>#nd-player-mix-add{grid-row:4;grid-column:1/-1;justify-self:start;align-self:center;margin:0}
-  .home-top-grid .player-controls>#nd-player-discover{grid-row:4;grid-column:1/-1;justify-self:start;align-self:center;margin:0 0 0 52px}
+  .home-top-grid .player-controls>#nd-player-mix-add{grid-row:5;grid-column:1/-1;justify-self:start;align-self:center;margin:0}
+  .home-top-grid .player-controls>#nd-player-discover{grid-row:5;grid-column:1/-1;justify-self:start;align-self:center;margin:0 0 0 52px}
   .home-top-grid .nd-alexa-listening{margin-top:16px}
 }
 /* iPad/tablet portrait (Riley Dec 13 2026): the desktop 2fr/1fr split
@@ -1873,7 +1874,7 @@ body#top .custom-player .nd-alexa-listening-command{font-family:'Roboto Condense
 
 </div>
 
-<script src="/homepage.js?v=20261213portraitwave"></script>
+<script src="/homepage.js?v=20261213mobilewave"></script>
 
 <script>
     // Match the blog archive's scroll-activated background treatment.

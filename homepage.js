@@ -544,10 +544,8 @@ const localAudio = document.getElementById('radioStream');
         const mctx = canvas.getContext('2d');
         if (!mctx) return;
         const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-        // Wave off on phone only (Riley Dec 13 2026): display:none there;
-        // do not run its timer/drawing either. Tablet portrait, tablet
-        // landscape and desktop all keep the wave.
-        const mobileWaveOff = window.matchMedia('(max-width: 640px)');
+        // Wave on everywhere (Riley Dec 13 2026): phone reinstated taller
+        // like iPad portrait, same full-speed elapsed-time driver.
         let timer = null, t = 0, lastTick = 0, wasPlaying = null;
 
         // The real stream element can change hands after this script loads:
@@ -628,11 +626,6 @@ const localAudio = document.getElementById('radioStream');
             if (!document.hidden) draw(false);
         }
         function sync() {
-            if (mobileWaveOff.matches) {
-                if (timer) { clearInterval(timer); timer = null; }
-                wasPlaying = null;
-                return;
-            }
             const playing = isPlaying();
             const resized = size();
             if (playing && !timer) {
@@ -675,7 +668,6 @@ const localAudio = document.getElementById('radioStream');
             document.addEventListener(e, sync, true);
         });
         if (reduceMotion.addEventListener) reduceMotion.addEventListener('change', sync);
-        if (mobileWaveOff.addEventListener) mobileWaveOff.addEventListener('change', sync);
     })();
 
     // Simple Animated Visualizer (no real audio analysis - avoids CORS issues)
