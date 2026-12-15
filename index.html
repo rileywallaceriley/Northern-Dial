@@ -1332,6 +1332,15 @@ body#top .custom-player .nd-alexa-listening-command{font-family:'Roboto Condense
 .home-top-grid .nd-alexa-listening{flex:none;margin-top:18px;text-align:center}
 .nd-mini-wave{grid-row:2;grid-column:1/-1;height:100%;min-height:56px;border:2px solid rgba(204,51,51,.65);border-radius:8px;background:rgba(0,0,0,.38);overflow:hidden;position:relative}
 .nd-mini-wave canvas{display:block;width:100%;height:100%;position:absolute;inset:0}
+/* Connecting progress (Riley Dec 15 2026): live stream has no total and
+   iOS exposes no real percentage, so this bar advances on real audio
+   signals (loadstart/progress/buffered/canplay) and eases toward, never
+   to, full until playback actually starts. Height is reserved so the
+   player never jumps when it appears. */
+.nd-connect-bar{height:6px;margin:8px 0 2px;border-radius:99px;background:rgba(255,255,255,.16);overflow:hidden;opacity:0;transition:opacity .25s ease;max-width:340px}
+.nd-connect-bar.is-active{opacity:1}
+.nd-connect-bar-fill{height:100%;width:0%;border-radius:99px;background:linear-gradient(90deg,#8B2323,#CC3333,#ff6b6b);transition:width .35s ease}
+@media(prefers-reduced-motion:reduce){.nd-connect-bar,.nd-connect-bar-fill{transition:none}}
 @media(max-width:640px){
   .home-top-grid .player-controls{flex:none;display:grid;grid-template-columns:64px minmax(0,1fr);grid-template-rows:auto 110px auto auto auto;gap:14px 16px}
   .home-top-grid .player-controls>.play-pause-btn{grid-row:1;grid-column:1;width:64px;height:64px}
@@ -1393,6 +1402,7 @@ body#top .custom-player .nd-alexa-listening-command{font-family:'Roboto Condense
             </button>
             <div class="player-info">
                 <div class="status-text" id="statusText">NOW PLAYING</div>
+                <div class="nd-connect-bar" id="connectBar" role="progressbar" aria-label="Connecting to Northern Dial live" aria-hidden="true"><div class="nd-connect-bar-fill" id="connectBarFill"></div></div>
                 <div class="now-playing-text" id="songTitle">Northern Dial Radio</div>
                 <div class="artist-text" id="artistName">All Killer, All CanCon</div>
             </div>
@@ -1874,7 +1884,7 @@ body#top .custom-player .nd-alexa-listening-command{font-family:'Roboto Condense
 
 </div>
 
-<script src="/homepage.js?v=20261214iosconnect"></script>
+<script src="/homepage.js?v=20261215connectbar"></script>
 
 <script>
     // Match the blog archive's scroll-activated background treatment.
@@ -2010,7 +2020,7 @@ body#top .custom-player .nd-alexa-listening-command{font-family:'Roboto Condense
 
 <script src="/homepage_language.js?v=20260927b"></script>
 <script src="/accessibility_enhancements.js"></script>
-  <script src="/nd-shell.js?v=20261214iosconnect" defer></script>
+  <script src="/nd-shell.js?v=20261215connectbar" defer></script>
 
 <style id="nd-home-special-shell-css">
 .nd-home-hero-logo { text-align:center; }

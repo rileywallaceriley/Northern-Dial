@@ -42,6 +42,76 @@ const localAudio = document.getElementById('radioStream');
     let artistProfileRequestId = 0;
     let homepagePlayPending = false;
 
+    // Connecting progress bar (Riley Dec 15 2026). Honest progress only:
+    // a live stream has no total and iOS Safari exposes no percentage,
+    // so the bar advances on real signals (loadstart, progress with
+    // buffered seconds, canplay) and eases toward 90 between signals so
+    // it never looks hung. It reaches 100 only on 'playing', then hides.
+    // Failure resets it; it never sits full or stuck.
+    const connectBar = document.getElementById('connectBar');
+    const connectBarFill = document.getElementById('connectBarFill');
+    const connectBarState = { pct: 0, timer: null, active: false, bound: new WeakSet() };
+    function connectBarRender() {
+        if (!connectBar || !connectBarFill) return;
+        connectBarFill.style.width = connectBarState.pct.toFixed(1) + '%';
+        connectBar.classList.toggle('is-active', connectBarState.active);
+        connectBar.setAttribute('aria-hidden', connectBarState.active ? 'false' : 'true');
+    }
+    function connectBarAdvance(target) {
+        if (!connectBarState.active) return;
+        connectBarState.pct = Math.max(connectBarState.pct, Math.min(target, 92));
+        connectBarRender();
+    }
+    function connectBarStart(targetAudio) {
+        if (!connectBar) return;
+        connectBarState.active = true;
+        connectBarState.pct = Math.max(connectBarState.pct, 8);
+        connectBarBind(targetAudio);
+        connectBarBind(audio);
+        if (connectBarState.timer) clearInterval(connectBarState.timer);
+        connectBarState.timer = setInterval(() => {
+            // Ease toward 88: visible motion even if iOS fires no
+            // progress events, slowing as it nears the cap.
+            const gap = 88 - connectBarState.pct;
+            if (gap > 0.2) { connectBarState.pct += Math.max(0.35, gap * 0.045); connectBarRender(); }
+        }, 160);
+        connectBarRender();
+    }
+    function connectBarStop(complete) {
+        if (connectBarState.timer) { clearInterval(connectBarState.timer); connectBarState.timer = null; }
+        if (!connectBar) return;
+        if (complete && connectBarState.active) {
+            connectBarState.pct = 100;
+            connectBarRender();
+            setTimeout(() => {
+                connectBarState.active = false; connectBarState.pct = 0; connectBarRender();
+            }, 450);
+        } else {
+            connectBarState.active = false; connectBarState.pct = 0; connectBarRender();
+        }
+    }
+    function connectBarBind(el) {
+        if (!el || connectBarState.bound.has(el)) return;
+        connectBarState.bound.add(el);
+        el.addEventListener('loadstart', () => connectBarAdvance(22));
+        el.addEventListener('progress', () => {
+            let buffered = 0;
+            try {
+                if (el.buffered && el.buffered.length) {
+                    buffered = el.buffered.end(el.buffered.length - 1) - (el.currentTime || 0);
+                }
+            } catch (_) {}
+            // Buffered seconds ahead are a real signal: ~6s ahead = near ready.
+            connectBarAdvance(buffered > 0 ? 35 + Math.min(buffered, 6) / 6 * 50 : 40);
+        });
+        el.addEventListener('loadeddata', () => connectBarAdvance(65));
+        el.addEventListener('canplay', () => connectBarAdvance(90));
+        el.addEventListener('playing', () => connectBarStop(true));
+        el.addEventListener('waiting', () => { if (!el.paused) connectBarStart(el); });
+        el.addEventListener('pause', () => { if (!homepagePlayPending) connectBarStop(false); });
+    }
+    connectBarBind(audio);
+
     function normalizeArtistLookupName(value) {
         return String(value || '')
             .normalize('NFKD')
@@ -207,6 +277,7 @@ const localAudio = document.getElementById('radioStream');
                 playPauseBtn.classList.add('playing');
                 playPauseBtn.setAttribute('aria-busy', 'true');
                 statusText.textContent = 'CONNECTING…';
+                connectBarStart(targetAudio);
 
                 if (controller) await controller.play();
                 else await localPlayWithRecovery();
@@ -215,6 +286,7 @@ const localAudio = document.getElementById('radioStream');
                 else audio.pause();
             }
         } catch (_) {
+            connectBarStop(false);
             statusText.textContent = 'TAP TO RETRY';
             playPauseBtn.classList.remove('playing');
         } finally {

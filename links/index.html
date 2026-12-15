@@ -34,6 +34,7 @@ a{color:inherit}
 .box{display:flex;align-items:center;justify-content:space-between;gap:12px;text-decoration:none;background:#fff;border:3px solid #1a1a1a;border-radius:10px;padding:20px 22px;font-family:'Bebas Neue',sans-serif;font-size:1.9rem;letter-spacing:.03em;line-height:1;text-transform:uppercase}
 .box .chev{font-family:'Oswald',sans-serif;font-weight:700;color:#C33}
 .box:hover,.box:focus-visible{background:#1a1a1a;color:#fff}
+.connect{height:6px;margin:10px 0 4px;border-radius:99px;background:rgba(255,255,255,.16);overflow:hidden;opacity:0;transition:opacity .25s ease;max-width:320px}.connect.on{opacity:1}.connect i{display:block;height:100%;width:0%;border-radius:99px;background:linear-gradient(90deg,#8B2323,#CC3333,#ff6b6b);transition:width .35s ease}@media(prefers-reduced-motion:reduce){.connect,.connect i{transition:none}}
 .foot{text-align:center;margin-top:26px;color:#fff;font-family:'Oswald',sans-serif;font-weight:700;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;text-shadow:0 1px 6px rgba(0,0,0,.35)}
 .foot a{color:#fff}
 </style>
@@ -52,6 +53,7 @@ a{color:inherit}
 <button class="play" id="playBtn" type="button" aria-label="Play Northern Dial live"><span id="playIcon" aria-hidden="true">&#9654;</span></button>
 <div class="np">
 <p class="kicker" id="npStatus" aria-live="polite">Tap Play</p>
+<div class="connect" id="connectBar" aria-hidden="true"><i id="connectFill"></i></div>
 <p class="title" id="npTitle">Northern Dial Radio</p>
 <p class="artist" id="npArtist">All Killer, All CanCon</p>
 </div>
@@ -72,10 +74,22 @@ a{color:inherit}
   var STREAM='https://a10.asurahosting.com:7220/radio.mp3';
   var audio=document.getElementById('stream'),btn=document.getElementById('playBtn'),icon=document.getElementById('playIcon'),status=document.getElementById('npStatus');
   var wantPlay=false,attempts=0,timer=null,gen=0;
-  function connecting(){status.textContent='Connecting\u2026';icon.innerHTML='<span class="spin"></span>';btn.setAttribute('aria-busy','true');btn.setAttribute('aria-label','Connecting to Northern Dial live');}
-  function playing(){status.textContent='Playing';icon.innerHTML='&#10074;&#10074;';btn.removeAttribute('aria-busy');btn.setAttribute('aria-label','Pause Northern Dial live');}
-  function paused(){status.textContent='Paused';icon.innerHTML='&#9654;';btn.removeAttribute('aria-busy');btn.setAttribute('aria-label','Play Northern Dial live');}
-  function retry(){wantPlay=false;status.textContent='Tap to retry';icon.innerHTML='&#9654;';btn.removeAttribute('aria-busy');btn.setAttribute('aria-label','Retry Northern Dial live');}
+  // Honest connecting progress: live stream, no total, no real iOS %.
+  // Advance on loadstart/progress(buffered s)/canplay, ease toward 88,
+  // 100 only on playing, reset on retry/pause.
+  var bar=document.getElementById('connectBar'),fill=document.getElementById('connectFill'),pct=0,barTimer=null,barOn=false;
+  function barRender(){fill.style.width=pct.toFixed(1)+'%';bar.className='connect'+(barOn?' on':'');bar.setAttribute('aria-hidden',barOn?'false':'true');}
+  function barAdvance(t){if(!barOn)return;pct=Math.max(pct,Math.min(t,92));barRender();}
+  function barStart(){barOn=true;pct=Math.max(pct,8);if(barTimer)clearInterval(barTimer);barTimer=setInterval(function(){var gap=88-pct;if(gap>0.2){pct+=Math.max(0.35,gap*0.045);barRender();}},160);barRender();}
+  function barStop(done){if(barTimer){clearInterval(barTimer);barTimer=null;}if(done&&barOn){pct=100;barRender();setTimeout(function(){barOn=false;pct=0;barRender();},450);}else{barOn=false;pct=0;barRender();}}
+  audio.addEventListener('loadstart',function(){barAdvance(22);});
+  audio.addEventListener('progress',function(){var b=0;try{if(audio.buffered&&audio.buffered.length)b=audio.buffered.end(audio.buffered.length-1)-(audio.currentTime||0);}catch(e){}barAdvance(b>0?35+Math.min(b,6)/6*50:40);});
+  audio.addEventListener('loadeddata',function(){barAdvance(65);});
+  audio.addEventListener('canplay',function(){barAdvance(90);});
+  function connecting(){barStart();status.textContent='Connecting\u2026';icon.innerHTML='<span class="spin"></span>';btn.setAttribute('aria-busy','true');btn.setAttribute('aria-label','Connecting to Northern Dial live');}
+  function playing(){barStop(true);status.textContent='Playing';icon.innerHTML='&#10074;&#10074;';btn.removeAttribute('aria-busy');btn.setAttribute('aria-label','Pause Northern Dial live');}
+  function paused(){barStop(false);status.textContent='Paused';icon.innerHTML='&#9654;';btn.removeAttribute('aria-busy');btn.setAttribute('aria-label','Play Northern Dial live');}
+  function retry(){barStop(false);wantPlay=false;status.textContent='Tap to retry';icon.innerHTML='&#9654;';btn.removeAttribute('aria-busy');btn.setAttribute('aria-label','Retry Northern Dial live');}
   function clearTimer(){if(timer){clearTimeout(timer);timer=null;}}
   function fail(g){
     if(!wantPlay||g!==gen)return;

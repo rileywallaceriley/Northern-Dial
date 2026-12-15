@@ -341,6 +341,7 @@
         '<button class="nd-mini-play" type="button" aria-label="Play Northern Dial"><span class="nd-mini-play-glyph" aria-hidden="true"></span><span class="nd-mini-pause-glyph" aria-hidden="true"><i></i><i></i></span></button>',
         '<div class="nd-mini-copy">',
           '<div class="nd-mini-status"><span class="nd-mini-live-dot" aria-hidden="true"></span><span class="nd-mini-status-text">Northern Dial · Ready</span></div>',
+          '<div class="nd-mini-connect" aria-hidden="true"><div class="nd-mini-connect-fill"></div></div>',
           '<div class="nd-mini-track">Northern Dial Radio</div>',
           '<div class="nd-mini-artist">All Killer, All CanCon</div>',
         '</div>',
@@ -373,6 +374,52 @@
 
     const playButton = player.querySelector('.nd-mini-play');
     const statusText = player.querySelector('.nd-mini-status-text');
+    const connectBarEl = player.querySelector('.nd-mini-connect');
+    const connectFillEl = player.querySelector('.nd-mini-connect-fill');
+    // Bar styles ride with the shell script so every page gets them even
+    // if its cached nd-shell.css predates the bar. Height reserved in
+    // layout (opacity only) so the mini player never jumps.
+    const connectStyle = document.createElement('style');
+    connectStyle.textContent = '.nd-mini-connect{height:5px;margin:5px 0 3px;border-radius:99px;background:rgba(255,255,255,.16);overflow:hidden;opacity:0;transition:opacity .25s ease;max-width:300px}'
+      + '.nd-mini-connect.is-active{opacity:1}'
+      + '.nd-mini-connect-fill{height:100%;width:0%;border-radius:99px;background:linear-gradient(90deg,#8B2323,#CC3333,#ff6b6b);transition:width .35s ease}'
+      + '@media(prefers-reduced-motion:reduce){.nd-mini-connect,.nd-mini-connect-fill{transition:none}}';
+    document.head.appendChild(connectStyle);
+    // Honest connecting progress (Riley Dec 15 2026): live stream, no
+    // total, no real iOS percentage. Advance on loadstart/progress
+    // (buffered seconds)/canplay, ease toward 88 between signals, 100
+    // only on 'playing', reset on failure. Never fake a precise %.
+    const connectState = { pct: 0, timer: null, active: false };
+    function connectRender() {
+      if (!connectBarEl || !connectFillEl) return;
+      connectFillEl.style.width = connectState.pct.toFixed(1) + '%';
+      connectBarEl.classList.toggle('is-active', connectState.active);
+      connectBarEl.setAttribute('aria-hidden', connectState.active ? 'false' : 'true');
+    }
+    function connectAdvance(target) {
+      if (!connectState.active) return;
+      connectState.pct = Math.max(connectState.pct, Math.min(target, 92));
+      connectRender();
+    }
+    function connectStart() {
+      connectState.active = true;
+      connectState.pct = Math.max(connectState.pct, 8);
+      if (connectState.timer) clearInterval(connectState.timer);
+      connectState.timer = setInterval(() => {
+        const gap = 88 - connectState.pct;
+        if (gap > 0.2) { connectState.pct += Math.max(0.35, gap * 0.045); connectRender(); }
+      }, 160);
+      connectRender();
+    }
+    function connectStop(complete) {
+      if (connectState.timer) { clearInterval(connectState.timer); connectState.timer = null; }
+      if (complete && connectState.active) {
+        connectState.pct = 100; connectRender();
+        setTimeout(() => { connectState.active = false; connectState.pct = 0; connectRender(); }, 450);
+      } else {
+        connectState.active = false; connectState.pct = 0; connectRender();
+      }
+    }
     const trackText = player.querySelector('.nd-mini-track');
     const artistText = player.querySelector('.nd-mini-artist');
     const profileLink = player.querySelector('.nd-mini-profile');
@@ -512,6 +559,7 @@
       audio.load();
     }
     async function playWithRecovery() {
+      connectStart();
       userWantsPlayback = true;
       enforceSingleAudio();
       // Dead element from a previous failed attempt: go straight fresh.
@@ -529,6 +577,20 @@
       }
       renderPlaybackState();
     }
+    // Real-signal advances for the connecting bar.
+    audio.addEventListener('loadstart', () => connectAdvance(22));
+    audio.addEventListener('progress', () => {
+      let buffered = 0;
+      try {
+        if (audio.buffered && audio.buffered.length) {
+          buffered = audio.buffered.end(audio.buffered.length - 1) - (audio.currentTime || 0);
+        }
+      } catch (_) {}
+      connectAdvance(buffered > 0 ? 35 + Math.min(buffered, 6) / 6 * 50 : 40);
+    });
+    audio.addEventListener('loadeddata', () => connectAdvance(65));
+    audio.addEventListener('canplay', () => connectAdvance(90));
+    audio.addEventListener('waiting', () => { if (!audio.paused) connectStart(); });
 
     // One stream per top-level Northern Dial session. Framed pages can use
     // this API instead of creating/controlling their own audio element.
@@ -537,6 +599,7 @@
       discoverArtist,
       play: playWithRecovery,
       pause: () => {
+        connectStop(false);
         userWantsPlayback = false;
         audio.pause();
         renderPlaybackState();
@@ -618,6 +681,7 @@
       try {
         await playWithRecovery();
       } catch (_) {
+        connectStop(false);
         statusText.textContent = 'Northern Dial · Tap play to resume';
       }
     }
@@ -760,6 +824,7 @@
           audio.pause();
         }
       } catch (_) {
+        connectStop(false);
         userWantsPlayback = false;
         statusText.textContent = 'Northern Dial · Tap to retry';
       } finally {
@@ -769,6 +834,7 @@
     });
 
     audio.addEventListener('playing', () => {
+      connectStop(true);
       userWantsPlayback = true;
       renderPlaybackState();
     });
