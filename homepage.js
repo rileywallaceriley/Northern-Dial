@@ -212,6 +212,9 @@ const localAudio = document.getElementById('radioStream');
     }
 
     // Fallback if the shell never loaded: same recovery, local element.
+    const localIsIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+        (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    let localGainWanted = false;
     async function localPlayWithRecovery() {
         const streamUrl = 'https://a10.asurahosting.com:7220/radio.mp3';
         const attempt = timeoutMs => new Promise((resolve, reject) => {
@@ -250,6 +253,17 @@ const localAudio = document.getElementById('radioStream');
             audio.src = streamUrl + '?nd=' + Date.now();
             audio.load();
         };
+        if (localIsIOS && !localGainWanted) {
+            // Plain-first on iOS (shell absent): strip CORS, play plain.
+            if (audio.crossOrigin || audio.error || audio.networkState === 3) resetSource(true);
+            try {
+                await attempt(12000);
+            } catch (_) {
+                resetSource(true);
+                await attempt(12000);
+            }
+            return;
+        }
         if (audio.error || audio.networkState === 3) resetSource(false);
         try {
             await attempt(9000);
@@ -300,6 +314,19 @@ const localAudio = document.getElementById('radioStream');
         const value = this.value / 100;
         const controller = liveController();
         if (controller) controller.setVolume(value);
+        else if (localIsIOS && !localGainWanted) {
+            // Slider touched without shell: switch to CORS/gain path.
+            localGainWanted = true;
+            audio.volume = value;
+            if (!audio.paused) {
+                try { audio.crossOrigin = 'anonymous'; } catch (_) {}
+                audio.src = 'https://a10.asurahosting.com:7220/radio.mp3?nd=' + Date.now();
+                audio.load();
+                localPlayWithRecovery().catch(() => {});
+            } else {
+                try { audio.crossOrigin = 'anonymous'; } catch (_) {}
+            }
+        }
         else audio.volume = value;
     });
 
