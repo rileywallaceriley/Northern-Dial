@@ -351,20 +351,23 @@
       '</div>'
     ].join('');
 
+    // Plain iOS path (Riley Dec 15 2026, test-page A 4275ms): iOS Safari
+    // rejects the CORS-mode Icecast stream (error at 979ms), then recovery
+    // waited out a 9s timeout. On iOS/iPadOS the element is born plain and
+    // stays plain: no crossOrigin, no WebAudio gain, hardware volume.
+    // Never strip crossorigin off an existing element or switch modes on
+    // slider touch; that broke playback in f502723 (reverted 954aa6a).
+    const isIOSPlayer = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+      (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
     let audio = window.ND_SHARED_AUDIO || document.getElementById('radioStream');
     if (!audio) {
       audio = document.createElement('audio');
       audio.id = 'ndPersistentAudio';
       audio.preload = 'none';
-      // CORS mode must be set before src so the stream can be routed through
-      // a WebAudio gain node on iOS (see setVolume below). The stream host
-      // returns Access-Control-Allow-Origin for northerndial.ca.
-      audio.crossOrigin = 'anonymous';
+      if (!isIOSPlayer) audio.crossOrigin = 'anonymous';
       audio.src = streamUrl;
       audio.volume = 0.7;
-    } else if (!audio.crossOrigin && audio.paused && audio.readyState === 0) {
-      // Adopted homepage element that has not loaded yet: safe to switch to
-      // CORS mode now, before first play.
+    } else if (!isIOSPlayer && !audio.crossOrigin && audio.paused && audio.readyState === 0) {
       audio.crossOrigin = 'anonymous';
     }
     window.ND_SHARED_AUDIO = audio;
