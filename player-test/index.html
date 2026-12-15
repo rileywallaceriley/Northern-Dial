@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Northern Dial Player Test</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin:0; padding:20px 16px 48px; background:#111; color:#f5efe4;
+         font-family:-apple-system, system-ui, sans-serif; }
+  h1 { font-size:26px; margin:0 0 8px; }
+  p { line-height:1.45; color:#d8d0bf; }
+  .warn { background:#2a1215; border:1px solid #c0392b; border-radius:12px; padding:12px 14px; }
+  button.test { display:block; width:100%; min-height:96px; margin:16px 0 8px;
+    border:0; border-radius:16px; background:#c0392b; color:#fff;
+    font-size:22px; font-weight:700; padding:16px; text-align:left;
+    -webkit-tap-highlight-color: transparent; }
+  button.test small { display:block; font-size:15px; font-weight:400; margin-top:6px; opacity:.92; }
+  button.test:disabled { background:#555; }
+  button.stop { display:block; width:100%; min-height:64px; margin:24px 0 8px;
+    border:2px solid #f5efe4; border-radius:16px; background:transparent; color:#f5efe4;
+    font-size:20px; font-weight:700; }
+  .result { font-size:20px; font-weight:700; min-height:28px; margin:4px 0 12px; }
+  #log { background:#000; border:1px solid #444; border-radius:12px; padding:12px;
+    font-family:ui-monospace, Menlo, monospace; font-size:13px; line-height:1.5;
+    white-space:pre-wrap; word-break:break-word; min-height:180px; }
+</style>
+</head>
+<body>
+<h1>Player Test</h1>
+<p class="warn"><strong>First:</strong> stop/close Northern Dial audio in any other tab.
+Test in order A, then B, then C. Tap one, wait for sound, read the time,
+tap STOP, wait 5 seconds, then tap the next. Screenshot the log at the end.</p>
+
+<button class="test" id="btnA">A &mdash; Fresh plain
+  <small>New element on tap. No CORS, no WebAudio.</small></button>
+<div class="result" id="resA"></div>
+
+<button class="test" id="btnB">B &mdash; Current production
+  <small>CORS element + gain path, like the live player.</small></button>
+<div class="result" id="resB"></div>
+
+<button class="test" id="btnC">C &mdash; Plain + preload intent
+  <small>Plain element created at page load, preload attempted before tap.</small></button>
+<div class="result" id="resC"></div>
+
+<button class="stop" id="btnStop">STOP / RESET</button>
+
+<h2>Log</h2>
+<div id="log"></div>
+
+<script>
+(function () {
+  'use strict';
+  var STREAM = 'https://a10.asurahosting.com:7220/radio.mp3';
+  var logEl = document.getElementById('log');
+  var current = null;      // { audio, ctx, timer, label }
+  var tapAt = 0;
+
+  function now() { return performance.now(); }
+  function log(label, msg) {
+    var rel = tapAt ? Math.round(now() - tapAt) + 'ms' : '  --  ';
+    logEl.textContent += '[' + label + ' +' + rel + '] ' + msg + '\n';
+  }
+  function bufferedSecs(a) {
+    try {
+      if (a.buffered && a.buffered.length) {
+        return Math.max(0, a.buffered.end(a.buffered.length - 1) - a.currentTime).toFixed(1);
+      }
+    } catch (e) { /* ignore */ }
+    return '0.0';
+  }
+  function setResult(label, text) {
+    document.getElementById('res' + label).textContent = text;
+  }
+  function setButtons(enabled) {
+    ['A', 'B', 'C'].forEach(function (l) {
+      document.getElementById('btn' + l).disabled = !enabled;
+    });
+  }
+
+  function stopAll(reason) {
+    if (!current) { log('-', 'stop (' + reason + '), nothing playing'); return; }
+    var c = current; current = null;
+    clearInterval(c.timer);
+    try { c.audio.pause(); } catch (e) {}
+    try { c.audio.removeAttribute('src'); c.audio.load(); } catch (e) {}
+    if (c.ctx) { try { c.ctx.close(); } catch (e) {} }
+    log(c.label, 'stopped (' + reason + ')');
+    setButtons(true);
+  }
+
+  function wire(label, audio, onPlaying) {
+    ['loadstart', 'loadedmetadata', 'loadeddata', 'canplay', 'canplaythrough',
+     'playing', 'waiting', 'stalled', 'suspend', 'error', 'abort', 'emptied'
+    ].forEach(function (ev) {
+      audio.addEventListener(ev, function () {
+        var extra = ' buffered=' + bufferedSecs(audio) + 's readyState=' + audio.readyState;
+        if (ev === 'error' && audio.error) extra += ' code=' + audio.error.code;
+        log(label, ev + extra);
+        if (ev === 'playing') {
+          var ms = Math.round(now() - tapAt);
+          setResult(label, label + ': ' + ms + ' ms tap to playing');
+          log(label, 'RESULT ' + ms + 'ms');
+          if (onPlaying) onPlaying();
+        }
+      });
+    });
+  }
+
+  function start(label, audio, onPlaying) {
+    stopAll('before ' + label);
+    tapAt = now();
+    setResult(label, label + ': connecting...');
+    setButtons(false);
+    current = { audio: audio, ctx: null, label: label, timer: null };
+    wire(label, audio, onPlaying);
+    current.timer = setInterval(function () {
+      if (current && current.audio === audio) {
+        log(label, 'tick buffered=' + bufferedSecs(audio) + 's readyState=' +
+            audio.readyState + ' paused=' + audio.paused);
+      }
+    }, 1000);
+    log(label, 'tap, calling play()');
+    var p = audio.play();
+    if (p && p.catch) {
+      p.catch(function (err) {
+        log(label, 'play() rejected: ' + (err && err.name) + ' ' + (err && err.message));
+        setResult(label, label + ': play() rejected (' + (err && err.name) + ')');
+      });
+    }
+  }
+
+  // A: fresh plain element created on tap
+  document.getElementById('btnA').addEventListener('click', function () {
+    var a = new Audio();
+    a.preload = 'none';
+    a.src = STREAM;
+    start('A', a, null);
+  });
+
+  // B: production path, CORS element, gain node built once playing
+  document.getElementById('btnB').addEventListener('click', function () {
+    var a = new Audio();
+    a.crossOrigin = 'anonymous';
+    a.preload = 'none';
+    a.src = STREAM;
+    start('B', a, function () {
+      try {
+        var AC = window.AudioContext || window.webkitAudioContext;
+        var ctx = new AC();
+        var src = ctx.createMediaElementSource(a);
+        var gain = ctx.createGain();
+        gain.gain.value = 1;
+        src.connect(gain); gain.connect(ctx.destination);
+        if (current) current.ctx = ctx;
+        log('B', 'gain path built, ctx.state=' + ctx.state);
+        if (ctx.resume) ctx.resume();
+      } catch (e) {
+        log('B', 'gain build failed: ' + e.message);
+      }
+    });
+  });
+
+  // C: plain element created at page load, preload attempted immediately.
+  // Note: iOS may ignore preload until a user gesture; the log shows whether
+  // any data arrived before the tap.
+  var cAudio = new Audio();
+  cAudio.preload = 'auto';
+  cAudio.src = STREAM;
+  ['loadstart', 'loadedmetadata', 'loadeddata', 'canplay', 'progress', 'error', 'suspend']
+    .forEach(function (ev) {
+      cAudio.addEventListener(ev, function () {
+        if (!current || current.audio !== cAudio) {
+          logEl.textContent += '[C preload] ' + ev + ' buffered=' +
+            bufferedSecs(cAudio) + 's readyState=' + cAudio.readyState + '\n';
+        }
+      });
+    });
+  try { cAudio.load(); } catch (e) {}
+  logEl.textContent += '[C preload] element created at page load, preload=auto, load() called\n';
+
+  document.getElementById('btnC').addEventListener('click', function () {
+    log('C', 'pre-tap buffered=' + bufferedSecs(cAudio) + 's readyState=' + cAudio.readyState);
+    start('C', cAudio, null);
+  });
+
+  document.getElementById('btnStop').addEventListener('click', function () {
+    stopAll('STOP button');
+    // Rebuild C so a retest gets a fresh preload attempt.
+    cAudio = new Audio();
+    cAudio.preload = 'auto';
+    cAudio.src = STREAM;
+    try { cAudio.load(); } catch (e) {}
+    logEl.textContent += '[C preload] rebuilt after stop\n';
+  });
+
+  logEl.textContent += 'page loaded ' + new Date().toISOString() +
+    ' UA=' + navigator.userAgent + '\n';
+})();
+</script>
+</body>
+</html>
