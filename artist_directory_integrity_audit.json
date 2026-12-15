@@ -1,11 +1,11 @@
 {
   "directory_accordions": 1883,
   "profile_backed_accordions": 1086,
-  "standalone_profile_files": 1320,
-  "issue_count": 9,
+  "standalone_profile_files": 1321,
+  "issue_count": 10,
   "issue_types": {
     "missing_summary_name": 1,
-    "orphan_back_anchor": 8
+    "orphan_back_anchor": 9
   },
   "issues": [
     {
@@ -47,6 +47,11 @@
       "type": "orphan_back_anchor",
       "artist": "natasha-fisher",
       "detail": "../artists.html#artist-natasha-fisher"
+    },
+    {
+      "type": "orphan_back_anchor",
+      "artist": "rubber-room-report",
+      "detail": "../artists.html#artist-rubber-room-report"
     },
     {
       "type": "orphan_back_anchor",
