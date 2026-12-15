@@ -351,20 +351,6 @@
       '</div>'
     ].join('');
 
-    // Warm DNS/TLS to the stream origin so tap-to-play skips it (Dec 15).
-    try {
-      const pc = document.createElement('link');
-      pc.rel = 'preconnect';
-      pc.href = 'https://a10.asurahosting.com:7220';
-      document.head.appendChild(pc);
-    } catch (_) {}
-    // Plain-first on iOS (Riley Dec 15 2026): first tap plays a plain
-    // non-CORS element immediately, no CORS attempt, no 9s hang. The
-    // CORS/gain path engages only if the volume slider is touched.
-    const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
-      (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-    let iosGainWanted = false;
-    let gainSwitchPromise = null;
     let audio = window.ND_SHARED_AUDIO || document.getElementById('radioStream');
     if (!audio) {
       audio = document.createElement('audio');
@@ -373,18 +359,13 @@
       // CORS mode must be set before src so the stream can be routed through
       // a WebAudio gain node on iOS (see setVolume below). The stream host
       // returns Access-Control-Allow-Origin for northerndial.ca.
-      if (!isIOS) audio.crossOrigin = 'anonymous';
+      audio.crossOrigin = 'anonymous';
       audio.src = streamUrl;
       audio.volume = 0.7;
-    } else if (audio.paused && audio.readyState === 0) {
-      if (isIOS) {
-        // Adopted homepage element, not loaded yet: strip CORS so the
-        // first iOS tap is plain, as before Dec 13.
-        try { audio.removeAttribute('crossorigin'); } catch (_) {}
-        try { audio.crossOrigin = null; } catch (_) {}
-      } else if (!audio.crossOrigin) {
-        audio.crossOrigin = 'anonymous';
-      }
+    } else if (!audio.crossOrigin && audio.paused && audio.readyState === 0) {
+      // Adopted homepage element that has not loaded yet: safe to switch to
+      // CORS mode now, before first play.
+      audio.crossOrigin = 'anonymous';
     }
     window.ND_SHARED_AUDIO = audio;
     audio.classList.add('nd-persistent-audio');
@@ -478,6 +459,8 @@
     // the homepage slider did nothing on iPhone. On iOS, route the stream
     // through a WebAudio GainNode instead, engaged lazily the first time the
     // slider moves so untouched sessions keep plain background playback.
+    const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+      (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
     let desiredVolume = 0.7;
     let gainContext = null;
     let gainNode = null;
@@ -509,35 +492,6 @@
     function applyVolume(value) {
       desiredVolume = Math.max(0, Math.min(1, Number(value) || 0));
       audio.volume = desiredVolume;
-      if (isIOS && !gainNode && !iosGainWanted) {
-        // Slider touched: now switch to CORS/gain (accepts a reconnect).
-        // Gain node is built only after CORS playback is confirmed, so a
-        // failed switch can fall back to plain without being silenced by
-        // a MediaElementSource routed non-CORS stream.
-        iosGainWanted = true;
-        if (!audio.paused && !gainSwitchPromise) {
-          gainSwitchPromise = (async () => {
-            connectStart();
-            try {
-              audio.crossOrigin = 'anonymous';
-              resetStreamSource(false);
-              await attemptPlay(9000);
-              ensureGainNode();
-            } catch (_) {
-              iosGainWanted = false;
-              resetStreamSource(true);
-              try { await attemptPlay(12000); } catch (_) {}
-            } finally {
-              gainSwitchPromise = null;
-              renderPlaybackState();
-            }
-          })();
-          return;
-        }
-        // Paused: next play goes CORS; gain engages on 'playing' below.
-        try { audio.crossOrigin = 'anonymous'; } catch (_) {}
-        return;
-      }
       if (ensureGainNode() && gainNode) {
         try { gainNode.gain.setTargetAtTime(desiredVolume, gainContext.currentTime, 0.03); }
         catch (_) { gainNode.gain.value = desiredVolume; }
@@ -550,7 +504,6 @@
       }
     });
     audio.addEventListener('playing', () => {
-      if (isIOS && iosGainWanted && !gainNode) ensureGainNode();
       if (gainContext && gainContext.state === 'suspended') gainContext.resume().catch(() => {});
     });
 
@@ -589,9 +542,6 @@
       });
     }
     function resetStreamSource(plain) {
-      // Once routed through MediaElementSource, a non-CORS source is
-      // silenced; retries must stay CORS after the gain node exists.
-      if (gainNode) plain = false;
       try { audio.pause(); } catch (_) {}
       if (plain) {
         // iOS Safari can reject the CORS-mode Icecast stream outright
@@ -613,28 +563,16 @@
       userWantsPlayback = true;
       enforceSingleAudio();
       // Dead element from a previous failed attempt: go straight fresh.
-      if (isIOS && !iosGainWanted && !gainNode) {
-        // Plain-first: no CORS attempt, no 9s hang timeout.
-        if (audio.crossOrigin) resetStreamSource(true);
-        else if (audio.error || audio.networkState === 3) resetStreamSource(true);
+      if (audio.error || audio.networkState === 3) resetStreamSource(false);
+      try {
+        await attemptPlay(9000);
+      } catch (_) {
+        resetStreamSource(true);
         try {
           await attemptPlay(12000);
         } catch (_) {
           resetStreamSource(true);
           await attemptPlay(12000);
-        }
-      } else {
-        if (audio.error || audio.networkState === 3) resetStreamSource(false);
-        try {
-          await attemptPlay(9000);
-        } catch (_) {
-          resetStreamSource(true);
-          try {
-            await attemptPlay(12000);
-          } catch (_) {
-            resetStreamSource(true);
-            await attemptPlay(12000);
-          }
         }
       }
       renderPlaybackState();
