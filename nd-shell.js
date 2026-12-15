@@ -96,7 +96,7 @@
     } else if (path === '/artists.html') {
       src = '/nd-artists-enhancements.js?v=20260927a';
     } else if (path === '/blog/' || path === '/blog/index.html' || path.startsWith('/blog/')) {
-      src = '/nd-blog-enhancements.js?v=20261122a';
+      src = '/nd-blog-enhancements.js?v=20261215unpin';
     }
 
     if (!src || document.querySelector('script[data-nd-page-enhancements]')) return;

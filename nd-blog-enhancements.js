@@ -116,7 +116,8 @@
         image.style.width = '100%';
         image.style.height = desktop ? '360px' : '';
         image.style.aspectRatio = desktop ? 'auto' : '16 / 9';
-        image.style.objectFit = 'cover';
+        image.style.objectFit = 'contain';
+        image.style.background = '#111';
         image.style.objectPosition = 'center center';
       }
       if (title) title.style.fontSize = desktop ? '1.9rem' : '';
