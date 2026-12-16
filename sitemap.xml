@@ -5561,6 +5561,10 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://www.northerndial.ca/blog/rochelle-jordan-remix-anthology.html</loc>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://www.northerndial.ca/blog/russell-peters-street-jam-years.html</loc>
     <priority>0.7</priority>
   </url>
@@ -10255,9 +10259,5 @@
   <url>
     <loc>https://www.northerndial.ca/tv.html</loc>
     <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://www.northerndial.ca/blog/rochelle-jordan-remix-anthology.html</loc>
-    <priority>0.7</priority>
   </url>
 </urlset>
