@@ -10220,4 +10220,16 @@
     <loc>https://www.northerndial.ca/tv.html</loc>
     <priority>0.6</priority>
   </url>
+  <url>
+    <loc>https://www.northerndial.ca/blog/billboard-canada-four-newer-artists-2026.html</loc>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.northerndial.ca/blog/faouzia-unethical-climbing-december.html</loc>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.northerndial.ca/blog/zouz-montreal-noise-rock-trio-booked-america.html</loc>
+    <priority>0.7</priority>
+  </url>
 </urlset>
