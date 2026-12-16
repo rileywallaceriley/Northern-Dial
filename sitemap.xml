@@ -837,6 +837,10 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://www.northerndial.ca/artists/cameron-whitcomb.html</loc>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://www.northerndial.ca/artists/camille.html</loc>
     <priority>0.7</priority>
   </url>
@@ -1649,6 +1653,10 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://www.northerndial.ca/artists/faouzia.html</loc>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://www.northerndial.ca/artists/farm-fresh.html</loc>
     <priority>0.7</priority>
   </url>
@@ -2450,6 +2458,10 @@
   </url>
   <url>
     <loc>https://www.northerndial.ca/artists/karaba.html</loc>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.northerndial.ca/artists/karan-aujla.html</loc>
     <priority>0.7</priority>
   </url>
   <url>
@@ -3373,6 +3385,10 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://www.northerndial.ca/artists/natasha-fisher.html</loc>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://www.northerndial.ca/artists/nate-haller.html</loc>
     <priority>0.7</priority>
   </url>
@@ -4006,6 +4022,10 @@
   </url>
   <url>
     <loc>https://www.northerndial.ca/artists/roy-woods.html</loc>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.northerndial.ca/artists/rubber-room-report.html</loc>
     <priority>0.7</priority>
   </url>
   <url>
@@ -5293,6 +5313,10 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://www.northerndial.ca/artists/zouz.html</loc>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://www.northerndial.ca/authors/northern-dial-staff.html</loc>
     <priority>0.6</priority>
   </url>
@@ -5318,6 +5342,10 @@
   </url>
   <url>
     <loc>https://www.northerndial.ca/blog/before-drake-canadian-hip-hop-history-part-1.html</loc>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.northerndial.ca/blog/billboard-canada-four-newer-artists-2026.html</loc>
     <priority>0.7</priority>
   </url>
   <url>
@@ -5366,6 +5394,10 @@
   </url>
   <url>
     <loc>https://www.northerndial.ca/blog/everythingoshaun-theres-a-time-for-everything.html</loc>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.northerndial.ca/blog/faouzia-unethical-climbing-december.html</loc>
     <priority>0.7</priority>
   </url>
   <url>
@@ -5574,6 +5606,10 @@
   </url>
   <url>
     <loc>https://www.northerndial.ca/blog/who-is-angine-de-poitrine-polaris-2026.html</loc>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.northerndial.ca/blog/zouz-montreal-noise-rock-trio-booked-america.html</loc>
     <priority>0.7</priority>
   </url>
   <url>
@@ -10219,17 +10255,5 @@
   <url>
     <loc>https://www.northerndial.ca/tv.html</loc>
     <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://www.northerndial.ca/blog/billboard-canada-four-newer-artists-2026.html</loc>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://www.northerndial.ca/blog/faouzia-unethical-climbing-december.html</loc>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://www.northerndial.ca/blog/zouz-montreal-noise-rock-trio-booked-america.html</loc>
-    <priority>0.7</priority>
   </url>
 </urlset>
