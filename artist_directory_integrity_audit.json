@@ -1,11 +1,11 @@
 {
-  "directory_accordions": 1883,
+  "directory_accordions": 1884,
   "profile_backed_accordions": 1086,
-  "standalone_profile_files": 1321,
-  "issue_count": 10,
+  "standalone_profile_files": 1325,
+  "issue_count": 14,
   "issue_types": {
     "missing_summary_name": 1,
-    "orphan_back_anchor": 9
+    "orphan_back_anchor": 13
   },
   "issues": [
     {
@@ -20,6 +20,11 @@
     },
     {
       "type": "orphan_back_anchor",
+      "artist": "cameron-whitcomb",
+      "detail": "../artists.html#artist-cameron-whitcomb"
+    },
+    {
+      "type": "orphan_back_anchor",
       "artist": "coleo",
       "detail": "../artists.html#artist-coleo"
     },
@@ -30,8 +35,18 @@
     },
     {
       "type": "orphan_back_anchor",
+      "artist": "faouzia",
+      "detail": "../artists.html#artist-faouzia"
+    },
+    {
+      "type": "orphan_back_anchor",
       "artist": "k-riz",
       "detail": "../artists.html#artist-k-riz"
+    },
+    {
+      "type": "orphan_back_anchor",
+      "artist": "karan-aujla",
+      "detail": "../artists.html#artist-karan-aujla"
     },
     {
       "type": "orphan_back_anchor",
@@ -57,6 +72,11 @@
       "type": "orphan_back_anchor",
       "artist": "shreez",
       "detail": "../artists.html#artist-shreez"
+    },
+    {
+      "type": "orphan_back_anchor",
+      "artist": "zouz",
+      "detail": "../artists.html#artist-zouz"
     }
   ]
 }
