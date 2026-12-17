@@ -1,11 +1,11 @@
 {
-  "directory_accordions": 1887,
+  "directory_accordions": 1888,
   "profile_backed_accordions": 1086,
-  "standalone_profile_files": 1325,
-  "issue_count": 13,
+  "standalone_profile_files": 1327,
+  "issue_count": 16,
   "issue_types": {
     "missing_summary_name": 1,
-    "orphan_back_anchor": 12
+    "orphan_back_anchor": 15
   },
   "issues": [
     {
@@ -15,8 +15,18 @@
     },
     {
       "type": "orphan_back_anchor",
+      "artist": "bamt",
+      "detail": "../artists.html#artist-bamt"
+    },
+    {
+      "type": "orphan_back_anchor",
       "artist": "basics",
       "detail": "../artists.html#artist-basics"
+    },
+    {
+      "type": "orphan_back_anchor",
+      "artist": "cameron-whitcomb",
+      "detail": "../artists.html#artist-cameron-whitcomb"
     },
     {
       "type": "orphan_back_anchor",
@@ -32,6 +42,11 @@
       "type": "orphan_back_anchor",
       "artist": "faouzia",
       "detail": "../artists.html#artist-faouzia"
+    },
+    {
+      "type": "orphan_back_anchor",
+      "artist": "jon-bryant",
+      "detail": "../artists.html#artist-jon-bryant"
     },
     {
       "type": "orphan_back_anchor",
