@@ -178,10 +178,16 @@ def render_page(name, profile, enrichment):
         links.append(f'<a class="link-chip" href="https://musicbrainz.org/artist/{mbid}" target="_blank" rel="noopener">MusicBrainz</a>')
 
     source_html = ""
-    if sources:
+    archive_sources = enrichment.get("archive_sources") or {}
+    if sources or archive_sources:
         source_items = "".join(
             f'<li><a href="{escape(url, quote=True)}" target="_blank" rel="noopener">Research source {index}</a></li>'
             for index, url in enumerate(sources, 1)
+        )
+        source_items += "".join(
+            f'<li><a href="{escape(url, quote=True)}" target="_blank" rel="noopener">{escape(label)}</a></li>'
+            for url, label in archive_sources.items()
+            if url.startswith("https://") and url not in sources and label
         )
         source_html = f'<section class="sources card"><p class="eyebrow">Verified profile</p><h2>Sources</h2><ul>{source_items}</ul></section>'
 
