@@ -529,6 +529,10 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://www.northerndial.ca/artists/bamt.html</loc>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://www.northerndial.ca/artists/barenaked-ladies.html</loc>
     <priority>0.7</priority>
   </url>
