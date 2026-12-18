@@ -685,3 +685,16 @@ body.nd-persistent-browsing #nd-initial-document {
     width: 100% !important;
   }
 }
+
+/* Blog drop cap (Riley, Dec. 17, 2026): first body paragraph of every blog post. */
+.article-body > p:first-of-type::first-letter,
+.wrap > article > p:first-of-type::first-letter,
+.wrap > img.hero + p.credit + p::first-letter,
+.wrap > img.hero + p:not(.credit)::first-letter {
+  color: #CC3333;
+  float: left;
+  font-family: 'Bebas Neue', 'Oswald', sans-serif;
+  font-size: 3.6em;
+  line-height: .78;
+  padding: .06em .12em 0 0;
+}
