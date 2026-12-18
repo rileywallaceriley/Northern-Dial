@@ -5473,6 +5473,10 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://www.northerndial.ca/blog/charlotte-cardin-midnight-mon-amour-five-songs.html</loc>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://www.northerndial.ca/blog/chikoruss-montreal-rbounce-vol-1.html</loc>
     <priority>0.7</priority>
   </url>
@@ -10383,9 +10387,5 @@
   <url>
     <loc>https://www.northerndial.ca/tv.html</loc>
     <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://www.northerndial.ca/blog/charlotte-cardin-midnight-mon-amour-five-songs.html</loc>
-    <priority>0.7</priority>
   </url>
 </urlset>
