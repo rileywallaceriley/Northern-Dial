@@ -10364,4 +10364,24 @@
     <loc>https://www.northerndial.ca/tv.html</loc>
     <priority>0.6</priority>
   </url>
+  <url>
+    <loc>https://www.northerndial.ca/artists/joey-jaey.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.65</priority>
+  </url>
+  <url>
+    <loc>https://www.northerndial.ca/artists/kimberly-dawn.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.65</priority>
+  </url>
+  <url>
+    <loc>https://www.northerndial.ca/artists/smashed-glass.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.65</priority>
+  </url>
+  <url>
+    <loc>https://www.northerndial.ca/artists/the-city-gates.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.65</priority>
+  </url>
 </urlset>
