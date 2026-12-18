@@ -2321,6 +2321,10 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://www.northerndial.ca/artists/joey-jaey.html</loc>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://www.northerndial.ca/artists/joey-stylez.html</loc>
     <priority>0.7</priority>
   </url>
@@ -2634,6 +2638,10 @@
   </url>
   <url>
     <loc>https://www.northerndial.ca/artists/kim-stockwood.html</loc>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.northerndial.ca/artists/kimberly-dawn.html</loc>
     <priority>0.7</priority>
   </url>
   <url>
@@ -4461,6 +4469,10 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://www.northerndial.ca/artists/smashed-glass.html</loc>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://www.northerndial.ca/artists/smiley.html</loc>
     <priority>0.7</priority>
   </url>
@@ -4838,6 +4850,10 @@
   </url>
   <url>
     <loc>https://www.northerndial.ca/artists/the-boomtang-boys.html</loc>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.northerndial.ca/artists/the-city-gates.html</loc>
     <priority>0.7</priority>
   </url>
   <url>
@@ -5506,6 +5522,10 @@
   </url>
   <url>
     <loc>https://www.northerndial.ca/blog/ghostboyrj.html</loc>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.northerndial.ca/blog/grimes-psy-opera-five-songs.html</loc>
     <priority>0.7</priority>
   </url>
   <url>
@@ -10363,29 +10383,5 @@
   <url>
     <loc>https://www.northerndial.ca/tv.html</loc>
     <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://www.northerndial.ca/artists/joey-jaey.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.65</priority>
-  </url>
-  <url>
-    <loc>https://www.northerndial.ca/artists/kimberly-dawn.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.65</priority>
-  </url>
-  <url>
-    <loc>https://www.northerndial.ca/artists/smashed-glass.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.65</priority>
-  </url>
-  <url>
-    <loc>https://www.northerndial.ca/artists/the-city-gates.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.65</priority>
-  </url>
-  <url>
-    <loc>https://www.northerndial.ca/blog/grimes-psy-opera-five-songs.html</loc>
-    <priority>0.7</priority>
   </url>
 </urlset>
