@@ -5485,6 +5485,10 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://www.northerndial.ca/blog/citizen-kane-built-scarborough-hip-hop-five-songs.html</loc>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://www.northerndial.ca/blog/concepcion-john-concepcion-winnipeg-rnb.html</loc>
     <priority>0.7</priority>
   </url>
@@ -10391,9 +10395,5 @@
   <url>
     <loc>https://www.northerndial.ca/tv.html</loc>
     <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://www.northerndial.ca/blog/citizen-kane-built-scarborough-hip-hop-five-songs.html</loc>
-    <priority>0.7</priority>
   </url>
 </urlset>
