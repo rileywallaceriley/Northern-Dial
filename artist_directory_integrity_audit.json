@@ -1,8 +1,16 @@
 {
-  "directory_accordions": 1917,
-  "profile_backed_accordions": 1087,
-  "standalone_profile_files": 1348,
-  "issue_count": 0,
-  "issue_types": {},
-  "issues": []
+  "directory_accordions": 1920,
+  "profile_backed_accordions": 1088,
+  "standalone_profile_files": 1353,
+  "issue_count": 1,
+  "issue_types": {
+    "bad_back_link": 1
+  },
+  "issues": [
+    {
+      "type": "bad_back_link",
+      "artist": "boy6lue",
+      "detail": "Expected ../artists.html#artist-boy6lue; found ../artists.html"
+    }
+  ]
 }
