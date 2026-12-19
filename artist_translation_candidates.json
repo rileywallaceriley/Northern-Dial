@@ -442,6 +442,23 @@
       ]
     },
     {
+      "key": "boy6lue",
+      "reason": "missing_translation",
+      "source_bio_sha256": "2d08d0ca28782a316c3b7b3a3b773d3400ae1d14c3d2b3ee1e7b66f341153d9b",
+      "display_name": "Boy6lue",
+      "bio": "Boy6lue, pronounced Boy Blue, is Corey Douglas, a Montreal rapper also known as Rebel With Freckles and the head of Lowkey Entertainment. He first turned heads with his 2010 hometown anthem “Hometown,” and built a long underground catalogue through mixtapes including Last Of The Mohicans and Out Tha 6lue.\n\nHis run since includes the 2016 single “Real One,” the Nicholas Craven-produced Blunts & Vegan Food, and “514 to 416” with Toronto's Geezy Loc. In January 2026 he returned with the 4&a Baby EP, led by “Happy Feet.”",
+      "city": "Montreal, Quebec",
+      "country": "Canada",
+      "website": "http://boy6lue.bandcamp.com",
+      "instagram": "https://www.instagram.com/boy6lue_",
+      "sources": [
+        "https://thesource.com/2016/11/07/rapper-boy6lue-makes-impact-with-real-one-single/",
+        "http://boy6lue.bandcamp.com",
+        "https://open.spotify.com/artist/0vnrSHSfHH5SiucZ1ESawP",
+        "https://www.instagram.com/boy6lue_"
+      ]
+    },
+    {
       "key": "brianna lizotte",
       "reason": "missing_translation",
       "source_bio_sha256": "5e5cbfd7e8397c0485e8334e08ff57b7d46b8ef8a93e4d18536a4c13def51877",
@@ -756,21 +773,6 @@
         "https://torontoguardian.com/2018/09/toronto-rb-hiphop-soul-desiire/",
         "https://harthousedemo.wordpress.com/2017/08/10/bilingual-songwriting-and-adapting-to-torontos-shrinking-live-music-scene-an-interview-with-desiire/",
         "https://music.amazon.com/artists/B06XB2J93J/desiire"
-      ]
-    },
-    {
-      "key": "deuce-deuce",
-      "reason": "missing_translation",
-      "source_bio_sha256": "cd11cc6b8673136d476a77b63a92b4eac0f5bd4391661a15e2f54b0ab22e51df",
-      "display_name": "Deuce-Deuce",
-      "bio": "Deuce-Deuce (styled deuce-DEUCE) is a hip-hop duo from Ottawa, Ontario, consisting of Harvey Stripes and Twellve. Their debut street release, Paperboys - The EP, earned them HipHopCanada's featured artist of the month recognition in December 2002. Its first single, \"Paperboys,\" received airplay on university and college radio. In 2006, the duo released Ballerz Presents: The Best of deuce DEUCE, a greatest-hits mixtape hosted by Ottawa DJ Dice. Harvey Stripes later moved to Toronto and founded D&D Music Group, which released the duo's Double or Nothing mixtape, hosted by DJ Absolut, in August 2008. Northern Dial's library includes \"Paperboys\" and \"Where Do We Go\" from the EP, added November 21, 2026.",
-      "city": "Ottawa, Ontario",
-      "country": "Canada",
-      "website": "",
-      "instagram": "",
-      "sources": [
-        "https://archive.org/details/iuma-deucedeuce",
-        "https://www.discogs.com/release/26460770"
       ]
     }
   ]
