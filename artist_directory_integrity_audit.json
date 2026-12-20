@@ -1,16 +1,16 @@
 {
-  "directory_accordions": 1920,
-  "profile_backed_accordions": 1088,
-  "standalone_profile_files": 1353,
+  "directory_accordions": 2126,
+  "profile_backed_accordions": 1202,
+  "standalone_profile_files": 1355,
   "issue_count": 1,
   "issue_types": {
-    "bad_back_link": 1
+    "orphan_back_anchor": 1
   },
   "issues": [
     {
-      "type": "bad_back_link",
-      "artist": "boy6lue",
-      "detail": "Expected ../artists.html#artist-boy6lue; found ../artists.html"
+      "type": "orphan_back_anchor",
+      "artist": "gabrielle-sofia",
+      "detail": "../artists.html#artist-the-bloodshots"
     }
   ]
 }
