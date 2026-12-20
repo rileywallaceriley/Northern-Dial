@@ -1,16 +1,8 @@
 {
-  "directory_accordions": 2126,
-  "profile_backed_accordions": 1202,
-  "standalone_profile_files": 1355,
-  "issue_count": 1,
-  "issue_types": {
-    "orphan_back_anchor": 1
-  },
-  "issues": [
-    {
-      "type": "orphan_back_anchor",
-      "artist": "gabrielle-sofia",
-      "detail": "../artists.html#artist-the-bloodshots"
-    }
-  ]
+  "directory_accordions": 1991,
+  "profile_backed_accordions": 1211,
+  "standalone_profile_files": 1356,
+  "issue_count": 0,
+  "issue_types": {},
+  "issues": []
 }
