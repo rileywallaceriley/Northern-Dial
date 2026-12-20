@@ -1,8 +1,8 @@
 {
-  "total_library_artists": 1848,
+  "total_library_artists": 2126,
   "removed_non_canadian": 0,
-  "retained_artists": 1848,
-  "retained_with_profiles": 1076,
-  "retained_without_profiles": 772,
-  "completion_percent": 58.2
+  "retained_artists": 2126,
+  "retained_with_profiles": 1190,
+  "retained_without_profiles": 936,
+  "completion_percent": 56.0
 }
