@@ -105,6 +105,21 @@
       ]
     },
     {
+      "key": "al-marcelline",
+      "reason": "missing_translation",
+      "source_bio_sha256": "b38b1a3042a69a4c99edba5a16c7312e17395a817c53ce529d56c8d117686226",
+      "display_name": "Al Marcelline",
+      "bio": "Al Marcelline is a Toronto-based folk and rock singer-songwriter.\n\n“Whole World's Shakin'” was released in 2024. He also submitted “The Messenger.”",
+      "city": "Toronto, Ontario",
+      "country": "Canada",
+      "website": "",
+      "instagram": "",
+      "sources": [
+        "https://youtu.be/f0a6C9x6FvY",
+        "https://youtu.be/DyN_viqppZI"
+      ]
+    },
+    {
       "key": "alex sampson",
       "reason": "missing_translation",
       "source_bio_sha256": "700550fa6bf4e1a37538e2e6283e0cf2e9cf3f0ff0f7c45a939a24d4d0371697",
@@ -209,6 +224,21 @@
       "instagram": "",
       "sources": [
         "https://open.spotify.com/artist/1946mPe23998oC1n7j2nOm"
+      ]
+    },
+    {
+      "key": "ankur-sinha",
+      "reason": "missing_translation",
+      "source_bio_sha256": "b45590906603507c059d9b1361cf8d7a360f7609558e96d57e4cd01f29373d85",
+      "display_name": "Ankur Sinha",
+      "bio": "Ankur Sinha is a Toronto alternative artist. “Crumble” is his 2026 track on Northern Dial. Full bio pending.",
+      "city": "Toronto, Ontario",
+      "country": "Canada",
+      "website": "",
+      "instagram": "",
+      "sources": [
+        "https://open.spotify.com/track/1bRQGfMJG7ZDKpEWyK3Cs3",
+        "https://www.youtube.com/watch?v=QROEO-uDsxk"
       ]
     },
     {
@@ -409,6 +439,22 @@
       ]
     },
     {
+      "key": "blackkingkofi",
+      "reason": "missing_translation",
+      "source_bio_sha256": "e52aedb1e68a6ed8de65fd69890b3eed82a54ff4a98b2fc880a5b40bcffea629",
+      "display_name": "blackkingkofi",
+      "bio": "blackkingkofi is a Toronto hip-hop artist. “Real or Fake 2” is his 2026 track on Northern Dial. Full bio pending.",
+      "city": "Toronto, Ontario",
+      "country": "Canada",
+      "website": "",
+      "instagram": "",
+      "sources": [
+        "https://open.spotify.com/track/5XaUSLIOb15VStfFVZchML",
+        "https://www.youtube.com/watch?v=1jHG5lFHnPs",
+        "https://www.thehypemagazine.com/2022/01/14/blackkingkofi-announces-record-label-distribution-company-plans-for-middle-of-2022/"
+      ]
+    },
+    {
       "key": "blinker the star",
       "reason": "missing_translation",
       "source_bio_sha256": "f6b012eaac96653602c2f970227ed8a4090b1f70480301bb382e10ce9016ccd2",
@@ -501,6 +547,36 @@
       ]
     },
     {
+      "key": "carmine",
+      "reason": "missing_translation",
+      "source_bio_sha256": "c67173e059c40025bc2791d5a12c740c8f6f146bde73a827c1dea79adb17db6c",
+      "display_name": "Carmine",
+      "bio": "Carmine is a Victoria, British Columbia alternative rock artist. “Want Me To” is the track on Northern Dial. Full bio pending.",
+      "city": "Victoria, British Columbia",
+      "country": "Canada",
+      "website": "",
+      "instagram": "",
+      "sources": [
+        "https://open.spotify.com/track/34dTHyk6eEHEVmUvaVkwPh",
+        "https://www.youtube.com/watch?v=bMBghKdQTSE"
+      ]
+    },
+    {
+      "key": "cat-sass",
+      "reason": "missing_translation",
+      "source_bio_sha256": "4c1f29dad26be5b4d04d74f06fe30dae2c434f503e9f343891d0051a1a5e034e",
+      "display_name": "Cat Sass",
+      "bio": "Cat Sass is a Moncton, New Brunswick rock artist. “The One I'm Waiting For” is the track on Northern Dial. Full bio pending.",
+      "city": "Moncton, New Brunswick",
+      "country": "Canada",
+      "website": "",
+      "instagram": "",
+      "sources": [
+        "https://open.spotify.com/track/4HX24iF9rrbjzz4a8Nwg0t",
+        "https://www.youtube.com/watch?v=2EQgaZeRYEA"
+      ]
+    },
+    {
       "key": "ceaza leon",
       "reason": "missing_translation",
       "source_bio_sha256": "23d96e8623ade7bc9a7068caea40dca3dcce073677b84283b1711d3516f93dd8",
@@ -511,6 +587,21 @@
       "website": "",
       "instagram": "",
       "sources": []
+    },
+    {
+      "key": "cedric-kgboy",
+      "reason": "missing_translation",
+      "source_bio_sha256": "58b0bb23939059dfd3b447a773328ce2749566d5619465109928aef1580ae6f0",
+      "display_name": "Cedric KgBoy",
+      "bio": "Cedric KgBoy is an Ottawa, Ontario Afrobeats artist. “BEST” is the track on Northern Dial. Full bio pending.",
+      "city": "Ottawa, Ontario",
+      "country": "Canada",
+      "website": "",
+      "instagram": "",
+      "sources": [
+        "https://open.spotify.com/track/1VYQlNvO1iqk5ktMDo4CD3",
+        "https://www.youtube.com/watch?v=i9ixBASSp_Y"
+      ]
     },
     {
       "key": "charmaine",
@@ -675,104 +766,6 @@
         "https://en.wikipedia.org/wiki/Connor_Price",
         "https://music.apple.com/us/album/spin-the-globe/1666453562",
         "https://music.apple.com/us/song/1652245013"
-      ]
-    },
-    {
-      "key": "creach",
-      "reason": "missing_translation",
-      "source_bio_sha256": "c4c122bc4079c506aa51b470a5932c74993e8b159c25d29ec2ec8b2e046e8f5e",
-      "display_name": "Creach",
-      "bio": "Creach is an electronic and dance-music artist connected to Vancouver’s independent club scene. Releases spanning “Machine Love,” “Room Full of Cellphones,” “Make It To Monday,” “Adderall” and “Maybe” chart a run of singles and short projects built around dance production and electronic textures.\n\nCreach released “Baby you're a mess” on October 9, 2026. The track is now playing on Northern Dial. The artist also has documented live appearances in Vancouver, including at Platform9.",
-      "city": "Vancouver, British Columbia",
-      "country": "Canada",
-      "website": "https://soundcloud.com/creachmusic",
-      "instagram": "",
-      "sources": [
-        "https://music.apple.com/us/album/baby-youre-a-mess-single/6811206391",
-        "https://www.bandsintown.com/a/15596773-creach",
-        "https://soundcloud.com/creachmusic"
-      ]
-    },
-    {
-      "key": "cri",
-      "reason": "short_translation_review",
-      "source_bio_sha256": "a26168c8daff39494027f5390a712027a44fb6a2fc2bb0015d2bf2c0ef1a216b",
-      "display_name": "CRi",
-      "bio": "CRi is the stage name of Christophe Dubé, a Québec electronic musician and producer. He began as a beatboxer in the electro-hip-hop group Feuilles et Racines before launching his solo electronic project with a self-released EP in 2013. He signed to the UK label Anjunadeep in 2019. His 2020 debut album Juvenile, featuring the Daniel Bélanger collaboration \"Signal,\" blended warm house grooves with French-language songwriting; it earned an Electronic Album of the Year nomination at the 2021 Juno Awards. In 2021 he was named Révélation de l'année (Breakthrough Artist) at ADISQ, and he followed up with the album Miracles (2023), featuring Half Moon Run and Klô Pelgag. His earlier EPs include Tell Her (2016) and Initial (2019); Someone Else (2017) earned a Juno nomination for Electronic Album of the Year in 2018.",
-      "city": "Montréal, Québec",
-      "country": "Canada",
-      "website": "",
-      "instagram": "",
-      "sources": [
-        "https://en.wikipedia.org/wiki/CRi",
-        "https://anjunadeep.com/products/393525-i-can-make-it",
-        "https://anjunadeep.com/us/features/cri-announces-new-album-miracles",
-        "https://www.adisq.com/2021/11/07/devoilement-des-gagnants-gala-de-ladisq-2021/",
-        "https://junoawards.ca/awards/past-winners-nominees/page/199/?sort=ASC&sortby=year"
-      ]
-    },
-    {
-      "key": "deadly alfano",
-      "reason": "missing_translation",
-      "source_bio_sha256": "6c528f5db3926e4c1a70ebdc1c6b5bebaa197b9008c1e4927ee83606b064fb5a",
-      "display_name": "Deadly Alfano",
-      "bio": "Deadly Alfano is the solo project of Toronto singer-songwriter Francesco Alfano, launched after years fronting the Toronto band Lucid Movement. His single \"Shelter,\" released October 2, 2026, was produced by J.C. Sandoval of St. Doval, mixed by Andrew Lauzon at Hamilton's Grant Avenue Studio and mastered by Noah Mintz at Lacquer Channel. Alfano leads the live band on vocals and guitar, joined by Sandoval on bass, Trison Boyes on guitar and Adam Houle on drums.",
-      "city": "Toronto, Ontario",
-      "country": "Canada",
-      "website": "",
-      "instagram": "https://www.instagram.com/deadlyalfano",
-      "sources": [
-        "https://tinnitist.com/2026/10/07/deadly-alfano-offers-you-shelter/",
-        "https://spillmagazine.com/spill-new-music-deadly-alfano-shelter/",
-        "https://www.recordworldinternational.com/2026/10/07/toronto-folk-rocker-deadly-alfano-carves-out-a-sanctuary-of-red-clay-and-renaissance-spirit-on-new-single-shelter/"
-      ]
-    },
-    {
-      "key": "dear rouge",
-      "reason": "short_translation_review",
-      "source_bio_sha256": "364d9e7ac9212b60ee3d201496a0435f477d3cb97215a52d5ea98a6f66424957",
-      "display_name": "Dear Rouge",
-      "bio": "Dear Rouge are a Vancouver-based husband-and-wife alternative rock duo formed in 2012 by Danielle and Drew McTaggart. Both were touring musicians in other projects (Danielle in the duo Gaetz Ave, Drew in the band Maclean) when they met, married, and started the band, taking its name from Danielle's hometown of Red Deer, Alberta. After winning Vancouver's Peak Performance Project in 2012, their self-released single \"I Heard I Had\" became a Canadian radio hit and won the SOCAN Songwriting Prize. Following their major-label debut Black to Gold (2015), they won the Juno Award for Breakthrough Group of the Year in 2016. They followed it with PHASES (2018), Spirit (2022) and Lonesome High (2024).",
-      "city": "Vancouver, British Columbia",
-      "country": "Canada",
-      "website": "https://dearrouge.com/",
-      "instagram": "https://www.instagram.com/dearrouge/",
-      "sources": [
-        "https://www.allmusic.com/artist/dear-rouge-mn0003345641",
-        "https://www.socan.com/dear-rouge-wins-10000-socan-songwriting-prize/",
-        "https://www.universalmusic.ca/2014/10/16/universal-music-canada-signs-vancouver-synth-rock-duo-dear-rouge/",
-        "https://junoawards.ca/awards/past-winners-nominees/page/343/?sort=DESC&sortby=name",
-        "https://en.wikipedia.org/wiki/Dear_Rouge"
-      ]
-    },
-    {
-      "key": "dee end",
-      "reason": "missing_translation",
-      "source_bio_sha256": "2165b07dc3f1232826fdabeaa86c1ff6f18bd8ea132569de1636cae068522e28",
-      "display_name": "Dee End",
-      "bio": "Dee End is a French-language rap artist from Montreal. His releases include Amour Et Trahison and ALTER EGO, alongside tracks “Occupation Hood,” “Mood Gouyad” and “Star 2 Quoi.”",
-      "city": "Montreal, Quebec",
-      "country": "Canada",
-      "website": "",
-      "instagram": "",
-      "sources": []
-    },
-    {
-      "key": "desiire",
-      "reason": "short_translation_review",
-      "source_bio_sha256": "c29667a448dbf782f721661a0187a9c5856a4dd362edd15228a6758d77868c48",
-      "display_name": "Desiire",
-      "bio": "Desiire is a Toronto-based singer-songwriter born in Kinshasa, in the Democratic Republic of the Congo, who moved to Scarborough at 12. He began singing in his mid-teens, blending '90s R&B vocals with synth-pop and electronic production. His releases include the Starlight EP (2021). In 2020 he sang on ArtistsCAN's all-star rendition of \"Lean on Me\" for COVID-19 relief in Canada, alongside Justin Bieber, Bryan Adams, Avril Lavigne and others.",
-      "city": "Toronto, Ontario",
-      "country": "Canada",
-      "website": "",
-      "instagram": "",
-      "sources": [
-        "https://ago.ca/agoinsider/burning-desiire",
-        "https://www.wavelengthmusic.ca/artist/desiire/",
-        "https://torontoguardian.com/2018/09/toronto-rb-hiphop-soul-desiire/",
-        "https://harthousedemo.wordpress.com/2017/08/10/bilingual-songwriting-and-adapting-to-torontos-shrinking-live-music-scene-an-interview-with-desiire/",
-        "https://music.amazon.com/artists/B06XB2J93J/desiire"
       ]
     }
   ]
