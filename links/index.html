@@ -31,7 +31,11 @@ a{color:inherit;text-decoration:none}
 .arrow{flex:none;font-size:1.4rem;font-weight:600;color:#C7443E}
 .row.listen{background:#111214;color:#FBF8F2;border-color:#111214;padding:20px 18px}
 .row.listen .detail{color:#D8D2C4}
-.play{flex:none;width:58px;height:58px;border-radius:50%;background:#C7443E;color:#fff;display:flex;align-items:center;justify-content:center;font-size:1.35rem;padding-left:4px}
+.play{flex:none;width:58px;height:58px;border-radius:50%;background:#C7443E;color:#fff;display:flex;align-items:center;justify-content:center;font-size:1.35rem;padding-left:4px;border:none;cursor:pointer;font-family:inherit}
+.play:hover,.play:focus-visible{background:#A93530;outline:3px solid #FBF8F2;outline-offset:3px}
+.play .spin{display:block;width:24px;height:24px;border:4px solid rgba(255,255,255,.35);border-top-color:#fff;border-radius:50%;animation:ndspin .7s linear infinite}@keyframes ndspin{to{transform:rotate(360deg)}}
+.connect{height:6px;margin:8px 0 2px;border-radius:99px;background:rgba(251,248,242,.18);overflow:hidden;opacity:0;transition:opacity .25s ease;max-width:320px}.connect.on{opacity:1}.connect i{display:block;height:100%;width:0%;border-radius:99px;background:linear-gradient(90deg,#A93530,#C7443E,#FF9A94);transition:width .35s ease}@media(prefers-reduced-motion:reduce){.connect,.connect i{transition:none}.play .spin{animation:none}}
+.np{overflow-wrap:anywhere}
 .box{border:2px solid #111214;border-radius:10px;overflow:hidden;background:#FFFDF6;margin-top:20px}
 .box-head{background:#111214;color:#FBF8F2;padding:14px 18px;display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .box-head .headline{margin:0;font-size:1.3rem}
@@ -49,15 +53,21 @@ a{color:inherit;text-decoration:none}
   <h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Northern Dial — All Killer, All CanCon</h1>
   <img class="logo" src="https://i.imgur.com/XIAPd0N.png" alt="Northern Dial — All Killer, All CanCon" width="1024" height="1024">
 
-  <a class="row listen" href="https://www.northerndial.ca/" data-destination="listen-live">
-    <span class="play" aria-hidden="true">&#9654;</span>
+  <!-- In-page player restored Dec 21, 2026 at Riley's request. Marked
+       data-nd-persistent-player so nd-shell.js does not inject its mini
+       player on top of this one (shell still loads GA4). Plain audio
+       element, no crossOrigin/WebAudio: iOS path per Dec 15 fix. -->
+  <section class="row listen" data-nd-persistent-player aria-label="Northern Dial live player">
+    <button class="play" id="playBtn" type="button" aria-label="Play Northern Dial live"><span id="playIcon" aria-hidden="true">&#9654;</span></button>
     <span class="txt">
-      <p class="eyebrow">&#9679; On air &middot; 24/7</p>
+      <p class="eyebrow" id="npStatus" aria-live="polite">&#9679; On air &middot; 24/7</p>
       <p class="headline">Listen live</p>
-      <p class="detail">Northern Dial Radio, live around the clock.</p>
+      <div class="connect" id="connectBar" aria-hidden="true"><i id="connectFill"></i></div>
+      <p class="detail np" id="npDetail">Northern Dial Radio, live around the clock.</p>
     </span>
-    <span class="arrow" aria-hidden="true">&rsaquo;</span>
-  </a>
+    <a class="arrow" href="https://www.northerndial.ca/" data-destination="listen-live" aria-label="Open northerndial.ca">&rsaquo;</a>
+    <audio id="stream" preload="none" playsinline webkit-playsinline src="https://a10.asurahosting.com:7220/radio.mp3"></audio>
+  </section>
 
   <a class="row" href="https://www.northerndial.ca/index.html?request=" data-destination="request-a-song">
     <span class="txt">
@@ -136,6 +146,77 @@ document.querySelectorAll('[data-destination]').forEach(function(a){
     }
   });
 });
+</script>
+<script>
+(function(){
+  var STREAM='https://a10.asurahosting.com:7220/radio.mp3';
+  var audio=document.getElementById('stream'),btn=document.getElementById('playBtn'),icon=document.getElementById('playIcon'),status=document.getElementById('npStatus');
+  var wantPlay=false,attempts=0,timer=null,gen=0;
+  // Honest connecting progress: live stream, no total, no real iOS %.
+  var bar=document.getElementById('connectBar'),fill=document.getElementById('connectFill'),pct=0,barTimer=null,barOn=false;
+  function barRender(){fill.style.width=pct.toFixed(1)+'%';bar.className='connect'+(barOn?' on':'');bar.setAttribute('aria-hidden',barOn?'false':'true');}
+  function barAdvance(t){if(!barOn)return;pct=Math.max(pct,Math.min(t,92));barRender();}
+  function barStart(){barOn=true;pct=Math.max(pct,8);if(barTimer)clearInterval(barTimer);barTimer=setInterval(function(){var gap=88-pct;if(gap>0.2){pct+=Math.max(0.35,gap*0.045);barRender();}},160);barRender();}
+  function barStop(done){if(barTimer){clearInterval(barTimer);barTimer=null;}if(done&&barOn){pct=100;barRender();setTimeout(function(){barOn=false;pct=0;barRender();},450);}else{barOn=false;pct=0;barRender();}}
+  audio.addEventListener('loadstart',function(){barAdvance(22);});
+  audio.addEventListener('progress',function(){var b=0;try{if(audio.buffered&&audio.buffered.length)b=audio.buffered.end(audio.buffered.length-1)-(audio.currentTime||0);}catch(e){}barAdvance(b>0?35+Math.min(b,6)/6*50:40);});
+  audio.addEventListener('loadeddata',function(){barAdvance(65);});
+  audio.addEventListener('canplay',function(){barAdvance(90);});
+  function connecting(){barStart();status.innerHTML='&#9679; Connecting&hellip;';icon.innerHTML='<span class="spin"></span>';btn.style.paddingLeft='0';btn.setAttribute('aria-busy','true');btn.setAttribute('aria-label','Connecting to Northern Dial live');}
+  function playing(){barStop(true);status.innerHTML='&#9679; Playing &middot; On air 24/7';icon.innerHTML='&#10074;&#10074;';btn.style.paddingLeft='0';btn.removeAttribute('aria-busy');btn.setAttribute('aria-label','Pause Northern Dial live');}
+  function paused(){barStop(false);status.innerHTML='&#9679; Paused &middot; On air 24/7';icon.innerHTML='&#9654;';btn.style.paddingLeft='4px';btn.removeAttribute('aria-busy');btn.setAttribute('aria-label','Play Northern Dial live');}
+  function retry(){barStop(false);wantPlay=false;status.innerHTML='&#9679; Tap to retry';icon.innerHTML='&#9654;';btn.style.paddingLeft='4px';btn.removeAttribute('aria-busy');btn.setAttribute('aria-label','Retry Northern Dial live');}
+  function clearTimer(){if(timer){clearTimeout(timer);timer=null;}}
+  function fail(g){
+    if(!wantPlay||g!==gen)return;
+    clearTimer();
+    if(attempts<1){attempts++;attempt(true);return;}
+    retry();
+  }
+  function attempt(fresh){
+    var g=++gen;
+    connecting();
+    if(fresh){try{audio.pause();}catch(e){} audio.src=STREAM+'?nd='+Date.now(); audio.load();}
+    clearTimer();
+    timer=setTimeout(function(){if(wantPlay&&audio.paused)fail(g);},10000);
+    var p;
+    try{p=audio.play();}catch(e){fail(g);return;}
+    if(p&&p.catch)p.catch(function(){fail(g);});
+  }
+  btn.addEventListener('click',function(){
+    if(wantPlay&&!audio.paused){wantPlay=false;gen++;clearTimer();audio.pause();paused();return;}
+    if(typeof window.gtag==='function'){
+      window.gtag('event','bio_link_click',{destination:'listen-live',transport_type:'beacon'});
+    }
+    wantPlay=true;attempts=0;attempt(false);
+  });
+  audio.addEventListener('playing',function(){clearTimer();attempts=0;if(wantPlay)playing();});
+  audio.addEventListener('waiting',function(){if(wantPlay)connecting();});
+  audio.addEventListener('stalled',function(){
+    if(!wantPlay)return;
+    connecting();
+    clearTimer();
+    var g=gen;
+    timer=setTimeout(function(){if(wantPlay&&audio.paused)fail(g);},12000);
+  });
+  audio.addEventListener('pause',function(){if(!wantPlay)paused();});
+  function update(){
+    fetch('https://a10.asurahosting.com/api/nowplaying/491',{cache:'no-store'})
+      .then(function(r){return r.json();})
+      .then(function(d){
+        var s=d&&d.now_playing&&d.now_playing.song;
+        if(s&&s.title){
+          document.getElementById('npDetail').textContent=(s.artist?s.artist+' \u2014 ':'')+s.title;
+        }
+        try{
+          if('mediaSession' in navigator&&s&&s.title){
+            navigator.mediaSession.metadata=new MediaMetadata({title:s.title,artist:s.artist||'Northern Dial',album:'Northern Dial Radio'});
+          }
+        }catch(e){}
+      }).catch(function(){});
+  }
+  update();setInterval(update,20000);
+})();
 </script>
 </body>
 </html>
