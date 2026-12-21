@@ -1,8 +1,217 @@
 {
-  "directory_accordions": 1991,
-  "profile_backed_accordions": 1211,
-  "standalone_profile_files": 1356,
-  "issue_count": 0,
-  "issue_types": {},
-  "issues": []
+  "directory_accordions": 1992,
+  "profile_backed_accordions": 1214,
+  "standalone_profile_files": 1386,
+  "issue_count": 40,
+  "issue_types": {
+    "bad_profile_anchor": 2,
+    "bad_profile_cta": 2,
+    "bad_profile_name_link": 2,
+    "broken_back_anchor": 2,
+    "duplicate_or_missing_profile_block": 2,
+    "missing_dropdown_bio": 2,
+    "orphan_back_anchor": 28
+  },
+  "issues": [
+    {
+      "type": "missing_dropdown_bio",
+      "artist": "Ankur Sinha",
+      "detail": "Profile-backed accordion has no non-empty profile-bio"
+    },
+    {
+      "type": "bad_profile_name_link",
+      "artist": "Ankur Sinha",
+      "detail": "Expected one ./artists/ankur-sinha.html; found []"
+    },
+    {
+      "type": "bad_profile_cta",
+      "artist": "Ankur Sinha",
+      "detail": "Expected one View Full Profile link to ./artists/ankur-sinha.html; found []"
+    },
+    {
+      "type": "bad_profile_anchor",
+      "artist": "Ankur Sinha",
+      "detail": "Expected id=artist-ankur-sinha; found (none)"
+    },
+    {
+      "type": "duplicate_or_missing_profile_block",
+      "artist": "Ankur Sinha",
+      "detail": "Expected 1 artist-profile block; found 0"
+    },
+    {
+      "type": "missing_dropdown_bio",
+      "artist": "Sam Vasudeva",
+      "detail": "Profile-backed accordion has no non-empty profile-bio"
+    },
+    {
+      "type": "bad_profile_name_link",
+      "artist": "Sam Vasudeva",
+      "detail": "Expected one ./artists/sam-vasudeva.html; found []"
+    },
+    {
+      "type": "bad_profile_cta",
+      "artist": "Sam Vasudeva",
+      "detail": "Expected one View Full Profile link to ./artists/sam-vasudeva.html; found []"
+    },
+    {
+      "type": "bad_profile_anchor",
+      "artist": "Sam Vasudeva",
+      "detail": "Expected id=artist-sam-vasudeva; found (none)"
+    },
+    {
+      "type": "duplicate_or_missing_profile_block",
+      "artist": "Sam Vasudeva",
+      "detail": "Expected 1 artist-profile block; found 0"
+    },
+    {
+      "type": "orphan_back_anchor",
+      "artist": "al-marcelline",
+      "detail": "../artists.html#artist-al-marcelline"
+    },
+    {
+      "type": "broken_back_anchor",
+      "artist": "ankur-sinha",
+      "detail": "../artists.html#artist-ankur-sinha"
+    },
+    {
+      "type": "orphan_back_anchor",
+      "artist": "blackkingkofi",
+      "detail": "../artists.html#artist-blackkingkofi"
+    },
+    {
+      "type": "orphan_back_anchor",
+      "artist": "carmine",
+      "detail": "../artists.html#artist-carmine"
+    },
+    {
+      "type": "orphan_back_anchor",
+      "artist": "cat-sass",
+      "detail": "../artists.html#artist-cat-sass"
+    },
+    {
+      "type": "orphan_back_anchor",
+      "artist": "cedric-kgboy",
+      "detail": "../artists.html#artist-cedric-kgboy"
+    },
+    {
+      "type": "orphan_back_anchor",
+      "artist": "dan-woods",
+      "detail": "../artists.html#artist-dan-woods"
+    },
+    {
+      "type": "orphan_back_anchor",
+      "artist": "delta-88",
+      "detail": "../artists.html#artist-delta-88"
+    },
+    {
+      "type": "orphan_back_anchor",
+      "artist": "draemus-the-alien",
+      "detail": "../artists.html#artist-draemus-the-alien"
+    },
+    {
+      "type": "orphan_back_anchor",
+      "artist": "dudley-dluv-patrick",
+      "detail": "../artists.html#artist-dudley-dluv-patrick"
+    },
+    {
+      "type": "orphan_back_anchor",
+      "artist": "forgotten-tales",
+      "detail": "../artists.html#artist-forgotten-tales"
+    },
+    {
+      "type": "orphan_back_anchor",
+      "artist": "francis-baptiste",
+      "detail": "../artists.html#artist-francis-baptiste"
+    },
+    {
+      "type": "orphan_back_anchor",
+      "artist": "jesse-beninger",
+      "detail": "../artists.html#artist-jesse-beninger"
+    },
+    {
+      "type": "orphan_back_anchor",
+      "artist": "jj-tweedy",
+      "detail": "../artists.html#artist-jj-tweedy"
+    },
+    {
+      "type": "orphan_back_anchor",
+      "artist": "k-forte",
+      "detail": "../artists.html#artist-k-forte"
+    },
+    {
+      "type": "orphan_back_anchor",
+      "artist": "kdb",
+      "detail": "../artists.html#artist-kdb"
+    },
+    {
+      "type": "orphan_back_anchor",
+      "artist": "kunle",
+      "detail": "../artists.html#artist-kunle"
+    },
+    {
+      "type": "orphan_back_anchor",
+      "artist": "lion-luciano",
+      "detail": "../artists.html#artist-lion-luciano"
+    },
+    {
+      "type": "orphan_back_anchor",
+      "artist": "mad-wet-sea",
+      "detail": "../artists.html#artist-mad-wet-sea"
+    },
+    {
+      "type": "orphan_back_anchor",
+      "artist": "mar",
+      "detail": "../artists.html#artist-mar"
+    },
+    {
+      "type": "orphan_back_anchor",
+      "artist": "marc-merilainen",
+      "detail": "../artists.html#artist-marc-merilainen"
+    },
+    {
+      "type": "orphan_back_anchor",
+      "artist": "mughal",
+      "detail": "../artists.html#artist-mughal"
+    },
+    {
+      "type": "orphan_back_anchor",
+      "artist": "nadia",
+      "detail": "../artists.html#artist-nadia"
+    },
+    {
+      "type": "orphan_back_anchor",
+      "artist": "new-rationals",
+      "detail": "../artists.html#artist-new-rationals"
+    },
+    {
+      "type": "broken_back_anchor",
+      "artist": "sam-vasudeva",
+      "detail": "../artists.html#artist-sam-vasudeva"
+    },
+    {
+      "type": "orphan_back_anchor",
+      "artist": "stun",
+      "detail": "../artists.html#artist-stun"
+    },
+    {
+      "type": "orphan_back_anchor",
+      "artist": "sunken-hook",
+      "detail": "../artists.html#artist-sunken-hook"
+    },
+    {
+      "type": "orphan_back_anchor",
+      "artist": "talon",
+      "detail": "../artists.html#artist-talon"
+    },
+    {
+      "type": "orphan_back_anchor",
+      "artist": "tommy-alger",
+      "detail": "../artists.html#artist-tommy-alger"
+    },
+    {
+      "type": "orphan_back_anchor",
+      "artist": "westcoast-outlaws",
+      "detail": "../artists.html#artist-westcoast-outlaws"
+    }
+  ]
 }
