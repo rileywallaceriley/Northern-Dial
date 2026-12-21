@@ -344,6 +344,21 @@
       ]
     },
     {
+      "key": "arman-ayva",
+      "reason": "missing_translation",
+      "source_bio_sha256": "a8a06be019b7c21b3846119c6360a42ce301deabb030e2acb24e723dd0bb596e",
+      "display_name": "Arman Ayva",
+      "bio": "Arman Ayva is a Montreal-based independent jazz-fusion composer, instrumental artist, and multimedia storyteller crafting music at the intersection of groove and melody. His sound lives in the space between live instrumentation and electronic exploration, blending deep basslines, funk grooves, and cinematic world influences.\n\nHis recent catalog includes the 10-track album Roots alongside tracks like “She Looks So Happy,” “Memory,” and “Thirsty Arab (Tales of Scheherazade).” Outside of composing, he curates the Spotify playlist Funky Jazz Mood Lifter and builds interactive music and audio projects at armanayva.com.",
+      "city": "Montréal, Québec",
+      "country": "Canada",
+      "website": "",
+      "instagram": "",
+      "sources": [
+        "https://armanayva.com/",
+        "https://on.soundcloud.com/PbaeiUWhB5A6xg5ho6"
+      ]
+    },
+    {
       "key": "arpin lépine",
       "reason": "short_translation_review",
       "source_bio_sha256": "a056cf2bca00a508e256d763903483e95bdebdcfe320852a1adc1c9231fc8e40",
@@ -441,17 +456,15 @@
     {
       "key": "blackkingkofi",
       "reason": "missing_translation",
-      "source_bio_sha256": "e52aedb1e68a6ed8de65fd69890b3eed82a54ff4a98b2fc880a5b40bcffea629",
-      "display_name": "blackkingkofi",
-      "bio": "blackkingkofi is a Toronto hip-hop artist. “Real or Fake 2” is his 2026 track on Northern Dial. Full bio pending.",
+      "source_bio_sha256": "b372f3d4723eb287f205e2a77921c92850d841e1de1dd223f4147498e68015ff",
+      "display_name": "Blackkingkofi",
+      "bio": "Blackkingkofi is an independent rapper based in Toronto and raised in Trinidad and Tobago. His Trinidadian cadence runs through his Caribbean rap, from “Out The Country” to the grittier “Real or Fake 2,” a track about loyalty and how friendships change after loss. He shows a more melodic side on “My Way,” his R&B collaboration with S the Ghost.",
       "city": "Toronto, Ontario",
       "country": "Canada",
       "website": "",
       "instagram": "",
       "sources": [
-        "https://open.spotify.com/track/5XaUSLIOb15VStfFVZchML",
-        "https://www.youtube.com/watch?v=1jHG5lFHnPs",
-        "https://www.thehypemagazine.com/2022/01/14/blackkingkofi-announces-record-label-distribution-company-plans-for-middle-of-2022/"
+        "https://open.spotify.com/track/5XaUSLIOb15VStfFVZchML"
       ]
     },
     {
@@ -549,16 +562,17 @@
     {
       "key": "carmine",
       "reason": "missing_translation",
-      "source_bio_sha256": "c67173e059c40025bc2791d5a12c740c8f6f146bde73a827c1dea79adb17db6c",
+      "source_bio_sha256": "020224a11b16f777b45eafc9c3274b442c4f9704ece4ac3febdffaa6a58b1785",
       "display_name": "Carmine",
-      "bio": "Carmine is a Victoria, British Columbia alternative rock artist. “Want Me To” is the track on Northern Dial. Full bio pending.",
+      "bio": "Carmine is a four-piece female-fronted alt-rock band from Victoria, BC. Their first five singles earned them a loyal and growing fanbase on social media, as well as The Zone Radio’s “Band of the Month” spotlight. Carmine’s sound ranges from the gritty and spiteful to the sweet and playful, unafraid to explore emotional and sonic depths while remaining true to their alt-rock, indie roots.\n\n“Want Me To” is the track on Northern Dial.",
       "city": "Victoria, British Columbia",
       "country": "Canada",
       "website": "",
       "instagram": "",
       "sources": [
+        "https://thatbandcarmine.bandcamp.com/community",
         "https://open.spotify.com/track/34dTHyk6eEHEVmUvaVkwPh",
-        "https://www.youtube.com/watch?v=bMBghKdQTSE"
+        "https://www.thatbandcarmine.com/"
       ]
     },
     {
@@ -750,23 +764,6 @@
       "website": "",
       "instagram": "",
       "sources": []
-    },
-    {
-      "key": "connor price",
-      "reason": "short_translation_review",
-      "source_bio_sha256": "6b5b6d246b845b77af7cbad94bfdd353a39194d686f946b9edd3d30dcd390697",
-      "display_name": "Connor Price",
-      "bio": "Connor Price is a Canadian rapper, actor, and internet personality from Markham, Ontario. He began performing at six and built a long acting career first, appearing as Jay Braddock in the film Cinderella Man (2005), as Kenny on Syfy's Being Human, and as Harry James on CBC's X Company. He turned to hip-hop in the late 2010s, releasing the debut project 4 of Clubs in 2018. In 2022 he released the singles \"Spinnin,\" \"Bankroll,\" and \"Buddy,\" followed by the viral Spin the Globe series, in which he collaborates with an artist from whichever country his finger lands on, released as the Spin the Globe project (2023) and Spin the Globe 2 (2024). His debut studio album About Time arrived in 2025.",
-      "city": "",
-      "country": "Canada",
-      "website": "https://www.connorprice.com/",
-      "instagram": "https://www.instagram.com/connorprice/",
-      "sources": [
-        "https://ca.rollingstone.com/connor-price-future-of-music-2026/",
-        "https://en.wikipedia.org/wiki/Connor_Price",
-        "https://music.apple.com/us/album/spin-the-globe/1666453562",
-        "https://music.apple.com/us/song/1652245013"
-      ]
     }
   ]
 }
