@@ -3273,6 +3273,10 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://www.northerndial.ca/artists/masterlink.html</loc>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://www.northerndial.ca/artists/mastermind.html</loc>
     <priority>0.7</priority>
   </url>
