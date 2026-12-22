@@ -65,6 +65,13 @@ h2{font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:2.35rem;letter-
 .player .track{font-family:'Oswald',sans-serif;font-size:.98rem;font-weight:700}
 .player audio{width:100%;margin-top:10px}
 @media(max-width:640px){.wrap{padding:24px 16px 64px}.head{padding:22px 20px}.day{padding:18px}.picks li{flex-wrap:wrap}}
+.day-share{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px;margin:18px 0 2px;padding:16px 0 2px;border-top:4px solid #C33}
+.day-share a,.day-share button{display:inline-flex;align-items:center;justify-content:center;min-height:42px;margin:0;border:2px solid #1a1a1a;border-radius:999px;padding:9px 18px;font-family:'Oswald',sans-serif;font-weight:700;font-size:.8rem;letter-spacing:.09em;line-height:1;text-transform:uppercase;text-decoration:none;white-space:nowrap;cursor:pointer}
+.day-download{background:#C33;border-color:#C33;color:#fff}.day-download:hover,.day-download:focus{background:#1a1a1a;border-color:#1a1a1a}
+.day-spotify{background:#1a1a1a;border-color:#1a1a1a;color:#fff}.day-spotify:hover,.day-spotify:focus{background:#C33;border-color:#C33}
+.day-share button{background:#fff;border-color:#1a1a1a;color:#1a1a1a}.day-share button:hover,.day-share button:focus{background:#1a1a1a;color:#fff}
+@media(max-width:640px){.day-share{gap:8px}.day-share a,.day-share button{min-height:40px;padding:8px 12px;font-size:.72rem}}
+.day-share{border-top:none;margin:0 0 16px;padding:0;justify-content:flex-start}
 </style>
 </head>
 <body>
@@ -95,7 +102,7 @@ h2{font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:2.35rem;letter-
 <details class="day" open>
   <summary><h3>Tuesday, December 22, 2026</h3></summary>
   <p class="theme">Eleven songs, 15:11. Discovery first, one throwback.</p>
-  <div class="more" style="margin:0 0 16px"><a href="https://drive.google.com/file/d/1Elu0XDGW23nr10AxpdFNhPjOCCkB6sYt/view?usp=drivesdk" style="background:#CC3333;border-color:#CC3333;color:#fff;font-size:1rem;padding:15px 22px">Download the mix</a><a href="https://open.spotify.com/playlist/0AjXjdyqNsGrumSChRNWVY">Listen on Spotify</a></div>
+  <p class="day-share"><a class="day-download" href="https://drive.google.com/file/d/1Elu0XDGW23nr10AxpdFNhPjOCCkB6sYt/view?usp=drivesdk" target="_blank" rel="noopener">Download the live mix</a><a class="day-spotify" href="https://open.spotify.com/playlist/0AjXjdyqNsGrumSChRNWVY" target="_blank" rel="noopener">Listen on Spotify</a><button type="button" id="copy-mix-link" aria-label="Copy link to The Daily Mix Down">Copy link</button></p>
   <ol class="picks">
     <li><span class="n">0:10</span><span class="song"><span class="title">Dreams.</span> <span class="artist">Sajaa. (2025)</span></span><a class="req" href="https://www.northerndial.ca/index.html?request=Sajaa%20Dreams">Request</a></li>
     <li><span class="n">1:08</span><span class="song"><span class="title">Still Not Finished</span> <span class="artist">TALON (2026)</span></span><a class="req" href="https://www.northerndial.ca/index.html?request=TALON%20Still%20Not%20Finished">Request</a></li>
@@ -137,5 +144,5 @@ h2{font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:2.35rem;letter-
 </div>
 <footer class="foot"><p>Northern Dial is independent Canadian music radio, streaming 24/7. <a href="https://www.northerndial.ca/">Listen live</a> or <a href="https://www.northerndial.ca/requests.html">request a song</a>.</p></footer>
 </div></main>
-</body>
+<script>document.getElementById("copy-mix-link").addEventListener("click",function(){var b=this;navigator.clipboard.writeText(location.href).then(function(){b.textContent="Copied";setTimeout(function(){b.textContent="Copy link"},1800)})});</script></body>
 </html>
