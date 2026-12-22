@@ -46,6 +46,14 @@ a{color:inherit;text-decoration:none}
 .seg .txt{flex:1;min-width:0}
 .seg .headline{font-size:1.18rem}
 .foot{text-align:center;margin:26px 0 0;font-size:.78rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:#8A8474}
+/* Bio-link page is standalone by design: nd-shell.js loads for GA4 only.
+   This page does not load nd-shell.css, so the shell's injected site
+   header/nav rendered unstyled (giant logo, run-together menu text,
+   zoomed-out layout on mobile, Riley screenshot Dec 22 2026). Suppress
+   the injected shell chrome here; no other page is affected. */
+[data-nd-shell]{display:none!important}
+html,body{overflow-x:hidden}
+img{max-width:100%}
 </style>
 </head>
 <body>
@@ -83,6 +91,17 @@ a{color:inherit;text-decoration:none}
       <p class="eyebrow">Stories &amp; guides</p>
       <p class="headline">Read the blog</p>
       <p class="detail">Features, playlists and Canadian music worth knowing.</p>
+    </span>
+    <span class="arrow" aria-hidden="true">&rsaquo;</span>
+  </a>
+
+  <!-- Daily Mix Down download card: update href + date daily with that
+       day's episode Drive link (anyone-with-link). Added Dec 22, 2026. -->
+  <a class="row" href="https://drive.google.com/file/d/1Elu0XDGW23nr10AxpdFNhPjOCCkB6sYt/view?usp=drivesdk" data-destination="daily-mix-down-download">
+    <span class="txt">
+      <p class="eyebrow">Today &middot; Dec 22</p>
+      <p class="headline">Download today&rsquo;s Mix Down mix</p>
+      <p class="detail">DJ UpNorth&rsquo;s full Daily Mix Down, free to download.</p>
     </span>
     <span class="arrow" aria-hidden="true">&rsaquo;</span>
   </a>
