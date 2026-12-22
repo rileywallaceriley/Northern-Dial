@@ -1446,6 +1446,7 @@ body#top .custom-player .nd-alexa-listening-command{font-family:'Roboto Condense
           <li><a class="nd-dial-row" href="/features/throwback-hour.html" data-start="1 PM"><span class="nd-dial-time">1 PM</span><span class="nd-dial-feature"><span class="nd-dial-name">Throwback Hour</span><span class="nd-dial-desc">A full hour of Canadian classics, deep cuts and sing-alongs.</span></span><span class="nd-dial-chev" aria-hidden="true">&rsaquo;</span></a></li>
           <li><a class="nd-dial-row" href="/features/garage-hour.html" data-start="3 PM"><span class="nd-dial-time">3 PM<small>Weekdays</small></span><span class="nd-dial-feature"><span class="nd-dial-name">Garage Hour</span><span class="nd-dial-desc">30 minutes of Canadian indie rock, weekdays.</span></span><span class="nd-dial-chev" aria-hidden="true">&rsaquo;</span></a></li>
           <li><a class="nd-dial-row" href="/features/whats-popping.html" data-start="4 PM"><span class="nd-dial-time">4 PM</span><span class="nd-dial-feature"><span class="nd-dial-name">Northern Bars: What&#x27;s Popping 5-Pack</span><span class="nd-dial-desc">Five brand-new hip-hop tracks. The freshest bars in the country.</span></span><span class="nd-dial-chev" aria-hidden="true">&rsaquo;</span></a></li>
+          <li><a class="nd-dial-row" href="/features/daily-mix-down.html" data-start="5 PM"><span class="nd-dial-time">5 PM</span><span class="nd-dial-feature"><span class="nd-dial-name">The Daily Mix Down</span><span class="nd-dial-desc">DJ UpNorth mixes Canadian hip-hop, R&amp;B and pop. Your daily dose of up north flavor.</span></span><span class="nd-dial-chev" aria-hidden="true">&rsaquo;</span></a></li>
           <li><a class="nd-dial-row" href="/features/coast-to-coast-five.html" data-start="6 PM"><span class="nd-dial-time">6 PM</span><span class="nd-dial-feature"><span class="nd-dial-name">Coast to Coast Five <span class="nd-dial-pill nd-dial-pill-replay">Replay</span></span><span class="nd-dial-desc">This morning's five, one more spin for the drive home.</span></span><span class="nd-dial-chev" aria-hidden="true">&rsaquo;</span></a></li>
           <li><a class="nd-dial-row" href="/features/velvet-hour.html" data-start="7 PM"><span class="nd-dial-time">7 PM<small>Weekdays</small></span><span class="nd-dial-feature"><span class="nd-dial-name">Velvet Hour</span><span class="nd-dial-desc">30 minutes of Canadian pop and R&amp;B, weekdays.</span></span><span class="nd-dial-chev" aria-hidden="true">&rsaquo;</span></a></li>
           <li><a class="nd-dial-row" href="/features/artist-5-pack.html" data-start="8 PM"><span class="nd-dial-time">8 PM</span><span class="nd-dial-feature"><span class="nd-dial-name">Artist 5-Pack</span><span class="nd-dial-desc">Five essential tracks, one artist. A nightly deep dive.</span></span><span class="nd-dial-chev" aria-hidden="true">&rsaquo;</span></a></li>
@@ -1535,17 +1536,17 @@ body#top .custom-player .nd-alexa-listening-command{font-family:'Roboto Condense
   // [start, end) in Toronto minutes: five-song features run about 20 minutes,
   // Throwback Hour runs 60. New Music Friday airs Fri-Sun only (noon and 11 PM).
   // Block Talk 5-Pack runs at midnight daily (0-20), listed last as the late-night closer.
-  var slots=[[540,560],[600,620],[660,680],[720,740],[780,840],[900,930],[960,980],[1080,1100],[1140,1170],[1200,1220],[0,20]]; var weekday=(wd!=='Sat'&&wd!=='Sun');
+  var slots=[[540,560],[600,620],[660,680],[720,740],[780,840],[900,930],[960,980],[1020,1035],[1080,1100],[1140,1170],[1200,1220],[0,20]]; var weekday=(wd!=='Sat'&&wd!=='Sun');
   var rows=document.querySelectorAll('.nd-dial-row');
-  if(!nmfDay&&rows[3]){var li=rows[3].closest('li');if(li)li.style.display='none';} if(!weekday){[5,8].forEach(function(i){if(rows[i]){var li=rows[i].closest('li');if(li)li.style.display='none';}});}
+  if(!nmfDay&&rows[3]){var li=rows[3].closest('li');if(li)li.style.display='none';} if(!weekday){[5,9].forEach(function(i){if(rows[i]){var li=rows[i].closest('li');if(li)li.style.display='none';}});}
   // Riley Dec 11 2026: show previous, current and next two only.
   var timeline=[];
   for(var i=0;i<rows.length;i++){
-    if(i===3&&!nmfDay)continue; if((i===5||i===8)&&!weekday)continue;
+    if(i===3&&!nmfDay)continue; if((i===5||i===9)&&!weekday)continue;
     timeline.push({idx:i,start:(i===rows.length-1)?0:slots[i][0],end:slots[i][1]});
     if(i===3)timeline.push({idx:3,start:1380,end:1400});
   }
-  timeline.push({idx:10,start:1440,end:1460});timeline.push({idx:0,start:1980,end:2000});
+  timeline.push({idx:11,start:1440,end:1460});timeline.push({idx:0,start:1980,end:2000});
   timeline.sort(function(a,b){return a.start-b.start;});
   var curPos=0;
   for(var t=0;t<timeline.length;t++){if(timeline[t].start<=mins)curPos=t;}

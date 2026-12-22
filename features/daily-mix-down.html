@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Daily Mix Down | Northern Dial</title>
+<meta name="description" content="Your daily dose of up north flavor. DJ UpNorth mixes Canadian hip-hop, R&B and pop every day at 5 PM ET on Northern Dial.">
+<meta name="theme-color" content="#CC3333">
+<!-- Daily Mix Down launch Dec 22, 2026. Built from mockup v2 from the real feature-page
+     pattern: features/block-talk-5-pack.html inline CSS + nd-shell.css
+     (header/nav) + nd-banner.css (landscape banner, page gradient). -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&amp;family=Oswald:wght@600;700&amp;family=Roboto+Condensed:wght@400;700&amp;display=swap" rel="stylesheet">
+<style>
+/* nd-banner.css: inner-page canvas + landscape banner */
+body{background:linear-gradient(to bottom,#f3eee3 0%,#f3eee3 10%,#eccfc8 34%,#df978b 68%,#cc3333 100%);background-repeat:no-repeat;background-size:100% 100%;min-height:100vh}
+.nd-site-header{align-items:center;background:#f3eee3 url('https://www.northerndial.ca/assets/northern-dial-home-hero.jpg?v=20260914c') center center/cover no-repeat;display:flex;height:clamp(250px,30vw,390px);justify-content:center;overflow:hidden;position:relative}
+.nd-site-logo{display:block;height:100%;width:100%}
+.nd-site-logo img{opacity:0;pointer-events:none}
+/* nd-shell.css: sticky nav */
+.nd-site-nav{background:#1a1a1a;border-bottom:2px solid #CC3333;position:sticky;top:0;z-index:10000}
+.nd-nav-inner{align-items:stretch;display:flex;justify-content:center;margin:0 auto;max-width:1200px;min-height:54px}
+.nd-primary-links{display:flex}
+.nd-nav-link,.nd-more-button{align-items:center;background:transparent;border:0;color:#fff;cursor:pointer;display:flex;font-family:'Oswald',sans-serif;font-size:.95rem;font-weight:700;justify-content:center;letter-spacing:.12em;line-height:1;min-height:54px;padding:14px 25px;text-decoration:none;text-transform:uppercase;white-space:nowrap}
+.nd-nav-link:hover,.nd-nav-link:focus,.nd-more-button:hover{background:#262626;color:#CC3333}
+.nd-more{display:flex;position:relative}
+.nd-more-button::after{content:'▾';font-family:Arial,sans-serif;font-size:.72em;margin-left:8px}
+.nd-more-menu{background:#1a1a1a;border:1px solid #343434;border-top:2px solid #CC3333;box-shadow:0 10px 24px rgba(0,0,0,.25);display:none;min-width:190px;position:absolute;right:0;top:100%;z-index:10001}
+.nd-more:hover .nd-more-menu,.nd-more:focus-within .nd-more-menu{display:block}
+.nd-more-menu .nd-nav-link{justify-content:flex-start;min-height:46px;padding:13px 18px}
+.nd-more-menu .nd-submit-link{background:#CC3333;color:#fff}
+.nd-more-menu .nd-submit-link:hover{background:#8B2323;color:#fff}
+@media(max-width:980px){.nd-nav-link,.nd-more-button{font-size:.88rem;letter-spacing:.09em;padding-left:18px;padding-right:18px}}
+@media(max-width:768px){.nd-site-header{background-position:72% center;height:250px}.nd-nav-inner{display:block;min-height:48px}.nd-primary-links{flex-wrap:wrap;justify-content:center}.nd-nav-link,.nd-more-button{min-height:46px;padding:12px 14px}}
+/* features/block-talk-5-pack.html inline CSS, verbatim values */
+*,*::before,*::after{box-sizing:border-box}html{background:#F6F1E7}body{margin:0;color:#1a1a1a;font-family:'Roboto Condensed',sans-serif;line-height:1.6}a{color:inherit}.wrap{max-width:860px;margin:0 auto;padding:36px 24px 82px}
+.head{background:linear-gradient(135deg,#1a1a1a 0%,#2a2a2a 100%);border:4px solid #C33;border-radius:10px;box-shadow:0 6px 24px rgba(0,0,0,.18);color:#fff;padding:28px}
+.kicker{margin:0 0 5px;color:#C33;font-family:'Oswald',sans-serif;font-weight:700;font-size:.78rem;letter-spacing:.16em;text-transform:uppercase}
+h1{margin:0;font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:clamp(2.7rem,7vw,4.4rem);letter-spacing:.03em;line-height:.96;text-transform:uppercase;color:#fff}
+.when{margin-top:10px;font-family:'Oswald',sans-serif;font-weight:600;font-size:.82rem;letter-spacing:.12em;text-transform:uppercase;color:#d8d8d8}
+.lede{font-size:1.18rem;line-height:1.55;color:#333;margin:26px 2px 8px;max-width:62ch}
+h2{font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:2.35rem;letter-spacing:.035em;line-height:1;text-transform:uppercase;margin:42px 0 16px;border-bottom:3px solid #1a1a1a;padding-bottom:8px}
+.day{background:#fff;border:3px solid #1a1a1a;border-radius:10px;padding:22px;margin:0 0 20px}
+.day h3{margin:0 0 6px;font-family:'Oswald',sans-serif;font-size:1.15rem;letter-spacing:.04em;text-transform:uppercase}
+.day .theme{margin:0 0 12px;color:#66635F}
+.picks{list-style:none;margin:0;padding:0}
+.picks li{display:flex;gap:12px;align-items:baseline;padding:9px 0;border-bottom:1px solid #D9D0BC}
+.picks li:last-child{border-bottom:none}
+.picks .n{font-family:'Oswald',sans-serif;font-weight:700;color:#C33;min-width:44px}
+.picks .song{flex:1;min-width:0}.picks .title{font-weight:700}.picks .artist{color:#66635F}
+.req{font-family:'Oswald',sans-serif;font-weight:700;font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;color:#9f2727;border-bottom:2px solid #C33;white-space:nowrap}
+.req:hover,.req:focus{color:#8B2323}
+.day>summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.day>summary::-webkit-details-marker{display:none}
+.day>summary::after{content:"+";font-family:'Oswald',sans-serif;font-weight:700;font-size:1.4rem;line-height:1;color:#C33;flex:none}
+.day[open]>summary::after{content:"\2013"}
+.day:not([open]) h3{margin-bottom:0}
+.more{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.more a{text-decoration:none;background:#fff;border:2px solid #1a1a1a;border-radius:7px;padding:11px 16px;font-family:'Oswald',sans-serif;font-weight:700;font-size:.86rem;letter-spacing:.09em;text-transform:uppercase}
+.more a:hover,.more a:focus{background:#1a1a1a;color:#fff}
+.foot{margin-top:48px;border-top:3px solid #1a1a1a;padding-top:18px;color:#666;font-size:.95rem}
+.foot a{color:#8B2323;font-weight:700}
+/* player: nd-shell mini-player colours */
+.player{background:#111214;border-top:3px solid #CC3333;border-radius:7px;color:#fff;padding:14px 16px;margin:0 0 16px}
+.player .status{font-family:'Oswald',sans-serif;font-size:.68rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:#b9b9b9}
+.player .track{font-family:'Oswald',sans-serif;font-size:.98rem;font-weight:700}
+.player audio{width:100%;margin-top:10px}
+@media(max-width:640px){.wrap{padding:24px 16px 64px}.head{padding:22px 20px}.day{padding:18px}.picks li{flex-wrap:wrap}}
+</style>
+</head>
+<body>
+<header class="nd-site-header"><a class="nd-site-logo" href="https://www.northerndial.ca/" aria-label="Northern Dial home"><img src="https://i.imgur.com/XIAPd0N.png" alt="Northern Dial"></a></header>
+<nav class="nd-site-nav" aria-label="Main navigation"><div class="nd-nav-inner"><div class="nd-primary-links">
+<a class="nd-nav-link" href="https://www.northerndial.ca/">Home</a>
+<a class="nd-nav-link" href="https://www.northerndial.ca/library.html">Songs</a>
+<a class="nd-nav-link" href="https://www.northerndial.ca/artists.html">Artists</a>
+<a class="nd-nav-link" href="https://www.northerndial.ca/discover.html">Discover</a>
+<a class="nd-nav-link" href="https://www.northerndial.ca/new-releases.html">New Releases</a>
+<a class="nd-nav-link" href="https://www.northerndial.ca/tv.html">TV</a>
+<a class="nd-nav-link" href="https://www.northerndial.ca/blog/">Blog</a>
+<div class="nd-more"><button class="nd-more-button" type="button">More</button><div class="nd-more-menu">
+<a class="nd-nav-link" href="https://www.northerndial.ca/about.html">About</a>
+<a class="nd-nav-link nd-submit-link" href="https://www.northerndial.ca/#submit">Submit</a>
+<a class="nd-nav-link" href="https://www.northerndial.ca/fr/">Français</a>
+</div></div>
+</div></div></nav>
+<main><div class="wrap">
+<header class="head">
+<p class="kicker">Northern Dial &middot; Daily Features</p>
+<h1>The Daily Mix Down</h1>
+<div class="when">5 PM ET, every day &middot; DJ UpNorth</div>
+</header>
+<p class="lede">Your daily dose of up north flavor. DJ UpNorth mixes Canadian hip-hop, R&amp;B and pop into one daily run, discovery first, one throwback a mix.</p>
+
+<h2>Latest Mix</h2>
+<details class="day" open>
+  <summary><h3>Tuesday, December 22, 2026</h3></summary>
+  <p class="theme">Eleven songs, 15:11. Discovery first, one throwback.</p>
+  <div class="more" style="margin:0 0 16px"><a href="https://drive.google.com/file/d/1Elu0XDGW23nr10AxpdFNhPjOCCkB6sYt/view?usp=drivesdk" style="background:#CC3333;border-color:#CC3333;color:#fff;font-size:1rem;padding:15px 22px">Download the mix</a><a href="https://open.spotify.com/playlist/0AjXjdyqNsGrumSChRNWVY">Listen on Spotify</a></div>
+  <ol class="picks">
+    <li><span class="n">0:10</span><span class="song"><span class="title">Dreams.</span> <span class="artist">Sajaa. (2025)</span></span><a class="req" href="https://www.northerndial.ca/index.html?request=Sajaa%20Dreams">Request</a></li>
+    <li><span class="n">1:08</span><span class="song"><span class="title">Still Not Finished</span> <span class="artist">TALON (2026)</span></span><a class="req" href="https://www.northerndial.ca/index.html?request=TALON%20Still%20Not%20Finished">Request</a></li>
+    <li><span class="n">2:43</span><span class="song"><span class="title">Bodies Dancing</span> <span class="artist">Kubla (2025)</span></span><a class="req" href="https://www.northerndial.ca/index.html?request=Kubla%20Bodies%20Dancing">Request</a></li>
+    <li><span class="n">3:41</span><span class="song"><span class="title">Discret</span> <span class="artist">Blynk (2025)</span></span><a class="req" href="https://www.northerndial.ca/index.html?request=Blynk%20Discret">Request</a></li>
+    <li><span class="n">4:35</span><span class="song"><span class="title">Drive By</span> <span class="artist">Simar, Manna Music (2026)</span></span><a class="req" href="https://www.northerndial.ca/index.html?request=Simar%20Drive%20By">Request</a></li>
+    <li><span class="n">6:05</span><span class="song"><span class="title">Free Me</span> <span class="artist">Ghostboyrj (2026)</span></span><a class="req" href="https://www.northerndial.ca/index.html?request=Ghostboyrj%20Free%20Me">Request</a></li>
+    <li><span class="n">7:33</span><span class="song"><span class="title">Private Dancer</span> <span class="artist">Danny Fernandes (2008) &middot; throwback</span></span><a class="req" href="https://www.northerndial.ca/index.html?request=Danny%20Fernandes%20Private%20Dancer">Request</a></li>
+    <li><span class="n">8:55</span><span class="song"><span class="title">WHAT U LIKE</span> <span class="artist">JJ ADRIAN (2025)</span></span><a class="req" href="https://www.northerndial.ca/index.html?request=JJ%20ADRIAN%20WHAT%20U%20LIKE">Request</a></li>
+    <li><span class="n">10:40</span><span class="song"><span class="title">popoff</span> <span class="artist">Sophie Powers (2025)</span></span><a class="req" href="https://www.northerndial.ca/index.html?request=Sophie%20Powers%20popoff">Request</a></li>
+    <li><span class="n">12:00</span><span class="song"><span class="title">Ashke</span> <span class="artist">Karan Aujla (2026)</span></span><a class="req" href="https://www.northerndial.ca/index.html?request=Karan%20Aujla%20Ashke">Request</a></li>
+    <li><span class="n">13:25</span><span class="song"><span class="title">You got me twisted</span> <span class="artist">Someje (2026)</span></span><a class="req" href="https://www.northerndial.ca/index.html?request=Someje%20You%20got%20me%20twisted">Request</a></li>
+  </ol>
+</details>
+
+<h2>Mix Archive</h2>
+<!-- Banked episodes publish on their day only, internal order: Dec 23 Velvet, Dec 24 Pop, Dec 25 Northern Bars, Dec 26 Throwback. Do not expose titles/links early. -->
+<details class="day"><summary><h3>Wednesday, December 23, 2026</h3></summary><p class="theme">New mix at 5 PM ET.</p></details>
+<details class="day"><summary><h3>Thursday, December 24, 2026</h3></summary><p class="theme">New mix at 5 PM ET.</p></details>
+<details class="day"><summary><h3>Friday, December 25, 2026</h3></summary><p class="theme">New mix at 5 PM ET.</p></details>
+<details class="day"><summary><h3>Saturday, December 26, 2026</h3></summary><p class="theme">New mix at 5 PM ET.</p></details>
+
+<h2>Mini Mixes &amp; Remixes</h2>
+<details class="day" open><summary><h3>Mini Mixes</h3></summary>
+<p class="theme">The short versions, built for Instagram. Remixes park here too.</p>
+<div class="more">
+<a href="https://www.instagram.com/northerndialradio">Watch the mini mix on Instagram</a>
+<a href="https://www.instagram.com/northerndialradio">Instagram</a>
+</div></details>
+
+<h2>More on the Dial</h2>
+<div class="more">
+<a href="https://www.northerndial.ca/">Listen Live</a>
+<a href="https://www.northerndial.ca/requests.html">Request a Song</a>
+<a href="https://www.northerndial.ca/#submit">Submit Your Music</a>
+<a href="https://www.northerndial.ca/features/whats-popping.html">Northern Bars: What's Popping</a>
+<a href="https://www.northerndial.ca/features/block-talk-5-pack.html">Block Talk 5-Pack</a>
+<a href="https://www.northerndial.ca/features/new-music-friday.html">New Music Friday</a>
+</div>
+<footer class="foot"><p>Northern Dial is independent Canadian music radio, streaming 24/7. <a href="https://www.northerndial.ca/">Listen live</a> or <a href="https://www.northerndial.ca/requests.html">request a song</a>.</p></footer>
+</div></main>
+</body>
+</html>
