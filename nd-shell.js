@@ -1311,12 +1311,13 @@
     if (document.querySelector('.nd-request-line')) return;
     const path = window.location.pathname;
     const isFrench = path === '/fr' || path.startsWith('/fr/') || new URLSearchParams(window.location.search).get('lang') === 'fr';
+    if (!document.querySelector('link[data-nd-banner-bottom]')) { const l=document.createElement('link'); l.rel='stylesheet'; l.href='/nd-banner.css?v=20261223bottom'; l.setAttribute('data-nd-banner-bottom','1'); document.head.appendChild(l); }
     const banner = document.createElement('section');
     banner.className = 'nd-request-line';
     banner.setAttribute('aria-label', isFrench ? 'Ligne automatisée de demandes et de dédicaces de Northern Dial' : 'Northern Dial automated request and shout-out line');
     banner.innerHTML = isFrench
-      ? '<div class="nd-request-line-text"><p class="nd-request-line-eyebrow">Ligne automatisée de demandes et de dédicaces</p><p class="nd-request-line-number"><a href="tel:+13654001801">365-400-1801</a></p><p class="nd-request-line-copy">Demandez votre chanson, ou laissez vos dédicaces et promos en ondes. Entendez-vous sur le Dial.</p></div><a class="nd-request-line-cta" href="tel:+13654001801">Appelez la ligne</a>'
-      : '<div class="nd-request-line-text"><p class="nd-request-line-eyebrow">Automated Request &amp; Shout-Out Line</p><p class="nd-request-line-number"><a href="tel:+13654001801">365-400-1801</a></p><p class="nd-request-line-copy">Request your song, or leave your on-air shout-outs and promos. Hear yourself on the Dial.</p></div><a class="nd-request-line-cta" href="tel:+13654001801">Call the line</a>';
+      ? '<div class="nd-request-line-text"><p class="nd-request-line-eyebrow">Ligne automatisée de demandes et de dédicaces</p><p class="nd-request-line-number"><a href="tel:+13654001801">365-400-1801</a></p><p class="nd-request-line-copy">Demandez votre chanson, ou laissez vos dédicaces et promos en ondes. Entendez-vous sur le Dial.</p></div>'
+      : '<div class="nd-request-line-text"><p class="nd-request-line-eyebrow">Automated Request &amp; Shout-Out Line</p><p class="nd-request-line-number"><a href="tel:+13654001801">365-400-1801</a></p><p class="nd-request-line-copy">Request your song, or leave your on-air shout-outs and promos. Hear yourself on the Dial.</p></div>';
     if (path === '/links' || path.startsWith('/links/')) {
       const wrap = document.querySelector('main.wrap');
       const dupLogo = document.querySelector('main.wrap > img.logo');
@@ -1346,11 +1347,12 @@
       if (alexa) { alexa.classList.add('nd-alexa-strip'); customPlayer.appendChild(alexa); }
       return;
     }
-    const playerSection = document.querySelector('.player-section');
-    if (playerSection) { playerSection.insertAdjacentElement('afterend', banner); return; }
-    const nav = document.querySelector('.nd-shell-nav, nav');
-    if (nav) { nav.insertAdjacentElement('afterend', banner); return; }
-    document.body.insertBefore(banner, document.body.firstChild);
+    banner.classList.add('nd-request-line--bottom');
+    const foot = document.querySelector('footer.nd-project-links, footer.foot');
+    if (foot) { foot.insertAdjacentElement('beforebegin', banner); return; }
+    const main = document.querySelector('main');
+    if (main) { main.appendChild(banner); return; }
+    document.body.appendChild(banner);
   };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
