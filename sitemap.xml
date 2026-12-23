@@ -5685,6 +5685,10 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://www.northerndial.ca/blog/ghostboyrj-state-of-being.html</loc>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://www.northerndial.ca/blog/ghostboyrj.html</loc>
     <priority>0.7</priority>
   </url>
@@ -10551,9 +10555,5 @@
   <url>
     <loc>https://www.northerndial.ca/tv.html</loc>
     <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://www.northerndial.ca/blog/ghostboyrj-state-of-being.html</loc>
-    <priority>0.7</priority>
   </url>
 </urlset>
