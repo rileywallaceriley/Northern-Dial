@@ -1,7 +1,7 @@
 {
-  "directory_accordions": 1962,
-  "profile_backed_accordions": 1124,
-  "standalone_profile_files": 1389,
+  "directory_accordions": 1959,
+  "profile_backed_accordions": 1121,
+  "standalone_profile_files": 1390,
   "issue_count": 1,
   "issue_types": {
     "orphan_back_anchor": 1
@@ -9,8 +9,8 @@
   "issues": [
     {
       "type": "orphan_back_anchor",
-      "artist": "holly-acres",
-      "detail": "../artists.html#artist-holly-acres"
+      "artist": "hellrazer",
+      "detail": "../artists.html#artist-hellrazer"
     }
   ]
 }
