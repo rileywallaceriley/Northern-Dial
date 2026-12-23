@@ -270,3 +270,7 @@ body.nd-has-request-line .custom-player::after{display:none !important}
 .nd-request-line--player{width:100%}
 .custom-player .nd-alexa-strip{margin-top:14px;width:100%}
 .nd-request-line--links{margin:18px 0 8px;width:100%}
+.custom-player .nd-alexa-strip,.custom-player .nd-alexa-strip *{color:#111214 !important}
+.custom-player .nd-alexa-strip .nd-alexa-listening-label{color:#CC3333 !important}
+.home-top-grid .nd-top-schedule{display:flex;flex-direction:column}
+.home-top-grid .nd-top-schedule .nd-dial-rows{flex:1 1 auto}
