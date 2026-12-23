@@ -265,3 +265,5 @@ body:has(.about-tool) main {
 body.nd-has-request-line .custom-player::after{display:none !important}
 .nd-alexa-strip{box-sizing:border-box;background:#F6F1E7;color:#111214;padding:9px 20px;text-align:center;font-family:'Roboto Condensed',Arial,sans-serif;font-size:15px;width:100%}
 .nd-alexa-strip span{color:#CC3333;font-weight:700;letter-spacing:.14em;font-size:11px;margin-right:10px}
+.nd-alexa-strip{grid-column:1/-1}
+.nd-request-line--player{grid-column:1/-1;flex:none}
