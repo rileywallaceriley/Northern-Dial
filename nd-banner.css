@@ -267,3 +267,5 @@ body.nd-has-request-line .custom-player::after{display:none !important}
 .nd-alexa-strip span{color:#CC3333;font-weight:700;letter-spacing:.14em;font-size:11px;margin-right:10px}
 .nd-alexa-strip{grid-column:1/-1}
 .nd-request-line--player{grid-column:1/-1;flex:none}
+.nd-request-line--player{width:100%}
+.custom-player .nd-alexa-strip{margin-top:14px;width:100%}

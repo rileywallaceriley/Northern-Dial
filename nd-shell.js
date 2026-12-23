@@ -1324,12 +1324,8 @@
       if (cta) cta.remove();
       customPlayer.appendChild(banner);
       document.body.classList.add('nd-has-request-line');
-      const alexa = document.createElement('div');
-      alexa.className = 'nd-alexa-strip';
-      alexa.innerHTML = isFrench
-        ? '<span>MAINTENANT SUR ALEXA</span> \u00ab Alexa, joue Northern Dial. \u00bb'
-        : '<span>NOW ON ALEXA</span> \u201cAlexa, play Northern Dial Radio Radio.\u201d';
-      customPlayer.insertAdjacentElement('afterend', alexa);
+      const alexa = customPlayer.querySelector('.nd-alexa-listening');
+      if (alexa) { alexa.classList.add('nd-alexa-strip'); customPlayer.appendChild(alexa); }
       return;
     }
     const playerSection = document.querySelector('.player-section');
