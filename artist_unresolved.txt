@@ -401,7 +401,6 @@ John Legend
 John McDermott
 Johnny Bizness
 Joseph Kamel
-Josh Q and the Trade-Offs
 Joshua Alxndr
 joysad
 JRoberts
@@ -738,7 +737,6 @@ Solo
 Solo Yt
 Sophia Bel
 Souldia
-Speed Control
 Stacks
 Stanley Clarke
 Status
@@ -776,7 +774,6 @@ Teddy Franchize
 Tel Kel
 TempoMental
 Terri Anne Strongarm
-Terry Uyarak
 TH
 Thane Saddleback
 Thanks Joey
