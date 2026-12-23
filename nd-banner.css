@@ -246,3 +246,14 @@ body:has(.about-tool) main {
     padding: 20px 18px !important;
   }
 }
+
+/* Automated request & shout-out line banner (2026-12-23) */
+.nd-request-line{box-sizing:border-box;background:#111214;color:#F6F1E7;border-top:4px solid #CC3333;padding:18px 20px;display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;font-family:'Roboto Condensed',Arial,sans-serif;max-width:1200px;margin:0 auto 40px;width:calc(100% - 40px)}
+.nd-request-line-text{flex:1 1 260px;min-width:0}
+.nd-request-line-eyebrow{color:#CC3333;font-weight:700;letter-spacing:.18em;font-size:12px;text-transform:uppercase;margin:0}
+.nd-request-line-number{font-family:'Bebas Neue',Oswald,'Arial Narrow',sans-serif;font-size:42px;line-height:1.05;letter-spacing:.02em;margin:4px 0 0}
+.nd-request-line-number a{color:#F6F1E7;text-decoration:none}
+.nd-request-line-copy{font-size:15px;opacity:.88;margin:2px 0 0}
+.nd-request-line-cta{background:#CC3333;color:#fff;text-decoration:none;font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:15px;padding:14px 22px;border-radius:999px;white-space:nowrap}
+.nd-request-line-cta:hover,.nd-request-line-cta:focus{background:#a82a2a}
+@media (max-width:560px){.nd-request-line-cta{width:100%;text-align:center}}
