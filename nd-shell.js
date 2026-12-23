@@ -1322,7 +1322,18 @@
       const dupLogo = document.querySelector('main.wrap > img.logo');
       if (dupLogo) dupLogo.remove();
       banner.classList.add('nd-request-line--links');
-      if (wrap) { wrap.appendChild(banner); return; }
+      if (wrap) {
+        wrap.appendChild(banner);
+        const foot = wrap.querySelector('.foot');
+        if (foot) wrap.appendChild(foot);
+        const icon = document.getElementById('playIcon');
+        if (icon) {
+          const fixIcon = () => { if (icon.textContent === '\u25B6') icon.textContent = '\u25B6\uFE0E'; };
+          fixIcon();
+          new MutationObserver(fixIcon).observe(icon, { childList: true, characterData: true, subtree: true });
+        }
+        return;
+      }
     }
     const customPlayer = document.querySelector('.custom-player');
     if (customPlayer) {

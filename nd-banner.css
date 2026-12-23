@@ -274,3 +274,6 @@ body.nd-has-request-line .custom-player::after{display:none !important}
 .custom-player .nd-alexa-strip .nd-alexa-listening-label{color:#CC3333 !important}
 .home-top-grid .nd-top-schedule{display:flex;flex-direction:column}
 .home-top-grid .nd-top-schedule .nd-dial-rows{flex:1 1 auto}
+main.wrap .foot{color:#2B2118 !important;opacity:.85}
+main.wrap .row.listen .play{width:58px !important;height:58px !important;flex:none !important}
+main.wrap .row.listen #playIcon{color:#FBF8F2;font-family:Arial,sans-serif}
