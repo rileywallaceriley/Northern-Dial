@@ -1,8 +1,16 @@
 {
-  "directory_accordions": 2162,
-  "profile_backed_accordions": 1237,
-  "standalone_profile_files": 1388,
-  "issue_count": 0,
-  "issue_types": {},
-  "issues": []
+  "directory_accordions": 1962,
+  "profile_backed_accordions": 1124,
+  "standalone_profile_files": 1389,
+  "issue_count": 1,
+  "issue_types": {
+    "orphan_back_anchor": 1
+  },
+  "issues": [
+    {
+      "type": "orphan_back_anchor",
+      "artist": "holly-acres",
+      "detail": "../artists.html#artist-holly-acres"
+    }
+  ]
 }
