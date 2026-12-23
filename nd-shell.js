@@ -42,6 +42,8 @@
   const links = isFrench
     ? [
         ['Accueil', '/fr/'],
+        ['Émissions', '/features/'],
+        ['Daily Mix Down', '/features/daily-mix-down.html'],
         ['Chansons', '/fr/library.html'],
         ['Artistes', '/fr/artists.html'],
         ['Découvrir', '/fr/discover.html'],
@@ -49,6 +51,8 @@
       ]
     : [
         ['Home', '/'],
+        ['Features', '/features/'],
+        ['Daily Mix Down', '/features/daily-mix-down.html'],
         ['Songs', '/library.html'],
         ['Artists', '/artists.html'],
         ['Discover', '/discover.html'],
@@ -121,6 +125,7 @@
     const target = normalized(href);
     if (target === '/' || target === '/fr/') return current === target;
     if (target === '/blog/' || target === '/fr/blog/') return current.startsWith(target);
+    if (target === '/features/') return current === '/features/' || current === '/features/index.html';
     return current === target;
   }
 
