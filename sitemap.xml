@@ -5609,6 +5609,10 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://www.northerndial.ca/blog/blynk-quebec-rnb-five-songs.html</loc>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://www.northerndial.ca/blog/canadian-albums-october-2026.html</loc>
     <priority>0.7</priority>
   </url>
@@ -10555,9 +10559,5 @@
   <url>
     <loc>https://www.northerndial.ca/tv.html</loc>
     <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://www.northerndial.ca/blog/blynk-quebec-rnb-five-songs.html</loc>
-    <priority>0.7</priority>
   </url>
 </urlset>
