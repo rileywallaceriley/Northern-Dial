@@ -1317,6 +1317,21 @@
     banner.innerHTML = isFrench
       ? '<div class="nd-request-line-text"><p class="nd-request-line-eyebrow">Ligne automatisée de demandes et de dédicaces</p><p class="nd-request-line-number"><a href="tel:+13654001801">365-400-1801</a></p><p class="nd-request-line-copy">Demandez votre chanson, ou laissez vos dédicaces et promos en ondes. Entendez-vous sur le Dial.</p></div><a class="nd-request-line-cta" href="tel:+13654001801">Appelez la ligne</a>'
       : '<div class="nd-request-line-text"><p class="nd-request-line-eyebrow">Automated Request &amp; Shout-Out Line</p><p class="nd-request-line-number"><a href="tel:+13654001801">365-400-1801</a></p><p class="nd-request-line-copy">Request your song, or leave your on-air shout-outs and promos. Hear yourself on the Dial.</p></div><a class="nd-request-line-cta" href="tel:+13654001801">Call the line</a>';
+    const customPlayer = document.querySelector('.custom-player');
+    if (customPlayer) {
+      banner.classList.add('nd-request-line--player');
+      const cta = banner.querySelector('.nd-request-line-cta');
+      if (cta) cta.remove();
+      customPlayer.appendChild(banner);
+      document.body.classList.add('nd-has-request-line');
+      const alexa = document.createElement('div');
+      alexa.className = 'nd-alexa-strip';
+      alexa.innerHTML = isFrench
+        ? '<span>MAINTENANT SUR ALEXA</span> \u00ab Alexa, joue Northern Dial. \u00bb'
+        : '<span>NOW ON ALEXA</span> \u201cAlexa, play Northern Dial Radio Radio.\u201d';
+      customPlayer.insertAdjacentElement('afterend', alexa);
+      return;
+    }
     const playerSection = document.querySelector('.player-section');
     if (playerSection) { playerSection.insertAdjacentElement('afterend', banner); return; }
     const nav = document.querySelector('.nd-shell-nav, nav');

@@ -257,3 +257,11 @@ body:has(.about-tool) main {
 .nd-request-line-cta{background:#CC3333;color:#fff;text-decoration:none;font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:15px;padding:14px 22px;border-radius:999px;white-space:nowrap}
 .nd-request-line-cta:hover,.nd-request-line-cta:focus{background:#a82a2a}
 @media (max-width:560px){.nd-request-line-cta{width:100%;text-align:center}}
+
+/* Homepage: request line owns the player footer; Alexa slim strip below (2026-12-23) */
+.nd-request-line--player{width:100%;max-width:none;margin:22px 0 0;padding:18px 20px 6px;border-top:1px solid rgba(255,255,255,.16);background:transparent;justify-content:center;text-align:center}
+.nd-request-line--player .nd-request-line-text{flex:1 1 100%}
+.nd-request-line--player .nd-request-line-number{font-size:52px}
+body.nd-has-request-line .custom-player::after{display:none !important}
+.nd-alexa-strip{box-sizing:border-box;background:#F6F1E7;color:#111214;padding:9px 20px;text-align:center;font-family:'Roboto Condensed',Arial,sans-serif;font-size:15px;width:100%}
+.nd-alexa-strip span{color:#CC3333;font-weight:700;letter-spacing:.14em;font-size:11px;margin-right:10px}
