@@ -1,0 +1,37 @@
+{
+  "lola parks": {
+    "album_titles": [
+      "The Storm"
+    ],
+    "bio": "Lola Parks is a singer-songwriter based in British Columbia, blending soul, folk and pop. Creative BC describes her as an Indigenous Canadian musical artist of Montagnais (Innu), Ukrainian, French and British ancestry, based in Langley.\n\nHer single The Storm arrived on Christmas Day, December 25, 2026, a song about the fictional death of a best friend.",
+    "city": "Langley, British Columbia",
+    "country": "Canada",
+    "directory_summary": "BC soul-folk singer-songwriter Lola Parks released The Storm on Christmas Day, December 25, 2026.",
+    "display_name": "Lola Parks",
+    "instagram": "",
+    "reviewed": true,
+    "reviewed_at": "2026-12-25",
+    "sources": [
+      "https://www.lolaparks.com/",
+      "https://www.youtube.com/watch?v=xY0eycrPRzw"
+    ],
+    "website": "https://www.lolaparks.com/"
+  },
+  "avi engel": {
+    "album_titles": [
+      "Old Acquaintance"
+    ],
+    "bio": "Avi Engel is a Toronto experimental folk artist working with guitar, keyboards, gudok and talharpa.\n\nHis album Old Acquaintance arrived December 21, 2026 for the winter solstice, split between atmospheric improvisations and murky takes on traditional songs including Long Black Veil, The Water Is Wide and Auld Lang Syne.",
+    "city": "Toronto, Ontario",
+    "country": "Canada",
+    "directory_summary": "Toronto experimental folk artist Avi Engel released the solstice album Old Acquaintance in December 2026.",
+    "display_name": "Avi Engel",
+    "instagram": "",
+    "reviewed": true,
+    "reviewed_at": "2026-12-25",
+    "sources": [
+      "https://aviengel.bandcamp.com/album/old-acquaintance"
+    ],
+    "website": "https://aviengel.bandcamp.com/"
+  }
+}
