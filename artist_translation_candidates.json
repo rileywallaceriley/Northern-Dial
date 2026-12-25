@@ -409,6 +409,20 @@
       ]
     },
     {
+      "key": "avi engel",
+      "reason": "missing_translation",
+      "source_bio_sha256": "b5b4188b7d78041f591321058c25ff544d14ff8d62af2a6ecd12f01c284d6044",
+      "display_name": "Avi Engel",
+      "bio": "Avi Engel is a Toronto experimental folk artist working with guitar, keyboards, gudok and talharpa.\n\nHis album Old Acquaintance arrived December 21, 2026 for the winter solstice, split between atmospheric improvisations and murky takes on traditional songs including Long Black Veil, The Water Is Wide and Auld Lang Syne.",
+      "city": "Toronto, Ontario",
+      "country": "Canada",
+      "website": "https://aviengel.bandcamp.com/",
+      "instagram": "",
+      "sources": [
+        "https://aviengel.bandcamp.com/album/old-acquaintance"
+      ]
+    },
+    {
       "key": "aviv",
       "reason": "missing_translation",
       "source_bio_sha256": "80b213ec259fa92c784828b59d6b932760cd4aa90a867cf83d5332d1c3d9d99f",
@@ -751,18 +765,6 @@
         "https://www.contheartist.com/",
         "https://music.apple.com/us/album/this-is-a-breakup-album/6820771402"
       ]
-    },
-    {
-      "key": "concepcion",
-      "reason": "missing_translation",
-      "source_bio_sha256": "6edab41000fdb2f365c08090846dc5345fe85fb70db8809868f89983538c1c14",
-      "display_name": "Concepcion",
-      "bio": "Concepcion is the project of Filipino-Canadian R&B singer and songwriter John Concepcion, from Winnipeg. His catalog includes “HITMYLINE,” “Space in Between” and the EP It's Just Luv. Hear “bee's in a garden” on Northern Dial.",
-      "city": "Winnipeg, Manitoba",
-      "country": "Canada",
-      "website": "",
-      "instagram": "",
-      "sources": []
     }
   ]
 }
