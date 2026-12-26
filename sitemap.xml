@@ -10581,4 +10581,8 @@
   <url>
     <loc>https://www.northerndial.ca/blog/new-music-friday-december-25-2026.html</loc>
   </url>
+  <url>
+    <loc>https://www.northerndial.ca/blog/hellrazer-serve-the-machine-five-songs.html</loc>
+    <priority>0.7</priority>
+  </url>
 </urlset>
