@@ -531,10 +531,14 @@ const localAudio = document.getElementById('radioStream');
             email: artistEmail,
             trackLinks: trackLinks,
             socialLinks: socialLinks,
-            message: artistMessage
+            message: artistMessage,
+            _subject: 'New Northern Dial music submission',
+            _template: 'table',
+            _captcha: 'false',
+            _replyto: artistEmail
         };
 
-        fetch('https://submit-form.com/xNHkj978w', {
+        fetch('https://formsubmit.co/ajax/rileywallace@gmail.com', {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
@@ -569,10 +573,14 @@ const localAudio = document.getElementById('radioStream');
             name: name,
             email: email,
             interest: interest,
-            message: message
+            message: message,
+            _subject: 'New Northern Dial get-involved submission',
+            _template: 'table',
+            _captcha: 'false',
+            _replyto: email
         };
 
-        fetch('https://submit-form.com/xNHkj978w', {
+        fetch('https://formsubmit.co/ajax/rileywallace@gmail.com', {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
