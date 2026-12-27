@@ -516,8 +516,52 @@ const localAudio = document.getElementById('radioStream');
         }
     });
 
+    function beginFormSending(event, formId) {
+        const form = (event && event.target && event.target.tagName === 'FORM')
+            ? event.target
+            : document.getElementById(formId);
+        if (form && form.dataset.sending === 'true') return false;
+        if (form) form.dataset.sending = 'true';
+
+        let button = null;
+        try {
+            button = (event && event.submitter) ||
+                (form ? form.querySelector('button[type="submit"], input[type="submit"], button:not([type])') : null);
+        } catch (_) {
+            button = null;
+        }
+
+        let originalLabel = null;
+        if (button) {
+            originalLabel = button.tagName === 'INPUT' ? button.value : button.textContent;
+            button.disabled = true;
+            if (button.tagName === 'INPUT') {
+                button.value = 'Sending…';
+            } else {
+                button.textContent = 'Sending…';
+            }
+        }
+
+        let restored = false;
+        return function restoreFormSending() {
+            if (restored) return;
+            restored = true;
+            if (form) delete form.dataset.sending;
+            if (button) {
+                if (button.tagName === 'INPUT') {
+                    button.value = originalLabel;
+                } else {
+                    button.textContent = originalLabel;
+                }
+                button.disabled = false;
+            }
+        };
+    }
+
     function handleSubmitMusic(event) {
         event.preventDefault();
+        const restoreSending = beginFormSending(event, 'submitForm');
+        if (!restoreSending) return;
 
         const artistName = document.getElementById('artistName').value;
         const artistEmail = document.getElementById('artistEmail').value;
@@ -547,6 +591,7 @@ const localAudio = document.getElementById('radioStream');
             body: JSON.stringify(formData)
         })
         .then(response => {
+            restoreSending();
             if (response.ok) {
                 alert('✓ Submission received! We\'ll be in touch soon.');
                 document.getElementById('submitModal').classList.remove('show');
@@ -556,12 +601,15 @@ const localAudio = document.getElementById('radioStream');
             }
         })
         .catch(error => {
+            restoreSending();
             alert('Something went wrong. Please try again or email us directly at rileywallace@gmail.com');
         });
     }
 
     function handleInvolvedForm(event) {
         event.preventDefault();
+        const restoreSending = beginFormSending(event, 'involvedForm');
+        if (!restoreSending) return;
 
         const name = document.getElementById('involvedName').value;
         const email = document.getElementById('involvedEmail').value;
@@ -589,6 +637,7 @@ const localAudio = document.getElementById('radioStream');
             body: JSON.stringify(formData)
         })
         .then(response => {
+            restoreSending();
             if (response.ok) {
                 alert('✓ Thanks for your interest! We\'ll be in touch soon.');
                 document.getElementById('involvedModal').classList.remove('show');
@@ -598,6 +647,7 @@ const localAudio = document.getElementById('radioStream');
             }
         })
         .catch(error => {
+            restoreSending();
             alert('Something went wrong. Please try again or email us directly at rileywallace@gmail.com');
         });
     }
