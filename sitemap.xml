@@ -489,6 +489,10 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://www.northerndial.ca/artists/avi-engel.html</loc>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://www.northerndial.ca/artists/aviv.html</loc>
     <priority>0.7</priority>
   </url>
@@ -3014,6 +3018,10 @@
   </url>
   <url>
     <loc>https://www.northerndial.ca/artists/lokz.html</loc>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.northerndial.ca/artists/lola-parks.html</loc>
     <priority>0.7</priority>
   </url>
   <url>
@@ -5705,6 +5713,10 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://www.northerndial.ca/blog/hellrazer-serve-the-machine-five-songs.html</loc>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://www.northerndial.ca/blog/hip-club-groove-dead-words.html</loc>
     <priority>0.7</priority>
   </url>
@@ -5825,6 +5837,10 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://www.northerndial.ca/blog/new-music-friday-december-25-2026.html</loc>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://www.northerndial.ca/blog/new-music-friday-december-4-2026.html</loc>
     <priority>0.7</priority>
   </url>
@@ -5929,31 +5945,31 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://www.northerndial.ca/features/artist-5-pack.html</loc><lastmod>2026-12-27</lastmod>
+    <loc>https://www.northerndial.ca/features/artist-5-pack.html</loc>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://www.northerndial.ca/features/block-talk-5-pack.html</loc><lastmod>2026-12-27</lastmod>
+    <loc>https://www.northerndial.ca/features/block-talk-5-pack.html</loc>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://www.northerndial.ca/features/coast-to-coast-five.html</loc><lastmod>2026-12-27</lastmod>
+    <loc>https://www.northerndial.ca/features/coast-to-coast-five.html</loc>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://www.northerndial.ca/features/daily-mix-down.html</loc><lastmod>2026-12-27</lastmod>
+    <loc>https://www.northerndial.ca/features/daily-mix-down.html</loc>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://www.northerndial.ca/features/french-five.html</loc><lastmod>2026-12-27</lastmod>
+    <loc>https://www.northerndial.ca/features/french-five.html</loc>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://www.northerndial.ca/features/garage-hour.html</loc><lastmod>2026-12-26</lastmod>
+    <loc>https://www.northerndial.ca/features/garage-hour.html</loc>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://www.northerndial.ca/features/indigenous-five.html</loc><lastmod>2026-12-27</lastmod>
+    <loc>https://www.northerndial.ca/features/indigenous-five.html</loc>
     <priority>0.6</priority>
   </url>
   <url>
@@ -5961,15 +5977,15 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://www.northerndial.ca/features/throwback-hour.html</loc><lastmod>2026-12-27</lastmod>
+    <loc>https://www.northerndial.ca/features/throwback-hour.html</loc>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://www.northerndial.ca/features/velvet-hour.html</loc><lastmod>2026-12-26</lastmod>
+    <loc>https://www.northerndial.ca/features/velvet-hour.html</loc>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://www.northerndial.ca/features/whats-popping.html</loc><lastmod>2026-12-27</lastmod>
+    <loc>https://www.northerndial.ca/features/whats-popping.html</loc>
     <priority>0.6</priority>
   </url>
   <url>
@@ -10517,7 +10533,7 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.northerndial.ca/links/</loc><lastmod>2026-12-27</lastmod>
+    <loc>https://www.northerndial.ca/links/</loc>
     <priority>0.6</priority>
   </url>
   <url>
@@ -10567,22 +10583,5 @@
   <url>
     <loc>https://www.northerndial.ca/tv.html</loc>
     <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://www.northerndial.ca/artists/avi-engel.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.65</priority>
-  </url>
-  <url>
-    <loc>https://www.northerndial.ca/artists/lola-parks.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.65</priority>
-  </url>
-  <url>
-    <loc>https://www.northerndial.ca/blog/new-music-friday-december-25-2026.html</loc>
-  </url>
-  <url>
-    <loc>https://www.northerndial.ca/blog/hellrazer-serve-the-machine-five-songs.html</loc>
-    <priority>0.7</priority>
   </url>
 </urlset>
