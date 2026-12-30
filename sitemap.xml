@@ -10624,4 +10624,16 @@
     <loc>https://www.northerndial.ca/tv.html</loc>
     <priority>0.6</priority>
   </url>
+  <url>
+    <loc>https://www.northerndial.ca/blog/chxrry-bringing-the-ego-tour-home-to-canada-five-songs.html</loc>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.northerndial.ca/blog/smiley-soft-voice-still-cuts-through-toronto-rap-five-songs.html</loc>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.northerndial.ca/artists/chxrry.html</loc>
+    <priority>0.7</priority>
+  </url>
 </urlset>
