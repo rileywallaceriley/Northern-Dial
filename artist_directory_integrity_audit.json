@@ -1,8 +1,16 @@
 {
   "directory_accordions": 2073,
   "profile_backed_accordions": 1250,
-  "standalone_profile_files": 1413,
-  "issue_count": 0,
-  "issue_types": {},
-  "issues": []
+  "standalone_profile_files": 1414,
+  "issue_count": 1,
+  "issue_types": {
+    "orphan_back_anchor": 1
+  },
+  "issues": [
+    {
+      "type": "orphan_back_anchor",
+      "artist": "chxrry",
+      "detail": "../artists.html#artist-chxrry"
+    }
+  ]
 }
