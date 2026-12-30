@@ -1,46 +1,8 @@
 {
   "directory_accordions": 2073,
   "profile_backed_accordions": 1250,
-  "standalone_profile_files": 1400,
-  "issue_count": 7,
-  "issue_types": {
-    "bad_back_link": 7
-  },
-  "issues": [
-    {
-      "type": "bad_back_link",
-      "artist": "ami-cheon",
-      "detail": "Expected ../artists.html#artist-ami-cheon; found ../artists.html"
-    },
-    {
-      "type": "bad_back_link",
-      "artist": "ether-girls",
-      "detail": "Expected ../artists.html#artist-ether-girls; found ../artists.html"
-    },
-    {
-      "type": "bad_back_link",
-      "artist": "fyore",
-      "detail": "Expected ../artists.html#artist-fyore; found ../artists.html"
-    },
-    {
-      "type": "bad_back_link",
-      "artist": "healr",
-      "detail": "Expected ../artists.html#artist-healr; found ../artists.html"
-    },
-    {
-      "type": "bad_back_link",
-      "artist": "pindn",
-      "detail": "Expected ../artists.html#artist-pindn; found ../artists.html"
-    },
-    {
-      "type": "bad_back_link",
-      "artist": "smoothie-lou",
-      "detail": "Expected ../artists.html#artist-smoothie-lou; found ../artists.html"
-    },
-    {
-      "type": "bad_back_link",
-      "artist": "still-depths",
-      "detail": "Expected ../artists.html#artist-still-depths; found ../artists.html"
-    }
-  ]
+  "standalone_profile_files": 1401,
+  "issue_count": 0,
+  "issue_types": {},
+  "issues": []
 }
