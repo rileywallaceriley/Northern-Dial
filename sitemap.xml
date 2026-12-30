@@ -281,6 +281,10 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://www.northerndial.ca/artists/ami-cheon.html</loc>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://www.northerndial.ca/artists/anachnid.html</loc>
     <priority>0.7</priority>
   </url>
@@ -1685,6 +1689,10 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://www.northerndial.ca/artists/ether-girls.html</loc>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://www.northerndial.ca/artists/etienne-dufresne.html</loc>
     <priority>0.7</priority>
   </url>
@@ -1862,6 +1870,10 @@
   </url>
   <url>
     <loc>https://www.northerndial.ca/artists/futurewave.html</loc>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.northerndial.ca/artists/fyore.html</loc>
     <priority>0.7</priority>
   </url>
   <url>
@@ -2058,6 +2070,10 @@
   </url>
   <url>
     <loc>https://www.northerndial.ca/artists/headstones.html</loc>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.northerndial.ca/artists/healr.html</loc>
     <priority>0.7</priority>
   </url>
   <url>
@@ -3945,6 +3961,10 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://www.northerndial.ca/artists/pindn.html</loc>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://www.northerndial.ca/artists/pino.html</loc>
     <priority>0.7</priority>
   </url>
@@ -4605,6 +4625,10 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://www.northerndial.ca/artists/smoothie-lou.html</loc>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://www.northerndial.ca/artists/snotty-nose-rez-kids.html</loc>
     <priority>0.7</priority>
   </url>
@@ -4730,6 +4754,10 @@
   </url>
   <url>
     <loc>https://www.northerndial.ca/artists/stereos.html</loc>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.northerndial.ca/artists/still-depths.html</loc>
     <priority>0.7</priority>
   </url>
   <url>
@@ -5595,6 +5623,10 @@
   <url>
     <loc>https://www.northerndial.ca/blog/</loc>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.northerndial.ca/blog/10-canadian-artists-to-watch-in-2027.html</loc>
+    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://www.northerndial.ca/blog/2026-polaris-music-prize-short-list-guide.html</loc>
@@ -10591,37 +10623,5 @@
   <url>
     <loc>https://www.northerndial.ca/tv.html</loc>
     <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://www.northerndial.ca/blog/10-canadian-artists-to-watch-in-2027.html</loc>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://www.northerndial.ca/artists/ami-cheon.html</loc>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://www.northerndial.ca/artists/ether-girls.html</loc>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://www.northerndial.ca/artists/fyore.html</loc>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://www.northerndial.ca/artists/healr.html</loc>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://www.northerndial.ca/artists/pindn.html</loc>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://www.northerndial.ca/artists/smoothie-lou.html</loc>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://www.northerndial.ca/artists/still-depths.html</loc>
-    <priority>0.7</priority>
   </url>
 </urlset>
