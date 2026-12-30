@@ -13,6 +13,7 @@ $enor$uplex
 4datribe
 4sante
 5cottay
+6 years no sleep
 80 Empire
 86
 A4
@@ -74,7 +75,6 @@ BB PUMA
 Bear Creek
 Beatrice Deer
 Begonia
-Bekar
 Berlam
 Beverly Glenn-Copeland
 Big K.R.I.T.
@@ -87,6 +87,7 @@ BJ The Chicago Kid
 Black Thought
 Black Violin
 Blacka Da Don
+BlackRain
 Blitz Equip
 Blonde Diamond
 Blowsom
@@ -112,6 +113,7 @@ Buju Banton
 Burd
 Burgundy
 Burna Bandz
+Burnstick
 Caballero
 Calm Canopy
 Cameron Whitcomb
@@ -124,6 +126,7 @@ Carla De Coignac
 Caroline Polachek
 Carpe DM
 Carsen Gray
+Cartel Madras
 Carver
 Casper TNG
 Cat Sass
@@ -173,6 +176,7 @@ Costy
 Cotola
 CP
 Cris Cab
+Crystal Shawanda
 CUBE
 Cus
 Cynthia Smallboy
@@ -191,7 +195,6 @@ Danyl
 David Strickland
 De La Soul
 DE LAFE
-Delta 88
 Denise De'ion
 Derek Miller
 Derin Falana
@@ -223,6 +226,7 @@ Dr. Bushman
 Draco Fury
 DRAEMUS THE ALIEN
 Dreysoul
+Drives the Common Man
 DTBeats
 Dual Core
 Dudley DLuv Patrick
@@ -282,7 +286,6 @@ Fresh Kils
 Friend Season
 Frost
 Fxckmr
-Fyore
 G Lock
 G Metro
 G Reggie
@@ -334,6 +337,7 @@ Hen's
 HIGH M
 Hilltop Hoods
 Hockitay
+Holly Acres
 Hoodbaby Peppa
 Houdini
 Huntrill
@@ -365,6 +369,7 @@ Jackboy_dolla
 jackson knox
 Jade dusk
 Jade Monet
+Jade Turner
 Jah Cure
 JAHSH
 Jahson Paynter
@@ -404,6 +409,7 @@ Joseph Kamel
 Joshua Alxndr
 joysad
 JRoberts
+JRosé
 Js Sav
 Juda Load It Up
 Jugga
@@ -416,12 +422,15 @@ Justin Roy
 K FORTE
 K Money
 K-Maro
+K-Riz
 Kaeley Jade
 Kaien Nuen
 kaiyel
 KALIKA
 Kamilou
 Kanen
+Kashtin
+Kates Outlaw
 Katherine Li
 Katrine Sansregret
 Kazmega
@@ -445,6 +454,7 @@ Knowuh
 Kofi
 Konstantin Kourko
 Kristi Lane Sinclair
+Kristjan Eastman
 Kromatix_
 Kunlé
 Kuzi Cee
@@ -463,6 +473,7 @@ Latisha Brown
 Laur Elle
 Le Gicko
 Le Ice
+Leanne Betasamosake Simpson
 Lee Harvey Osmond
 Leela Gilday
 Leod
@@ -471,6 +482,7 @@ Les Architekts
 Les Trois Accords
 Leto
 Limsa d'Aulnay
+Lindasson
 Linh
 Linlin
 Lion Luciano
@@ -525,6 +537,7 @@ Mark Masri
 Marley Zion
 Marwa Loud
 Mathilde
+Matiu
 Mauvais djo
 Maxim Doucet
 May Wells
@@ -550,6 +563,7 @@ Miesha and the Spanks
 Mikal kHill
 Mike Bern
 Mike Paul Kuekuatsheu
+Mike Shabb
 Mikeall
 miki
 Milk
@@ -569,6 +583,7 @@ Mylène Farmer
 Myriam Arseneau
 Mzshellz
 MÄR
+Nadjiwan
 Naledge
 Nams
 Naomi
@@ -608,7 +623,6 @@ Olivier Couture
 OMBIIGIZI
 One Hope
 One8tea
-Open Roads drop
 Orelsan
 Orville Peck
 Osani
@@ -649,12 +663,14 @@ Quintana Mills
 Racasse
 Radiant Baby
 Rajan
+Ramriddlz
 Randy Bachman
 Raven Reid
 raw levy
 RAYIAN
 RaytheNihilist
 Razor B
+Reuben and the Bullhorn Singers
 Rex Smallboy
 Ribbon Skirt
 Rich
@@ -674,6 +690,7 @@ Rory
 Rose Duke
 Rosie and the Riveters
 Rowena Fysx
+Rowjay
 Roxane Bruneau
 Royal Canoe
 Royce Birth
@@ -714,6 +731,7 @@ SENSEI H
 Serena Sun
 Serenade
 Serious Klein
+Shaemara
 Shaggy
 Shann Aberdeen
 Shauit
@@ -767,6 +785,7 @@ Taliban Glizzy
 Talksick
 TallupTwin2X
 TallupTwinz
+Tea Fannie
 Teagan Littlechief
 TEAL
 Team Rezofficial
@@ -797,8 +816,8 @@ Theodora
 Thesis Sahib
 They Say Stories
 THÉA
-Timar
 tinchy stryder
+Tinge
 Tinywiings
 TIZZO
 Tizzy Stackz
@@ -841,6 +860,7 @@ Whitney Houston
 Why S
 William
 William Cloutier
+Willie Dunn
 Winnipeg's Most
 Wrekonize
 Wyatt C. Louis
@@ -855,6 +875,7 @@ YoAlain!
 Young Kidd
 Young Rose
 Young Sid
+Young Spirit
 YSL Reggie
 Ysn Fab
 Yung Lava
