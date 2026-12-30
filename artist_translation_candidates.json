@@ -185,6 +185,21 @@
       ]
     },
     {
+      "key": "ami-cheon",
+      "reason": "missing_translation",
+      "source_bio_sha256": "ca18aab724c74cc715368721ab3dc7a22e5f2ec38a74f1001127dc76d4c26a4b",
+      "display_name": "Ami Cheon",
+      "bio": "Ami Cheon is a Japanese-Korean singer, songwriter and producer from Regina, now based in Winnipeg. She writes and produces her own music, a blend of alternative R&B, soul and pop, and directs her own visuals, including the official video for \"taste.\" SZA counts herself a fan after reposting Cheon's cover of one of her unreleased demos.\n\nHer debut EP aries baby arrived in August 2026, five alt-R&B tracks, and she expanded it in the fall as aries baby: ghost. Ami Cheon is one of Northern Dial's 10 Canadian Artists to Watch in 2027.",
+      "city": "Winnipeg, Manitoba",
+      "country": "Canada",
+      "website": "https://linktr.ee/amicheon",
+      "instagram": "",
+      "sources": [
+        "https://www.musiclifemagazine.net/ami-cheon-announces-debut-ep-aries-baby-shares-new-single-taste/",
+        "https://www.manitobamusic.com/profiles/view,499/amicheon"
+      ]
+    },
+    {
       "key": "andre waithe",
       "reason": "missing_translation",
       "source_bio_sha256": "202fb91e9e489b6b3403509d528a9b62985f3fa1da9e18cf552ce0ecfd9d0ab7",
@@ -748,22 +763,6 @@
         "https://exclaim.ca/music/article/comeback-kid-detail-new-album-chosen-hell",
         "https://comebackkid-hc.bandcamp.com/music",
         "https://open.spotify.com/artist/67f7GZXNMGRn98lqrtIdrN"
-      ]
-    },
-    {
-      "key": "con the artist",
-      "reason": "missing_translation",
-      "source_bio_sha256": "e55f0bced5993a3257471c3d75361991d7ea9309ab2365dbb37a4591951c7bc0",
-      "display_name": "CON THE ARTIST",
-      "bio": "CON THE ARTIST is a South African-born, Toronto-based alt-pop artist, songwriter, producer and multi-instrumentalist. His work pairs big pop hooks with candid storytelling and a cinematic ear shaped by film and television composing, with credits including The Order, Good Trouble and Story of a Girl.\n\nNamed an iHeartRadio Future Star in 2026, he broke through with \"Where's Your Girlfriend,\" a Top 15 radio hit, and toured Canada with LØLØ. His debut album THIS IS A BREAKUP ALBUM arrived October 30, 2026 via Wax Records, a 15-track look at love coming undone, led by focus track \"So Cold.\"",
-      "city": "Toronto, Ontario",
-      "country": "Canada",
-      "website": "https://www.contheartist.com/",
-      "instagram": "https://www.instagram.com/contheartist",
-      "sources": [
-        "https://mailchi.mp/alleycatpr/for-immediate-release-con-the-artist-caps-a-breakout-year-with-candid-debut-this-is-a-breakup-album",
-        "https://www.contheartist.com/",
-        "https://music.apple.com/us/album/this-is-a-breakup-album/6820771402"
       ]
     }
   ]
