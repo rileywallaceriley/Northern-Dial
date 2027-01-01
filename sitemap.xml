@@ -833,6 +833,10 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://www.northerndial.ca/artists/burna-bandz.html</loc>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://www.northerndial.ca/artists/bvlly.html</loc>
     <priority>0.7</priority>
   </url>
@@ -5717,6 +5721,10 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://www.northerndial.ca/blog/burna-bandz-sorrys-not-enough-toronto-underground-five-songs.html</loc>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://www.northerndial.ca/blog/canadian-albums-october-2026.html</loc>
     <priority>0.7</priority>
   </url>
@@ -5978,6 +5986,10 @@
   </url>
   <url>
     <loc>https://www.northerndial.ca/blog/russell-peters-street-jam-years.html</loc>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.northerndial.ca/blog/sadboi-juno-dance-rap-universal-music-canada-five-songs.html</loc>
     <priority>0.7</priority>
   </url>
   <url>
@@ -10691,17 +10703,5 @@
   <url>
     <loc>https://www.northerndial.ca/tv.html</loc>
     <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://www.northerndial.ca/blog/burna-bandz-sorrys-not-enough-toronto-underground-five-songs.html</loc>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://www.northerndial.ca/blog/sadboi-juno-dance-rap-universal-music-canada-five-songs.html</loc>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://www.northerndial.ca/artists/burna-bandz.html</loc>
-    <priority>0.7</priority>
   </url>
 </urlset>
