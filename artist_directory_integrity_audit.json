@@ -1,12 +1,17 @@
 {
   "directory_accordions": 2073,
   "profile_backed_accordions": 1250,
-  "standalone_profile_files": 1414,
-  "issue_count": 1,
+  "standalone_profile_files": 1415,
+  "issue_count": 2,
   "issue_types": {
-    "orphan_back_anchor": 1
+    "orphan_back_anchor": 2
   },
   "issues": [
+    {
+      "type": "orphan_back_anchor",
+      "artist": "burna-bandz",
+      "detail": "../artists.html#artist-burna-bandz"
+    },
     {
       "type": "orphan_back_anchor",
       "artist": "chxrry",
